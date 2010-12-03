@@ -2,8 +2,8 @@
 Contributors: jurajsim
 Tags: affiliate marketing, pap, post affiliate pro, qualityunit
 Requires at least: 3.0.0
-Tested up to: 3.0.1
-Stable tag: 1.0.8
+Tested up to: 3.0.2
+Stable tag: 1.0.9
 
 This plugin integrates Post Affiliate Pro software into any Wordpress installation.
 
