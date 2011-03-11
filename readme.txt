@@ -2,8 +2,8 @@
 Contributors: jurajsim
 Tags: affiliate marketing, pap, post affiliate pro, qualityunit
 Requires at least: 3.0.0
-Tested up to: 3.0.2
-Stable tag: 1.1.1
+Tested up to: 3.0.5
+Stable tag: 1.1.3
 
 This plugin integrates Post Affiliate Pro software into any Wordpress installation.
 
@@ -42,6 +42,12 @@ For more info check out [this page](href='http://www.qualityunit.com/postaffilia
 
 == Changelog ==
 
+= 1.1.3 =
+* fixed crash on plugin load: Warning: SimpleXMLElement::__construct() [simplexmlelement.--construct]: Entity: line 39: parser error : Opening and ending tag mismatch: ...
+
+= 1.1.2 =
+* minor bugfixes
+
 = 1.1.1 =
 * added possibility to insert newly created affiliate to private campaigns
 * added support for click tracking integration
@@ -78,10 +84,11 @@ For more info check out [this page](href='http://www.qualityunit.com/postaffilia
 
 == Upgrade Notice ==
 
-* no special requirements, just overwrite plugin files. All should work.
+* from 1.0.X to 1.1.X - you need to change path to your Post Afiliate Pro in general settings from http://www.yoursite.com/affiliate/scripts to http://www.yoursite.com/affiliate/ (remove directory 'script' at the end of url)
+* other than that, there are no special requirements, just overwrite plugin files. All should work.
 
 == Arbitrary section ==
 
-Now for form generation purposes php libraby htmlForm from http://stefangabos.blogspot.com/ is used.
+Now, for form generation purposes php libraby htmlForm from http://stefangabos.blogspot.com/ is used.
 
-If you have any thoughts how to make this plugin better, do not hasitate to leave your ideas in plugin forum.
+If you have any thoughts how to make this plugin better, do not hasitate to leave your ideas in plugin forum, or write an email to support@qualityunit.com.
