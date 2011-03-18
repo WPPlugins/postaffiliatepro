@@ -3,7 +3,7 @@ Contributors: jurajsim
 Tags: affiliate marketing, pap, post affiliate pro, qualityunit
 Requires at least: 3.0.0
 Tested up to: 3.1
-Stable tag: 1.2.0
+Stable tag: 1.2.1
 
 This plugin integrates Post Affiliate Pro software into any Wordpress installation.
 
@@ -36,10 +36,10 @@ For more info check out [this page](href='http://www.qualityunit.com/postaffilia
 = How can I use affialite shortcode? =
 
 Here are few examples of usage:
-[affiliate item="name"] - prints name of currently loaded affiliate.
-[affiliate item="loginur"] - prints link "Affiliate panel" that affiliate can use to login to his panel 
-[affiliate item="loginur"]Log me in![/affiliate] - prints link "Log me in!" that affiliate can use to login to his panel
-[affiliate item="OTHER_ATTRIBUTES"] - prints other affiliate attributes.  OTHER_ATTRIBUTES can be one of these items:
+[affiliate item="name"/] - prints name of currently loaded affiliate.
+[affiliate item="loginur"/] - prints link "Affiliate panel" that affiliate can use to login to his panel 
+[affiliate item="loginur" caption="Log me in!"/] - prints link "Log me in!" that affiliate can use to login to his panel
+[affiliate item="OTHER_ATTRIBUTES"/] - prints other affiliate attributes.  OTHER_ATTRIBUTES can be one of these items:
 * userid - id of user
 * refid - user referral id
 * rstatus - user status
@@ -70,6 +70,10 @@ example of getting user notification email:
 6. You can also use shortcodes
 
 == Changelog ==
+
+= 1.2.1 =
+* small bugfixes 
+* added chache for affialite login links urls
 
 = 1.2.0 =
 * add "affiliate" shortcode

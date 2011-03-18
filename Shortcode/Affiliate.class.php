@@ -9,8 +9,23 @@
  */
 
 class Shortcode_Affiliate extends postaffiliatepro_Base {
-    public function getCode($atts, $content = null) {
+    /**
+     * 
+     * @var Shortcode_Cache
+     */
+    private static $cache = null; 
+    
+    public function __construct() {
+        if (self::$cache === null) {
+            self::$cache = new Shortcode_Cache();
+        }
+    }
+    
+    public function getCode($atts, $content = null) {        
         global $current_user;
+        if ($current_user->id == 0) {
+            return;
+        }
         $affiliate = new Pap_Api_Affiliate($this->getApiSession());
         $affiliate->setUsername($current_user->user_email);
         try {
@@ -19,15 +34,14 @@ class Shortcode_Affiliate extends postaffiliatepro_Base {
             $this->_log('Error getting affiliate: ' . $e->getMessage());
             return;
         }
-        if (array_key_exists('item', $atts)) {
+        if (array_key_exists('item', $atts)) {       
             if ($atts['item'] == 'name') {
                 return $affiliate->getFirstname() . ' ' . $affiliate->getLastname();
-            }
-            if ($atts['item'] == 'loginurl') {
-                $session = new Gpf_Api_Session($this->getApiSessionUrl());
-                $session->login($affiliate->getUsername(), $affiliate->getPassword(), Gpf_Api_Session::AFFILIATE);
-                if ($content !== null && $content != '') {
-                    return '<a href="'.$this->getLoginUrl($session).'" target="_blank">' . $content . '</a>';
+            }            
+            if ($atts['item'] == 'loginurl') {                
+                $session = $this->getSessionId($affiliate);
+                if (array_key_exists('caption', $atts)) {
+                    return '<a href="'.$this->getLoginUrl($session).'" target="_blank">' . $atts['caption'] . '</a>';
                 } else {
                     return '<a href="'.$this->getLoginUrl($session).'" target="_blank">Affiliate panel</a>';
                 }
@@ -37,7 +51,23 @@ class Shortcode_Affiliate extends postaffiliatepro_Base {
         }
     }
     
-    private function getLoginUrl(Gpf_Api_Session $session) {
-        return get_option(postaffiliatepro::PAP_URL_SETTING_NAME) . 'affiliates/panel.php?S=' . $session->getSessionId();
+    private function getLoginUrl($sessionId) {
+        return get_option(postaffiliatepro::PAP_URL_SETTING_NAME) . 'affiliates/panel.php?S=' . $sessionId;
+    }
+    
+    private function getNewSessionId(Pap_Api_Affiliate $affiliate) {
+        $session = new Gpf_Api_Session($this->getApiSessionUrl());
+        $session->login($affiliate->getUsername(), $affiliate->getPassword(), Gpf_Api_Session::AFFILIATE);
+        return $session->getSessionId();
+    }
+    
+    private function getSessionId(Pap_Api_Affiliate $affiliate) {        
+        $id = self::$cache->getSessionId($affiliate->getUsername());
+        if ($id !== null) {
+            return $id;
+        }
+        $newSessionId = $this->getnewSessionId($affiliate);
+        self::$cache->update($affiliate->getUsername(), $newSessionId);
+        return $newSessionId;
     }
 }
