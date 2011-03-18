@@ -4,7 +4,7 @@
  Plugin URI: http://www.qualityunit.com/#
  Description: Plugin that enable user signup integration integration with Post Affiliate Pro
  Author: QualityUnit
- Version: 1.1.5
+ Version: 1.2.0
  Author URI: http://www.qualityunit.com
  License: GPL2
  */
@@ -68,6 +68,7 @@ if (!class_exists('postaffiliatepro')) {
             $this->initForms();
             $this->initWidgets();
             $this->initPlugin();
+            $this->initShortcodes();
         }
         
         private function initWidgets() {
@@ -98,6 +99,13 @@ if (!class_exists('postaffiliatepro')) {
 
         private function getPapIconURL() {
             return $this->getImgUrl() . '/menu-icon.png';
+        }
+        
+        private function initShortcodes() {
+            require_once WP_PLUGIN_DIR . '/postaffiliatepro/Shortcode/Affiliate.class.php';
+            $affiliate = new Shortcode_Affiliate();
+            
+            add_shortcode('affiliate', array($affiliate, 'getCode'));          
         }
 
         private function initPlugin() {
