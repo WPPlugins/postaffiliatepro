@@ -2,8 +2,8 @@
 Contributors: jurajsim
 Tags: affiliate marketing, pap, post affiliate pro, qualityunit
 Requires at least: 3.0.0
-Tested up to: 3.3.1
-Stable tag: 1.2.14
+Tested up to: 3.4
+Stable tag: 1.2.15
 
 This plugin integrates Post Affiliate Pro software into any Wordpress installation. 
 Post Affiliate Pro is one of the leaders on the market with affiliate tracking softwares. It is ultimate solution for all types of businesses.
@@ -58,9 +58,9 @@ Here are few examples of usage:
 
 [affiliate item="name"/] - prints name of currently loaded affiliate.
 
-[affiliate item="loginur"/] - prints link "Affiliate panel" that affiliate can use to login to his panel
+[affiliate item="loginurl"/] - prints link "Affiliate panel" that affiliate can use to login to his panel
  
-[affiliate item="loginur" caption="Log me in!"/] - prints link "Log me in!" that affiliate can use to login to his panel
+[affiliate item="loginurl" caption="Log me in!"/] - prints link "Log me in!" that affiliate can use to login to his panel
 
 [affiliate item="OTHER_ATTRIBUTES"/] - prints other affiliate attributes.  OTHER_ATTRIBUTES can be one of these items:
 
@@ -101,6 +101,9 @@ Yes it is. But this feature is just experimental at this time.
 6. You can also use shortcodes
 
 == Changelog ==
+
+= 1.2.15 =
+* shortcodes descriptions fixing
 
 = 1.2.14 =
 * descriptions fixing
