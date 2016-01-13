@@ -3,20 +3,20 @@
  *   @copyright Copyright (c) 2007 Quality Unit s.r.o.
  *   @author Juraj Simon
  *   @package WpPostAffiliateProPlugin
- *   @version 1.0.0
+ *   @since version 1.0.0
  *
  *   Licensed under GPL2
  */
 
 abstract class postaffiliatepro_Form_Base extends postaffiliatepro_Base {
-    
+
     const TYPE_FORM = 'default';
     const TYPE_TEMPLATE = 'template';
-    
+
     /**
      * @var HTMLForm
      */
-    private $form;    
+    private $form;
     private $settings;
     private $formName;
 
@@ -32,12 +32,12 @@ abstract class postaffiliatepro_Form_Base extends postaffiliatepro_Base {
     }
 
     private function loadSettingsString($name) {
-        ob_start();
-        settings_fields($name);
-        $this->settings = ob_get_contents();
-        ob_end_clean();
+        $this->settings = "<input type='hidden' name='option_page' value='".
+          esc_attr($name).
+          "' /><input type='hidden' name='action' value='update' />".
+          wp_nonce_field("$name-options");
     }
-    
+
     protected abstract function getType();
 
     protected abstract function initForm();
@@ -51,11 +51,11 @@ abstract class postaffiliatepro_Form_Base extends postaffiliatepro_Base {
     protected function addHtml($name, $code) {
         $this->form->add('html', $name, $code);
     }
-    
+
     protected function getOption($name) {
         return get_option($name);
     }
-    
+
     protected function addCheckbox($name, $templateName = null, $additionalCode = '') {
         if ($this->getOption($name) == 'true') {
             $checked = 'checked';
@@ -67,7 +67,7 @@ abstract class postaffiliatepro_Form_Base extends postaffiliatepro_Base {
         }
         $this->form->add('html', $templateName, '<input type="checkbox" name="'.$name.'" id="'.$name.'_" value="true" '.$checked.' '.$additionalCode.'></input>');
     }
-    
+
     protected function parseBlock($name, $variables) {
         $this->form->parseBlock($name, $variables);
     }
@@ -88,14 +88,13 @@ abstract class postaffiliatepro_Form_Base extends postaffiliatepro_Base {
     }
 
     public function render($toVar = false) {
-        if ($this->formName != null) {            
+        if ($this->formName != null) {
             $this->form->add('html', 'form-settings', $this->settings);
-        }        
+        }
         return $this->form->render($this->getTemplateFile(), $toVar);
     }
-    
+
     public function renderTemplate($templateFile) {
         $this->form->render($templateFile);
     }
 }
-?>

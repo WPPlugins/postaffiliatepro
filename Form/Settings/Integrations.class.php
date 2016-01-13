@@ -1,9 +1,9 @@
 <?php
 /**
- *   @copyright Copyright (c) 2011 Quality Unit s.r.o.
- *   @author Juraj Simon
+ *   @copyright Copyright (c) 2015 Quality Unit s.r.o.
+ *   @author Martin Pullmann
  *   @package WpPostAffiliateProPlugin
- *   @version 1.0.0
+ *   @since version 1.0.0
  *
  *   Licensed under GPL2
  */
@@ -16,7 +16,7 @@ class postaffiliatepro_Form_Settings_Integrations extends postaffiliatepro_Form_
     protected function getTemplateFile() {
         return WP_PLUGIN_DIR . '/postaffiliatepro/Template/IntegrationsConfig.xtpl';
     }
-    
+
     protected function getType() {
         return postaffiliatepro_Form_Base::TYPE_FORM;
     }
@@ -28,8 +28,9 @@ class postaffiliatepro_Form_Settings_Integrations extends postaffiliatepro_Form_
         } else {
             $this->addCheckbox(postaffiliatepro::CONTACT7_SIGNUP_COMMISSION_ENABLED);
         }
+        // JotForm
+        $this->addCheckbox(postaffiliatepro::JOTFORM_COMMISSION_ENABLED);
+        $this->addTextBox(postaffiliatepro::JOTFORM_COMMISSION_CAMPAIGN);
         $this->addSubmit();
     }
 }
-
-?>

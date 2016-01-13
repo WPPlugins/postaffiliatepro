@@ -15,8 +15,31 @@
         	{controls.contact7-signup-note}        	
 	        <tr>
 	            <td colspan="2" style="padding-top:0px;padding-bottom:15px">See <a href='http://contactform7.com/'>Contact form 7 web</a> for more info</td>
-	        </tr>                
-    	</table>    	
+	        </tr>
+    	</table>
+    	
+    	<table class="form-table" style="border-top: 1px black dashed;">
+        	<tr valign="top">
+        		<th colspan="2" scope="row" valign="middle" style="width:400px;">Integration with JotForm:</th>
+        	</tr>
+        	<tr valign="top">
+        		<td  scope="row" valign="middle" style="width:400px;">Enable JotForm submission tracking</td>
+        		<td>{controls.jotform-commission-enabled}</td>        
+        	</tr>
+        	<tr valign="top">
+        		<td  scope="row" valign="middle" style="width:400px;">Campaign ID*</td>
+        		<td>{controls.jotform-commission-campaign}</td>        
+        	</tr>
+        	<tr><td colspan="2" style="padding-top:0px;padding-bottom:15px;color:#999999;">
+        		* if you want submissions to be tracked to a specific campaign, enter the campaign ID here<br /><br />
+        		Your JotForm form has to point the "thank you" page to a WordPress page. The sale tracking code will use submitted data for commission creation:<br />
+        		- customer email will be set as order ID, so you could track unique submissions only<br />
+        		- customer email will be also used for data1 extra data<br />
+        		- customer name will be set as product ID
+        		</td>
+        	</tr>
+    	</table>
+    	
     	<p class="submit">
     		{controls.submit}					
     	</p>

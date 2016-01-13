@@ -3,7 +3,7 @@
  *   @copyright Copyright (c) 2011 Quality Unit s.r.o.
  *   @author Juraj Simon
  *   @package WpPostAffiliateProPlugin
- *   @version 1.0.0
+ *   @since version 1.0.0
  *
  *   Licensed under GPL2
  */

@@ -3,7 +3,7 @@
  *   @copyright Copyright (c) 2011 Quality Unit s.r.o.
  *   @author Juraj Simon
  *   @package WpPostAffiliateProPlugin
- *   @version 1.0.0
+ *   @since version 1.0.0
  *
  *   Licensed under GPL2
  */
@@ -64,38 +64,20 @@ class Shortcode_Affiliate extends postaffiliatepro_Base {
                 return $affiliate->getFirstname() . ' ' . $affiliate->getLastname();
             }
             if ($atts['item'] == 'loginurl') {
-                $session = $this->getSessionId($affiliate);
                 if (array_key_exists('caption', $atts)) {
-                    return '<a href="'.$this->getLoginUrl($session).'" target="_blank">' . $atts['caption'] . '</a>';
+                    return '<a href="'.$this->getLoginUrl($affiliate->getField('authtoken')).'" target="_blank">' . $atts['caption'] . '</a>';
                 } else {
-                    return '<a href="'.$this->getLoginUrl($session).'" target="_blank">Affiliate panel</a>';
+                    return '<a href="'.$this->getLoginUrl($affiliate->getField('authtoken')).'" target="_blank">Affiliate panel</a>';
                 }
             }
 			if ($atts['item'] == 'loginurl_raw') {
-                $session = $this->getSessionId($affiliate);
-                return $this->getLoginUrl($session);
+                return $this->getLoginUrl($affiliate->getField('authtoken'));
             }
             return $affiliate->getField($atts['item']);
         }
     }
 
-    private function getLoginUrl($sessionId) {
-        return get_option(postaffiliatepro::PAP_URL_SETTING_NAME) . 'affiliates/panel.php?S=' . $sessionId;
-    }
-
-    private function getNewSessionId(Pap_Api_Affiliate $affiliate) {
-        $session = new Gpf_Api_Session($this->getApiSessionUrl());
-        $session->login($affiliate->getUsername(), $affiliate->getPassword(), Gpf_Api_Session::AFFILIATE);
-        return $session->getSessionId();
-    }
-
-    private function getSessionId(Pap_Api_Affiliate $affiliate) {
-        $id = self::$cache->getSessionId($affiliate->getUsername());
-        if ($id !== null) {
-            return $id;
-        }
-        $newSessionId = $this->getnewSessionId($affiliate);
-        self::$cache->update($affiliate->getUsername(), $newSessionId);
-        return $newSessionId;
+    private function getLoginUrl($authToken) {
+        return get_option(postaffiliatepro::PAP_URL_SETTING_NAME) . 'affiliates/login.php?authToken=' . $authToken;
     }
 }

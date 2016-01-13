@@ -4,7 +4,7 @@
  Plugin URI: http://www.postaffiliatepro.com
  Description: Plugin that enable user signup integration integration with Post Affiliate Pro
  Author: QualityUnit
- Version: 1.2.32
+ Version: 1.2.33
  Author URI: http://www.qualityunit.com
  License: GPL2
  */
@@ -58,13 +58,17 @@ if (!class_exists('postaffiliatepro')) {
         const INTEGRATIONS_SETTINGS_PAGE_NAME = 'pap-integrations-config-page';
 
         const CONTACT7_SIGNUP_COMMISSION_ENABLED = 'contact7-signup-commission-enabled';
+        const JOTFORM_COMMISSION_ENABLED = 'jotform-commission-enabled';
 
         //contact form 7 integration page
         const CONTACT7_SIGNUP_COMMISSION_CONFIG_PAGE = 'contact7-signup-commission-config-page';
         const CONTACT7_CONTACT_COMMISSION_AMOUNT = 'contact7-contact-commission-amount';
         const CONTACT7_CONTACT_COMMISSION_CAMPAIGN = 'contact7-contact-commission-campaign';
         const CONTACT7_CONTACT_COMMISSION_FORM = 'contact7-contact-commission-form';
-        const CONTACT7_CONTACT_COMMISSION_STORE_FORM = 'contact7-contact-commission-store-form';        
+        const CONTACT7_CONTACT_COMMISSION_STORE_FORM = 'contact7-contact-commission-store-form';
+
+        // jotform settings
+        const JOTFORM_COMMISSION_CAMPAIGN = 'jotform-commission-campaign';
 
         public function __construct() {
             $init = new postaffiliatepro_lib_Initializer();
@@ -94,6 +98,7 @@ if (!class_exists('postaffiliatepro')) {
             require_once WP_PLUGIN_DIR . '/postaffiliatepro/Util/CampaignHelper.class.php';
             require_once WP_PLUGIN_DIR . '/postaffiliatepro/Util/TopAffiliatesHelper.class.php';
             require_once WP_PLUGIN_DIR . '/postaffiliatepro/Util/ContactForm7Helper.class.php';
+            require_once WP_PLUGIN_DIR . '/postaffiliatepro/Util/JotFormHelper.class.php';
         }
 
         private function initForms() {
@@ -137,7 +142,7 @@ if (!class_exists('postaffiliatepro')) {
             //contact7
             add_action('wpcf7_mail_sent', array($this, 'addContactForm7ContactCommission'));
 
-            add_filter ('wp_head', array($this, 'insertIntegrationCodeToHead'), 99);
+            add_filter('wp_footer', array($this, 'insertIntegrationCodeToFooter'), 99);
             add_action('widgets_init', create_function('', 'return register_widget("postaffiliatepro_Widget_TopAffiliates");'));
 
         }
@@ -152,7 +157,7 @@ if (!class_exists('postaffiliatepro')) {
             }
             return substr($output,0,-2);
         }
-        
+
         private function commissionEnabledForForm($form) {
             if (get_option(self::CONTACT7_CONTACT_COMMISSION_FORM) == '0') {
                 return true;
@@ -201,23 +206,32 @@ if (!class_exists('postaffiliatepro')) {
             return $url;
         }
 
-        public function insertIntegrationCodeToHead($content) {
+        public function insertIntegrationCodeToFooter($content) {
+        	// exit if feed
+        	if (is_feed()) {
+        		return false;
+        	}
+
+        	// JotForm
+        	if (get_option(self::JOTFORM_COMMISSION_ENABLED) === 'true') {
+        		$jotform = new postaffiliatepro_Util_JotFormHelper();
+        		$jotform->trackSubmission($this->parseServerPathForClickTrackingCode(), $this->getAccountName());
+        	}
+
             if (get_option(self::CLICK_TRACKING_ENABLED_SETTING_NAME) != 'true') {
                 return $content;
             }
-            if(!is_feed()) {
-                echo '<script type="text/javascript"><!--
-					  document.write(unescape("%3Cscript id=\'pap_x2s6df8d\' src=\'" + (("https:" == document.location.protocol) ? "https://" : "http://") + 
-					  "'.$this->parseServerPathForClickTrackingCode().'scripts/trackjs.js\' type=\'text/javascript\'%3E%3C/script%3E"));//-->
-                      </script>
-                      <script type="text/javascript"><!--
-                      PostAffTracker.setAccountId(\''.$this->getAccountName().'\');
-                      try {
-                      PostAffTracker.track();
-                      } catch (err) { }
-                      //-->
-                      </script>' . $content;
-            }
+
+            echo '<script type="text/javascript">
+document.write(decodeURI("%3Cscript id=\'pap_x2s6df8d\' src=\'" + (("https:" == document.location.protocol) ? "https://" : "http://") +
+"'.$this->parseServerPathForClickTrackingCode().'scripts/trackjs.js\' type=\'text/javascript\'%3E%3C/script%3E"));
+</script>
+<script type="text/javascript">
+PostAffTracker.setAccountId(\''.$this->getAccountName().'\');
+try {
+  PostAffTracker.track();
+} catch (err) { }
+</script>' . $content;
         }
 
         private function resolveParentAffiliateFromCookie(Gpf_Api_Session $session, Pap_Api_Affiliate $affiliate) {
@@ -403,6 +417,8 @@ if (!class_exists('postaffiliatepro')) {
             register_setting(self::TOP_AFFILAITES_WIDGET_SETTINGS_PAGE_NAME, self::TOP_AFFILAITES_ROW_TEMPLATE);
             register_setting(self::SHORTCODES_SETTINGS_PAGE_NAME, self::AFFILAITE_SHORTCODE_CACHE);
             register_setting(self::INTEGRATIONS_SETTINGS_PAGE_NAME, self::CONTACT7_SIGNUP_COMMISSION_ENABLED);
+            register_setting(self::INTEGRATIONS_SETTINGS_PAGE_NAME, self::JOTFORM_COMMISSION_ENABLED);
+            register_setting(self::INTEGRATIONS_SETTINGS_PAGE_NAME, self::JOTFORM_COMMISSION_CAMPAIGN);
             register_setting(self::CONTACT7_SIGNUP_COMMISSION_CONFIG_PAGE, self::CONTACT7_CONTACT_COMMISSION_AMOUNT);
             register_setting(self::CONTACT7_SIGNUP_COMMISSION_CONFIG_PAGE, self::CONTACT7_CONTACT_COMMISSION_CAMPAIGN);
             register_setting(self::CONTACT7_SIGNUP_COMMISSION_CONFIG_PAGE, self::CONTACT7_CONTACT_COMMISSION_FORM);

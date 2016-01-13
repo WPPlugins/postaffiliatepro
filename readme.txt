@@ -2,16 +2,15 @@
 Contributors: jurajsim
 Tags: affiliate marketing, pap, post affiliate pro, qualityunit
 Requires at least: 3.0.0
-Tested up to: 4.2.2
-Stable tag: 1.2.32
+Tested up to: 4.4.1
+Stable tag: 1.2.33
 
-This plugin integrates Post Affiliate Pro software into any WordPress installation. Post Affiliate Pro is the leading affiliate tracking tool with more than 27,000 active customers worldwide. 
-Post Affiliate Pro is the leading affiliate tracking tool with more than 27,000 active customers worldwide.
+This plugin integrates Post Affiliate Pro software into any WordPress installation. Post Affiliate Pro is the leading affiliate tracking tool with more than 27,000 active customers worldwide.
 
 == Description ==
 
 This plugin integrates Post Affiliate Pro - affiliate software into any Wordpress installation.
-Post Affiliate Pro is award winning affiliate software with complete set of affiliate marketing features.
+Post Affiliate Pro is an award winning affiliate software with complete set of affiliate marketing features.
 You can rely on bullet-proof click/sale tracking technology, which combines multiple tracking methods into one powerful tracking system.
 
 = Promotional video =
@@ -20,24 +19,24 @@ You can find more info about PostAffiliatePro [here](http://www.postaffiliatepro
 
 Supported features:
 
-*	Integrates wordpress users signups with Post Affiliate Pro signups
+*	Integrates wordpress user signup with Post Affiliate Pro signup
 *   Integrates Post Affiliate Pro click tracking into Wordpress
-*   Include Top affiliates widget with basic affiliate statistics
-*   Shortcode for affiliates 
+*   Includes Top affiliates widget with basic affiliate statistics
+*   Shortcodes for affiliates
 *   Integration with Contact form 7 (http://contactform7.com/) till version 3 (not included)
-*   Also work with S2 member
+*   Also works with S2 member
 
 == Installation ==
 
 1. Create directory postaffiliatepro in '/wp-content/plugins/'
 2. Unzip `postaffiliatepro.zip` to the `/wp-content/plugins/postaffiliatepro` directory
-3. Activate Post Affiliate Pro plugin
-4. Set user credentials in plugin settings.
+3. Activate Post Affiliate Pro plugin in your admin panel
+4. Set user credentials in plugin settings
 
-Note: If the plugin does not show up, login to you Post Affiliate Pro installation as merchant and go to Main menu -> Tools -> Integration -> API Integration
-From this window download your API file by clicking on 'Download PAP API' link
+Note: If the plugin does not show up, login to you Post Affiliate Pro merchant panel and navigate to Main menu> Tools> Integration> API Integration
+From this window download your API file by clicking the 'Download PAP API' link
 Upload PapApi.class.php file to your plugin directory /wp-content/plugins/postaffiliatepro
-Refresh your WP-Admin panel
+Refresh your WP admin panel
 
 == Frequently Asked Questions ==
 
@@ -99,7 +98,7 @@ Yes it is. But this feature is just experimental at this time.
 
 == Screenshots ==
 
-1. Plugin add extra menu to your WP installation
+1. Plugin adds an extra menu to your WP installation
 2. General options screen
 3. Signup options screen
 4. Click tracking options screen
@@ -108,15 +107,20 @@ Yes it is. But this feature is just experimental at this time.
 
 == Changelog ==
 
+= 1.2.33 =
+* a bug fix for cases when buffering on server is disabled
+* a plugin icon has been added
+* tested WP compatibility up to 4.4.1
+
 = 1.2.32 =
 * add load of parentusreid in Top Affiliates, at least 5.3.28 version of Pap is needed
 
 = 1.2.31 =
-* fixed some PHP notifiation
+* fixed some PHP notifications
 
 = 1.2.27 =
-* fixed bug with duplicate mail if is turn on setting in pap and also in wp plugin
-* fixed bug with Contact Form 7 when is used custom db prefix
+* fixed bug with duplicate mail if a setting is turn on in PAP and also in WP plugin
+* fixed bug with Contact Form 7 when custom db prefix is used
 
 = 1.2.26 =
 * added item 'loginurl_raw' to affiliate shortcode for displaying url link

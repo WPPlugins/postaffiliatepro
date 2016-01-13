@@ -3,15 +3,15 @@
  *   @copyright Copyright (c) 2008-2009 Quality Unit s.r.o.
  *   @author Quality Unit
  *   @package PapApi
- *   @since Version 1.0.0
- *   
+ *   @version 1.0.0
+ *
  *   Licensed under the Quality Unit, s.r.o. Dual License Agreement,
  *   Version 1.0 (the "License"); you may not use this file except in compliance
  *   with the License. You may obtain a copy of the License at
  *   http://www.qualityunit.com/licenses/gpf
- *   Generated on: 2013-11-20 00:43:06
- *   PAP version: 5.0.10.1, GPF version: 1.2.3.0
- *   
+ *   Generated on: 2015-12-21 09:39:21
+ *   PAP version: 5.4.27.2, GPF version: 1.3.32.0
+ *
  */
 
 @ini_set('session.gc_maxlifetime', 28800);
@@ -28,20 +28,20 @@ if (!class_exists('Gpf', false)) {
     }
 }
 
-if (!class_exists('Gpf_Object', false)) {		
+if (!class_exists('Gpf_Object', false)) {
     class Gpf_Object {
         protected function createDatabase() {
             return Gpf_DbEngine_Database::getDatabase();
         }
-    
+
         public function _($message) {
             return $message;
         }
-    
+
         public function _localize($message) {
             return $message;
         }
-    
+
         public function _sys($message) {
             return $message;
         }
@@ -50,9 +50,9 @@ if (!class_exists('Gpf_Object', false)) {
 
 if (!interface_exists('Gpf_Rpc_Serializable', false)) {
   interface Gpf_Rpc_Serializable {
-  
+
       public function toObject();
-  
+
       public function toText();
   }
 
@@ -62,8 +62,8 @@ if (!interface_exists('Gpf_Rpc_DataEncoder', false)) {
   interface Gpf_Rpc_DataEncoder {
       function encodeResponse(Gpf_Rpc_Serializable $response);
   }
-  
-  
+
+
 
 } //end Gpf_Rpc_DataEncoder
 
@@ -75,16 +75,16 @@ if (!interface_exists('Gpf_Rpc_DataDecoder', false)) {
        */
       function decode($str);
   }
-  
-  
+
+
 
 } //end Gpf_Rpc_DataDecoder
 
 if (!class_exists('Gpf_Rpc_Array', false)) {
   class Gpf_Rpc_Array extends Gpf_Object implements Gpf_Rpc_Serializable, IteratorAggregate {
-  
+
   	private $array;
-  
+
   	function __construct(array $array = null){
   		if($array === null){
   			$this->array = array();
@@ -92,7 +92,7 @@ if (!class_exists('Gpf_Rpc_Array', false)) {
   			$this->array = $array;
   		}
   	}
-  
+
   	public function add($response) {
   		if(is_scalar($response) || $response instanceof Gpf_Rpc_Serializable) {
   			$this->array[] = $response;
@@ -100,7 +100,7 @@ if (!class_exists('Gpf_Rpc_Array', false)) {
   		}
   		throw new Gpf_Exception("Value of type " . gettype($response) . " is not scalar or Gpf_Rpc_Serializable");
   	}
-  
+
   	public function toObject() {
   		$array = array();
   		foreach ($this->array as $response) {
@@ -112,19 +112,19 @@ if (!class_exists('Gpf_Rpc_Array', false)) {
   		}
   		return $array;
   	}
-  
+
   	public function toText() {
   		return var_dump($this->array);
   	}
-  
+
   	public function getCount() {
   		return count($this->array);
   	}
-  
+
   	public function get($index) {
   		return $this->array[$index];
   	}
-  
+
   	/**
   	 *
   	 * @return ArrayIterator
@@ -144,12 +144,12 @@ if (!class_exists('Gpf_Rpc_Server', false)) {
       const FORM_REQUEST = 'FormRequest';
       const FORM_RESPONSE = 'FormResponse';
       const BODY_DATA_NAME = 'D';
-  
-  
+
+
       const HANDLER_FORM = 'Y';
       const HANDLER_JASON = 'N';
       const HANDLER_WINDOW_NAME = 'W';
-  
+
       /**
        * @var Gpf_Rpc_DataEncoder
        */
@@ -158,20 +158,20 @@ if (!class_exists('Gpf_Rpc_Server', false)) {
        * @var Gpf_Rpc_DataDecoder
        */
       private $dataDecoder;
-  
+
       public function __construct() {
       }
-  
+
       private function initDatabaseLogger() {
           $logger = Gpf_Log_Logger::getInstance();
-  
+
           if(!$logger->checkLoggerTypeExists(Gpf_Log_LoggerDatabase::TYPE)) {
               $logger->setGroup(Gpf_Common_String::generateId(10));
               $logLevel = Gpf_Settings::get(Gpf_Settings_Gpf::LOG_LEVEL_SETTING_NAME);
               $logger->add(Gpf_Log_LoggerDatabase::TYPE, $logLevel);
           }
       }
-  
+
       /**
        * Return response to standard output
        */
@@ -181,7 +181,7 @@ if (!class_exists('Gpf_Rpc_Server', false)) {
           echo $response;
           Gpf_ModuleBase::flushGzip();
       }
-  
+
       /**
        * @return Gpf_Rpc_Serializable
        */
@@ -193,7 +193,7 @@ if (!class_exists('Gpf_Rpc_Server', false)) {
               if($this->isStandardRequestUsed($_REQUEST)) {
                   $request = $this->setStandardRequest();
               }
-  
+
               $this->setDecoder($request);
               $params = new Gpf_Rpc_Params($this->decodeRequest($request));
               $this->setEncoder($params);
@@ -203,14 +203,14 @@ if (!class_exists('Gpf_Rpc_Server', false)) {
           }
           return $response;
       }
-  
+
       private function parseRequestDataFromPost($data) {
           if(get_magic_quotes_gpc()) {
               return stripslashes($data);
           }
           return $data;
       }
-  
+
       /**
        *
        * @param unknown_type $requestObj
@@ -226,12 +226,12 @@ if (!class_exists('Gpf_Rpc_Server', false)) {
               return new Gpf_Rpc_ExceptionResponse($e);
           }
       }
-  
+
       protected function callServiceMethod(Gpf_Rpc_Params $params) {
           $method = new Gpf_Rpc_ServiceMethod($params);
           return $method->invoke($params);
       }
-  
+
       /**
        * Compute correct handler type for server response
        *
@@ -248,34 +248,34 @@ if (!class_exists('Gpf_Rpc_Server', false)) {
           }
           return self::HANDLER_JASON;
       }
-  
-  
+
+
       private function isFormHandler($requestData, $type, $handler) {
           return (isset($_REQUEST[$type]) && $_REQUEST[$type] == $handler) ||
           (isset($requestData) && isset($requestData[$type]) && $requestData[$type] == $handler);
       }
-  
+
       private function decodeRequest($requestData) {
           return $this->dataDecoder->decode($requestData);
       }
-  
+
       private function isStandardRequestUsed($requestArray) {
           return is_array($requestArray) && array_key_exists(Gpf_Rpc_Params::CLASS_NAME, $requestArray);
       }
-  
+
       private function setStandardRequest() {
           return array_merge($_POST, $_GET);
       }
-  
+
       private function isFormRequest($request) {
           return $this->isFormHandler($request, self::FORM_REQUEST, self::HANDLER_FORM);
       }
-  
+
       private function encodeResponse(Gpf_Rpc_Serializable $response) {
           return $this->dataEncoder->encodeResponse($response);
       }
-  
-  
+
+
       private function setDecoder($request) {
           if ($this->isFormRequest($request)) {
               $this->dataDecoder = new Gpf_Rpc_FormHandler();
@@ -283,7 +283,7 @@ if (!class_exists('Gpf_Rpc_Server', false)) {
               $this->dataDecoder = new Gpf_Rpc_Json();
           }
       }
-  
+
       private function setEncoder(Gpf_Rpc_Params $params) {
           switch ($params->get(self::FORM_RESPONSE)) {
               case self::HANDLER_FORM:
@@ -297,7 +297,7 @@ if (!class_exists('Gpf_Rpc_Server', false)) {
                   break;
           }
       }
-  
+
       /**
        * Executes multi request
        *
@@ -306,19 +306,22 @@ if (!class_exists('Gpf_Rpc_Server', false)) {
        * @return Gpf_Rpc_Serializable
        */
       public function run(Gpf_Rpc_Params $params) {
-          $requestArray = $params->get(self::REQUESTS);
-  
-          if ($requestArray === null) {
-              $requestArray = $params->get(self::REQUESTS_SHORT);
-          }
-  
           $response = new Gpf_Rpc_Array();
-          foreach ($requestArray as $request) {
+          foreach ($this->getRequestsArray($params) as $request) {
               $response->add($this->executeRequest(new Gpf_Rpc_Params($request)));
           }
           return $response;
       }
-  
+
+      public function getRequestsArray(Gpf_Rpc_Params $params) {
+          $requestArray = $params->get(self::REQUESTS);
+
+          if ($requestArray === null) {
+              $requestArray = $params->get(self::REQUESTS_SHORT);
+          }
+          return $requestArray;
+      }
+
       /**
        * Set time offset between client and server and store it to session
        * Offset is computed as client time - server time
@@ -353,29 +356,29 @@ if (!class_exists('Gpf_Rpc_MultiRequest', false)) {
        */
       private $json;
       protected $serverClassName = 'Gpf_Rpc_Server';
-  
+
       private $sessionId = null;
-  
+
       private $debugRequests = false;
-  
+
       /**
        * @var Gpf_Rpc_MultiRequest
        */
       private static $instance;
-  
+
       public function __construct() {
           $this->json = new Gpf_Rpc_Json();
           $this->requests = new Gpf_Rpc_Array();
       }
-  
+
       public function useNewStyleRequestsEncoding($useNewStyle) {
           $this->useNewStyleRequestsEncoding = $useNewStyle;
       }
-      
+
       public function setMaxTimeout($timeout) {
           $this->maxTimeout = $timeout;
       }
-  
+
       /**
        * @return Gpf_Rpc_MultiRequest
        */
@@ -385,38 +388,38 @@ if (!class_exists('Gpf_Rpc_MultiRequest', false)) {
           }
           return self::$instance;
       }
-  
+
       public static function setInstance(Gpf_Rpc_MultiRequest $instance) {
           self::$instance = $instance;
       }
-  
+
       public function add(Gpf_Rpc_Request $request) {
           $this->requests->add($request);
       }
-  
+
       protected function sendRequest($requestBody) {
           $request = new Gpf_Net_Http_Request();
-  
+
           $request->setMethod('POST');
           $request->setBody(Gpf_Rpc_Server::BODY_DATA_NAME . '=' . urlencode($requestBody));
           $request->setUrl($this->url);
           if ($this->maxTimeout != '') {
               $request->setMaxTimeout($this->maxTimeout);
           }
-  
+
           $client = new Gpf_Net_Http_Client();
           $response = $client->execute($request);
           return $response->getBody();
       }
-  
+
       public function setSessionId($sessionId) {
           $this->sessionId = $sessionId;
       }
-  
+
       public function setDebugRequests($debug) {
           $this->debugRequests = $debug;
       }
-  
+
       public function send() {
           $request = new Gpf_Rpc_Request($this->serverClassName, Gpf_Rpc_Server::RUN_METHOD);
           if ($this->useNewStyleRequestsEncoding) {
@@ -434,15 +437,15 @@ if (!class_exists('Gpf_Rpc_MultiRequest', false)) {
               echo "RESPONSE: ".$responseText."<br/><br/>";
           }
           $responseArray = $this->json->decode($responseText);
-  
+
           if (!is_array($responseArray)) {
               throw new Gpf_Exception("Response decoding failed: not array. Received text: $responseText");
           }
-  
+
           if (count($responseArray) != $this->requests->getCount()) {
               throw new Gpf_Exception("Response decoding failed: Number of responses is not same as number of requests");
           }
-  
+
           $exception = false;
           foreach ($responseArray as $index => $response) {
               if (is_object($response) && isset($response->e)) {
@@ -463,15 +466,15 @@ if (!class_exists('Gpf_Rpc_MultiRequest', false)) {
               throw new Gpf_Rpc_ExecutionException($messages);
           }
       }
-  
+
       public function setUrl($url) {
           $this->url = $url;
       }
-  
+
       public function getUrl() {
           return $this->url;
       }
-  
+
       private function getCookies() {
           $cookiesString = '';
           foreach ($_COOKIE as $name => $value) {
@@ -480,7 +483,7 @@ if (!class_exists('Gpf_Rpc_MultiRequest', false)) {
           return $cookiesString;
       }
   }
-  
+
 
 } //end Gpf_Rpc_MultiRequest
 
@@ -491,7 +494,7 @@ if (!class_exists('Gpf_Rpc_Params', false)) {
       const METHOD_NAME = 'M';
       const SESSION_ID = 'S';
       const ACCOUNT_ID = 'aid';
-  
+
       function __construct($params = null) {
           if($params === null) {
               $this->params = new stdClass();
@@ -499,7 +502,7 @@ if (!class_exists('Gpf_Rpc_Params', false)) {
           }
           $this->params = $params;
       }
-  
+
       public static function createGetRequest($className, $methodName = 'execute', $formRequest = false, $formResponse = false) {
           $requestData = array();
           $requestData[self::CLASS_NAME] = $className;
@@ -508,7 +511,7 @@ if (!class_exists('Gpf_Rpc_Params', false)) {
           $requestData[Gpf_Rpc_Server::FORM_RESPONSE] = $formResponse ? Gpf::YES : '';
           return $requestData;
       }
-  
+
       /**
        *
        * @param unknown_type $className
@@ -525,20 +528,20 @@ if (!class_exists('Gpf_Rpc_Params', false)) {
           }
           return $params;
       }
-  
+
       public function setArrayParams(array $params) {
           foreach ($params as $name => $value) {
               $this->add($name, $value);
           }
       }
-  
+
       public function exists($name) {
           if(!is_object($this->params) || !array_key_exists($name, $this->params)) {
               return false;
           }
           return true;
       }
-  
+
       /**
        *
        * @param unknown_type $name
@@ -550,26 +553,26 @@ if (!class_exists('Gpf_Rpc_Params', false)) {
           }
           return $this->params->{$name};
       }
-  
+
       public function set($name, $value) {
           if(!$this->exists($name)) {
               return;
           }
           $this->params->{$name} = $value;
       }
-  
+
       public function add($name, $value) {
           $this->params->{$name} = $value;
       }
-  
+
       public function getClass() {
           return $this->get(self::CLASS_NAME);
       }
-  
+
       public function getMethod() {
           return $this->get(self::METHOD_NAME);
       }
-  
+
       public function getSessionId() {
           $sessionId = $this->get(self::SESSION_ID);
           if ($sessionId === null || strlen(trim($sessionId)) == 0) {
@@ -577,48 +580,51 @@ if (!class_exists('Gpf_Rpc_Params', false)) {
           }
           return $sessionId;
       }
-      
+
       public function clearSessionId() {
           $this->set(self::SESSION_ID, null);
       }
-  
+
       public function getAccountId() {
           return $this->get(self::ACCOUNT_ID);
       }
-  
+
       public function toObject() {
           return $this->params;
       }
-  
+
       public function toText() {
           throw new Gpf_Exception("Unimplemented");
       }
   }
-  
+
 
 } //end Gpf_Rpc_Params
 
 if (!class_exists('Gpf_Exception', false)) {
   class Gpf_Exception extends Exception {
-  
+
       private $id;
-  
+
       public function __construct($message,$code = null) {
+          if (defined('FULL_EXCEPTION_TRACE')) {
+              $message .= "<br>\nTRACE:<br>\n" . $this->getTraceAsString();
+          }
           parent::__construct($message,$code);
       }
-  
+
       protected function logException() {
           Gpf_Log::error($this->getMessage());
       }
-  
+
       public function setId($id) {
           $this->id = $id;
       }
-  
+
       public function getId() {
           return $this->id;
       }
-  
+
   }
 
 } //end Gpf_Exception
@@ -628,7 +634,7 @@ if (!class_exists('Gpf_Data_RecordSetNoRowException', false)) {
       public function __construct($keyValue) {
           parent::__construct("'Row $keyValue does not exist");
       }
-      
+
       protected function logException() {
       }
   }
@@ -637,7 +643,7 @@ if (!class_exists('Gpf_Data_RecordSetNoRowException', false)) {
 
 if (!class_exists('Gpf_Rpc_ExecutionException', false)) {
   class Gpf_Rpc_ExecutionException extends Gpf_Exception {
-       
+
       function __construct($message) {
           parent::__construct('RPC Execution exception: ' . $message);
       }
@@ -647,25 +653,25 @@ if (!class_exists('Gpf_Rpc_ExecutionException', false)) {
 
 if (!class_exists('Gpf_Rpc_Object', false)) {
   class Gpf_Rpc_Object extends Gpf_Object implements Gpf_Rpc_Serializable {
-      
+
       private $object;
-      
+
       public function __construct($object = null) {
           $this->object = $object;
       }
-      
+
       public function toObject() {
           if ($this->object != null) {
               return $this->object;
           }
           return $this;
       }
-      
+
       public function toText() {
           return var_dump($this);
       }
   }
-  
+
 
 } //end Gpf_Rpc_Object
 
@@ -678,18 +684,18 @@ if (!class_exists('Gpf_Rpc_Request', false)) {
       protected $apiSessionObject = null;
       private $useNewStyleRequestsEncoding = false;
       private $maxTimeout = null;
-  
+
       /**
        * @var Gpf_Rpc_MultiRequest
        */
       private $multiRequest;
-  
+
       /**
        * @var Gpf_Rpc_Params
        */
       protected $params;
       private $accountId = null;
-  
+
       public function __construct($className, $methodName, Gpf_Api_Session $apiSessionObject = null) {
           $this->className = $className;
           $this->methodName = $methodName;
@@ -699,19 +705,19 @@ if (!class_exists('Gpf_Rpc_Request', false)) {
               $this->apiSessionObject = $apiSessionObject;
           }
       }
-      
+
       public function setMaxTimeout($timeout) {
           $this->maxTimeout = $timeout;
       }
-  
+
       public function useNewStyleRequestsEncoding($useNewStyle) {
           $this->useNewStyleRequestsEncoding = $useNewStyle;
       }
-  
+
       public function setAccountId($accountId) {
           $this->accountId = $accountId;
       }
-  
+
       public function addParam($name, $value) {
           if(is_scalar($value) || is_null($value)) {
               $this->params->add($name, $value);
@@ -723,7 +729,7 @@ if (!class_exists('Gpf_Rpc_Request', false)) {
           }
           throw new Gpf_Exception("Cannot add request param: Value ($name=$value) is not scalar or Gpf_Rpc_Serializable");
       }
-  
+
       /**
        *
        * @return Gpf_Rpc_MultiRequest
@@ -734,12 +740,12 @@ if (!class_exists('Gpf_Rpc_Request', false)) {
           }
           return $this->multiRequest;
       }
-  
+
       public function setUrl($url) {
           $this->multiRequest = new Gpf_Rpc_MultiRequest();
           $this->multiRequest->setUrl($url);
       }
-  
+
       public function send() {
           if($this->apiSessionObject != null) {
               $this->multiRequest = new Gpf_Rpc_MultiRequest();
@@ -749,38 +755,38 @@ if (!class_exists('Gpf_Rpc_Request', false)) {
               $this->multiRequest->setSessionId($this->apiSessionObject->getSessionId());
               $this->multiRequest->setDebugRequests($this->apiSessionObject->getDebug());
           }
-           
+
           $multiRequest = $this->getMultiRequest();
           $multiRequest->add($this);
           $multiRequest->useNewStyleRequestsEncoding($this->useNewStyleRequestsEncoding);
           $multiRequest->setMaxTimeout($this->maxTimeout);
       }
-  
+
       public function sendNow() {
           $this->send();
           $this->getMultiRequest()->send();
       }
-  
+
       public function setResponseError($message) {
           $this->responseError = $message;
       }
-  
+
       public function getResponseError() {
           return $this->responseError;
       }
-  
+
       public function setResponse($response) {
           $this->response = $response;
       }
-  
+
       public function toObject() {
           return $this->params->toObject();
       }
-  
+
       public function toText() {
           throw new Gpf_Exception("Unimplemented");
       }
-  
+
       /**
        *
        * @return stdClass
@@ -794,16 +800,16 @@ if (!class_exists('Gpf_Rpc_Request', false)) {
           }
           return $this->response;
       }
-  
+
       final public function getResponseObject() {
           return new Gpf_Rpc_Object($this->getStdResponse());
       }
-  
+
       private function setRequiredParams($className, $methodName) {
           $this->addParam(Gpf_Rpc_Params::CLASS_NAME, $className);
           $this->addParam(Gpf_Rpc_Params::METHOD_NAME, $methodName);
       }
-  
+
       /**
        * @param Gpf_Rpc_Params $params
        */
@@ -813,14 +819,14 @@ if (!class_exists('Gpf_Rpc_Request', false)) {
           $this->setRequiredParams($originalParams->getClass(), $originalParams->getMethod());
       }
   }
-  
+
 
 } //end Gpf_Rpc_Request
 
 if (!interface_exists('Gpf_HttpResponse', false)) {
   interface Gpf_HttpResponse {
       public function setCookieValue($name, $value = null, $expire = null, $path = null, $domain = null, $secure = null, $httpOnly = null);
-      
+
       public function setHeaderValue($name, $value, $replace = true, $httpResponseCode = null);
   }
 
@@ -833,7 +839,7 @@ if (!class_exists('Gpf_Http', false)) {
        * @var Gpf_HttpResponse
        */
       private static $instance = null;
-      
+
       /**
        * @return Gpf_Http
        */
@@ -843,19 +849,19 @@ if (!class_exists('Gpf_Http', false)) {
           }
           return self::$instance;
       }
-      
+
       public static function setInstance(Gpf_HttpResponse $instance) {
           self::$instance = $instance;
       }
-      
+
       public static function setCookie($name, $value = null, $expire = null, $path = null, $domain = null, $secure = null, $httpOnly = null) {
           self::getInstance()->setCookieValue($name, $value, $expire, $path, $domain, $secure, $httpOnly);
       }
-      
+
       public static function setHeader($name, $value, $httpResponseCode = null) {
           self::getInstance()->setHeaderValue($name, $value, true, $httpResponseCode);
       }
-      
+
       public function setHeaderValue($name, $value, $replace = true, $httpResponseCode = null) {
           $fileName = '';
           $line = '';
@@ -864,25 +870,29 @@ if (!class_exists('Gpf_Http', false)) {
           }
           header($name . ': ' . $value, $replace, $httpResponseCode);
       }
-      
+
       public function setCookieValue($name, $value = null, $expire = null, $path = null, $domain = null, $secure = null, $httpOnly = null) {
           setcookie($name, $value, $expire, $path, $domain, $secure, $httpOnly);
       }
-      
+
       public static function getCookie($name) {
           if (!array_key_exists($name, $_COOKIE)) {
               return null;
           }
           return $_COOKIE[$name];
       }
-      
+
       public static function getUserAgent() {
+          $userAgent = '';
           if (isset($_SERVER['HTTP_USER_AGENT'])) {
-              return $_SERVER['HTTP_USER_AGENT'];
+              $userAgent .= $_SERVER['HTTP_USER_AGENT'];
           }
-          return null;
+          if (isset($_SERVER['HTTP_ACCEPT_LANGUAGE'])) {
+              $userAgent .= ' - ' . $_SERVER['HTTP_ACCEPT_LANGUAGE'];
+          }
+          return $userAgent;
       }
-  
+
       public static function getRemoteIp() {
           if (isset($_SERVER['HTTP_X_FORWARDED_FOR'])) {
               $ip = $_SERVER['HTTP_X_FORWARDED_FOR'];
@@ -899,7 +909,7 @@ if (!class_exists('Gpf_Http', false)) {
           }
           return '';
       }
-  
+
       public static function isSSL() {
           if (isset($_SERVER['HTTP_X_FORWARDED_PROTO']) && strtolower($_SERVER['HTTP_X_FORWARDED_PROTO']) == "https") {
               return true;
@@ -909,7 +919,7 @@ if (!class_exists('Gpf_Http', false)) {
           }
           return false;
       }
-  
+
       private static function isValidIp($ip) {
           if(filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE)) {
               return true;
@@ -930,7 +940,7 @@ if (!interface_exists('Gpf_Templates_HasAttributes', false)) {
 if (!class_exists('Gpf_Data_RecordHeader', false)) {
   class Gpf_Data_RecordHeader extends Gpf_Object {
       private $ids = array();
-      
+
       /**
        * Create Record header object
        *
@@ -940,39 +950,46 @@ if (!class_exists('Gpf_Data_RecordHeader', false)) {
           if($headerArray === null) {
               return;
           }
-          
+
+          if (!$this->isIterable($headerArray)) {
+              $e = new Gpf_Exception('');
+              Gpf_Log::error('Not correct header for RecordHeader, trace: '.$e->getTraceAsString());
+
+              return;
+          }
+
           foreach ($headerArray as $id) {
               $this->add($id);
           }
       }
-      
+
       public function contains($id) {
           return array_key_exists($id, $this->ids);
       }
-  
+
       public function add($id) {
           if($this->contains($id)) {
               return;
           }
-  
+
           $this->ids[$id] = count($this->ids);
       }
-  
+
       public function getIds() {
           return array_keys($this->ids);
       }
-  
+
       public function getIndex($id) {
           if(!$this->contains($id)) {
               throw new Gpf_Exception("Unknown column '" . $id ."'");
           }
           return $this->ids[$id];
       }
-      
+
       public function getSize() {
           return count($this->ids);
       }
-  
+
       public function toArray() {
           $response = array();
           foreach ($this->ids as $columnId => $columnIndex) {
@@ -980,7 +997,7 @@ if (!class_exists('Gpf_Data_RecordHeader', false)) {
           }
           return $response;
       }
-          
+
       public function toObject() {
           $result = array();
           foreach ($this->ids as $columnId => $columnIndex) {
@@ -988,15 +1005,19 @@ if (!class_exists('Gpf_Data_RecordHeader', false)) {
           }
           return $result;
       }
+
+      private function isIterable($var) {
+          return (is_array($var) || $var instanceof Traversable || $var instanceof stdClass);
+      }
   }
-  
+
 
 } //end Gpf_Data_RecordHeader
 
 if (!interface_exists('Gpf_Data_Row', false)) {
   interface Gpf_Data_Row {
       public function get($name);
-  
+
       public function set($name, $value);
   }
 
@@ -1012,7 +1033,7 @@ if (!class_exists('Gpf_Data_Record', false)) {
        */
       private $header;
       private $position;
-  
+
       /**
        * Create record
        *
@@ -1029,7 +1050,7 @@ if (!class_exists('Gpf_Data_Record', false)) {
               $this->record[] = null;
           }
       }
-      
+
       function getAttributes() {
           $ret = array();
           foreach ($this as $name => $value) {
@@ -1037,70 +1058,74 @@ if (!class_exists('Gpf_Data_Record', false)) {
           }
           return $ret;
       }
-      
+
       /**
        * @return Gpf_Data_RecordHeader
        */
       public function getHeader() {
           return $this->header;
       }
-      
+
       public function contains($id) {
           return $this->header->contains($id);
       }
-      
+
       public function get($id) {
           $index = $this->header->getIndex($id);
           return $this->record[$index];
       }
-  
+
       public function set($id, $value) {
           $index = $this->header->getIndex($id);
           $this->record[$index] = $value;
       }
-      
+
       public function add($id, $value) {
           $this->header->add($id);
           $this->set($id, $value);
       }
-      
+
       public function toObject() {
           return $this->record;
       }
-      
+
       public function loadFromObject(array $array) {
           $this->record = $array;
       }
-      
+
       public function toText() {
           return implode('-', $this->record);
       }
-  
+
       public function current() {
           if(!isset($this->record[$this->position])) {
               return null;
           }
           return $this->record[$this->position];
       }
-  
+
       public function key() {
           $ids = $this->header->getIds();
           return $ids[$this->position];
       }
-  
+
       public function next() {
           $this->position++;
       }
-  
+
       public function rewind() {
           $this->position = 0;
       }
-  
+
       public function valid() {
           return $this->position < $this->header->getSize();
       }
+
+      public function translateRowColumn($column) {
+          $this->set($column, $this->_localize($this->get($column)));
+      }
   }
-  
+
 
 } //end Gpf_Data_Record
 
@@ -1111,25 +1136,25 @@ if (!class_exists('Gpf_Data_Grid', false)) {
        */
   	private $recordset;
       private $totalCount;
-      
+
       public function loadFromObject(stdClass  $object) {
           $this->recordset = new Gpf_Data_RecordSet();
           $this->recordset->loadFromObject($object->rows);
           $this->totalCount = $object->count;
       }
-      
+
       /**
        * @return Gpf_Data_RecordSet
        */
       public function getRecordset() {
       	return $this->recordset;
       }
-      
+
       public function getTotalCount() {
       	return $this->totalCount;
       }
   }
-  
+
 
 } //end Gpf_Data_Grid
 
@@ -1139,7 +1164,7 @@ if (!class_exists('Gpf_Data_Filter', false)) {
       const NOT_LIKE = "NL";
       const EQUALS = "E";
       const NOT_EQUALS = "NE";
-      
+
       const DATE_EQUALS = "D=";
       const DATE_GREATER = "D>";
       const DATE_LOWER = "D<";
@@ -1151,7 +1176,7 @@ if (!class_exists('Gpf_Data_Filter', false)) {
       const TIME_LOWER = "T<";
       const TIME_EQUALS_GREATER = "T>=";
       const TIME_EQUALS_LOWER = "T<=";
-      
+
       const RANGE_TODAY = 'T';
       const RANGE_YESTERDAY = 'Y';
       const RANGE_LAST_7_DAYS = 'L7D';
@@ -1165,40 +1190,40 @@ if (!class_exists('Gpf_Data_Filter', false)) {
       const RANGE_LAST_MONTH = 'LM';
       const RANGE_THIS_YEAR = 'TY';
       const RANGE_LAST_YEAR = 'LY';
-                  
+
   	private $code;
   	private $operator;
   	private $value;
-  	
+
   	public function __construct($code, $operator, $value) {
   		$this->code = $code;
   		$this->operator = $operator;
   		$this->value = $value;
   	}
-  	
+
   	public function toObject() {
   		return array($this->code, $this->operator, $this->value);
   	}
-  	
+
   	public function toText() {
   		throw new Gpf_Exception("Unsupported");
   	}
   }
-  
+
 
 } //end Gpf_Data_Filter
 
 if (!class_exists('Gpf_Rpc_GridRequest', false)) {
   class Gpf_Rpc_GridRequest extends Gpf_Rpc_Request {
-  
+
   	private $filters = array();
-  	
+
   	private $limit = '';
   	private $offset = '';
-  	
+
   	private $sortColumn = '';
   	private $sortAscending = false;
-  	
+
       /**
        * @return Gpf_Data_Grid
        */
@@ -1207,19 +1232,19 @@ if (!class_exists('Gpf_Rpc_GridRequest', false)) {
           $response->loadFromObject($this->getStdResponse());
           return $response;
       }
-      
+
       public function getFilters() {
           return $this->filters;
       }
-  
+
       /**
-       * 
+       *
        * @return Gpf_Rpc_Params
        */
       public function getParams() {
           return $this->params;
       }
-  
+
   	/**
        * adds filter to grid
        *
@@ -1230,17 +1255,17 @@ if (!class_exists('Gpf_Rpc_GridRequest', false)) {
       public function addFilter($code, $operator, $value) {
       	$this->filters[] = new Gpf_Data_Filter($code, $operator, $value);
       }
-      
+
       public function setLimit($offset, $limit) {
       	$this->offset = $offset;
       	$this->limit = $limit;
       }
-      
+
       public function setSorting($sortColumn, $sortAscending = false) {
       	$this->sortColumn = $sortColumn;
       	$this->sortAscending = $sortAscending;
       }
-      
+
       public function send() {
       	if(count($this->filters) > 0) {
       		$this->addParam("filters", $this->getFiltersParameter());
@@ -1255,49 +1280,49 @@ if (!class_exists('Gpf_Rpc_GridRequest', false)) {
   		if($this->limit !== '') {
   			$this->addParam("limit", $this->limit);
   		}
-  		
+
       	parent::send();
       }
-      
+
       protected function getFiltersParameter() {
       	$filters = new Gpf_Rpc_Array();
-      	
+
       	foreach($this->filters as $filter) {
       		$filters->add($filter);
       	}
-      	
+
       	return $filters;
       }
   }
-  
-  
+
+
 
 } //end Gpf_Rpc_GridRequest
 
 if (!class_exists('Gpf_Data_RecordSet', false)) {
   class Gpf_Data_RecordSet extends Gpf_Object implements IteratorAggregate, Gpf_Rpc_Serializable {
-  
+
       const SORT_ASC = 'ASC';
       const SORT_DESC = 'DESC';
-  
+
       protected $_array;
       /**
        * @var Gpf_Data_RecordHeader
        */
       private $_header;
-  
+
       function __construct() {
           $this->init();
       }
-  
+
       public function loadFromArray($rows) {
           $this->setHeader($rows[0]);
-  
+
           for ($i = 1; $i < count($rows); $i++) {
               $this->add($rows[$i]);
           }
       }
-  
+
       public function setHeader($header) {
           if($header instanceof Gpf_Data_RecordHeader) {
               $this->_header = $header;
@@ -1305,18 +1330,22 @@ if (!class_exists('Gpf_Data_RecordSet', false)) {
           }
           $this->_header = new Gpf_Data_RecordHeader($header);
       }
-  
+
       /**
        * @return Gpf_Data_RecordHeader
        */
       public function getHeader() {
           return $this->_header;
       }
-  
+
       public function addRecord(Gpf_Data_Record $record) {
           $this->_array[] = $record;
       }
-  
+
+      public function removeRecord($i) {
+          unset($this->_array[$i]);
+      }
+
       /**
        * Adds new row to RecordSet
        *
@@ -1325,14 +1354,14 @@ if (!class_exists('Gpf_Data_RecordSet', false)) {
       public function add($record) {
           $this->addRecord($this->getRecordObject($record));
       }
-  
+
       /**
        * @return Gpf_Data_Record
        */
       public function createRecord() {
           return new Gpf_Data_Record($this->_header);
       }
-  
+
       public function toObject() {
           $response = array();
           $response[] = $this->_header->toObject();
@@ -1341,7 +1370,7 @@ if (!class_exists('Gpf_Data_RecordSet', false)) {
           }
           return $response;
       }
-  
+
       public function loadFromObject($array) {
           if($array === null) {
               throw new Gpf_Exception('Array must be not NULL');
@@ -1353,7 +1382,7 @@ if (!class_exists('Gpf_Data_RecordSet', false)) {
               $this->loadRecordFromObject($record);
           }
       }
-  
+
       public function sort($column, $sortType = 'ASC') {
           if (!$this->_header->contains($column)) {
               throw new Gpf_Exception('Undefined column');
@@ -1361,11 +1390,11 @@ if (!class_exists('Gpf_Data_RecordSet', false)) {
           $sorter = new Gpf_Data_RecordSet_Sorter($column, $sortType);
           $this->_array = $sorter->sort($this->_array);
       }
-  
+
       protected function loadRecordFromObject(Gpf_Data_Record $record) {
           $this->_array[] = $record;
       }
-  
+
       public function toArray() {
           $response = array();
           foreach ($this->_array as $record) {
@@ -1373,7 +1402,7 @@ if (!class_exists('Gpf_Data_RecordSet', false)) {
           }
           return $response;
       }
-  
+
       public function toText() {
           $text = '';
           foreach ($this->_array as $record) {
@@ -1381,7 +1410,7 @@ if (!class_exists('Gpf_Data_RecordSet', false)) {
           }
           return $text;
       }
-  
+
       /**
        * Return number of rows in recordset
        *
@@ -1390,14 +1419,14 @@ if (!class_exists('Gpf_Data_RecordSet', false)) {
       public function getSize() {
           return count($this->_array);
       }
-  
+
       /**
        * @return Gpf_Data_Record
        */
       public function get($i) {
           return $this->_array[$i];
       }
-  
+
       /**
        * @param array/Gpf_Data_Record $record
        * @return Gpf_Data_Record
@@ -1408,19 +1437,19 @@ if (!class_exists('Gpf_Data_RecordSet', false)) {
           }
           return $record;
       }
-  
+
       private function init() {
           $this->_array = array();
           $this->_header = new Gpf_Data_RecordHeader();
       }
-  
+
       public function clear() {
           $this->init();
       }
-  
+
       public function load(Gpf_SqlBuilder_SelectBuilder $select) {
           $this->init();
-  
+
           foreach ($select->select->getColumns() as $column) {
               $this->_header->add($column->getAlias());
           }
@@ -1429,7 +1458,7 @@ if (!class_exists('Gpf_Data_RecordSet', false)) {
               $this->add($rowArray);
           }
       }
-  
+
       /**
        *
        * @return ArrayIterator
@@ -1437,21 +1466,21 @@ if (!class_exists('Gpf_Data_RecordSet', false)) {
       public function getIterator() {
           return new ArrayIterator($this->_array);
       }
-  
+
       public function getRecord($keyValue = null) {
           if(!array_key_exists($keyValue, $this->_array)) {
               return $this->createRecord();
           }
           return $this->_array[$keyValue];
       }
-  
+
       public function addColumn($id, $defaultValue = "") {
           $this->_header->add($id);
           foreach ($this->_array as $record) {
               $record->add($id, $defaultValue);
           }
       }
-  
+
       /**
        * Creates shalow copy of recordset containing only headers
        *
@@ -1463,29 +1492,29 @@ if (!class_exists('Gpf_Data_RecordSet', false)) {
          return $copy;
       }
   }
-  
+
   class Gpf_Data_RecordSet_Sorter {
-  
+
       private $sortColumn;
       private $sortType;
-  
+
       function __construct($column, $sortType) {
           $this->sortColumn = $column;
           $this->sortType = $sortType;
       }
-  
+
       public function sort(array $sortedArray) {
           usort($sortedArray, array($this, 'compareRecords'));
           return $sortedArray;
       }
-  
+
       private function compareRecords($record1, $record2) {
           if ($record1->get($this->sortColumn) == $record2->get($this->sortColumn)) {
               return 0;
           }
           return $this->compare($record1->get($this->sortColumn), $record2->get($this->sortColumn));
       }
-  
+
       private function compare($value1, $value2) {
           if ($this->sortType == Gpf_Data_RecordSet::SORT_ASC) {
               return ($value1 < $value2) ? -1 : 1;
@@ -1499,7 +1528,7 @@ if (!class_exists('Gpf_Data_RecordSet', false)) {
 if (!class_exists('Gpf_Data_IndexedRecordSet', false)) {
   class Gpf_Data_IndexedRecordSet extends Gpf_Data_RecordSet {
       private $key;
-  
+
       /**
        *
        * @param int $keyIndex specifies which column should be used as a key
@@ -1508,11 +1537,11 @@ if (!class_exists('Gpf_Data_IndexedRecordSet', false)) {
           parent::__construct();
           $this->key = $key;
       }
-      
+
       public function addRecord(Gpf_Data_Record $record) {
           $this->_array[$record->get($this->key)] = $record;
       }
-      
+
       /**
        * @param String $keyValue
        * @return Gpf_Data_Record
@@ -1528,11 +1557,11 @@ if (!class_exists('Gpf_Data_IndexedRecordSet', false)) {
           }
           return $this->_array[$keyValue];
       }
-      
-      protected function loadRecordFromObject(Gpf_Data_Record $record) {    
-          $this->_array[$record->get($this->key)] = $record; 
-      }                
-          
+
+      protected function loadRecordFromObject(Gpf_Data_Record $record) {
+          $this->_array[$record->get($this->key)] = $record;
+      }
+
       /**
        * @param String $keyValue
        * @return Gpf_Data_Record
@@ -1543,7 +1572,7 @@ if (!class_exists('Gpf_Data_IndexedRecordSet', false)) {
           }
           return $this->_array[$keyValue];
       }
-      
+
       /**
        * @param String $keyValue
        * @return boolean
@@ -1551,7 +1580,7 @@ if (!class_exists('Gpf_Data_IndexedRecordSet', false)) {
       public function existsRecord($keyValue) {
           return isset($this->_array[$keyValue]);
       }
-      
+
       /**
        * @param String $sortOptions (SORT_ASC, SORT_DESC, SORT_REGULAR, SORT_NUMERIC, SORT_STRING)
        * @return boolean
@@ -1560,23 +1589,23 @@ if (!class_exists('Gpf_Data_IndexedRecordSet', false)) {
           return array_multisort($this->_array, $sortOptions);
       }
   }
-  
+
 
 } //end Gpf_Data_IndexedRecordSet
 
 if (!class_exists('Gpf_Net_Http_Request', false)) {
   class Gpf_Net_Http_Request extends Gpf_Object {
   	const CRLF = "\r\n";
-  
+
   	private $method = 'GET';
   	private $url;
-  
+
   	//proxy server
   	private $proxyServer = '';
   	private $proxyPort = '';
   	private $proxyUser = '';
   	private $proxyPassword = '';
-  
+
   	//URL components
   	private $scheme = 'http';
   	private $host = '';
@@ -1587,20 +1616,20 @@ if (!class_exists('Gpf_Net_Http_Request', false)) {
   	private $query = '';
   	private $fragment = '';
   	private $cookies = '';
-  	
+
   	private $maxTimeout = null;
-  
+
   	private $body = '';
   	private $headers = array();
-  
+
   	public function setCookies($cookies) {
   		$this->cookies = $cookies;
   	}
-  
+
   	public function getCookies() {
   		return $this->cookies;
   	}
-  
+
       public function getCookiesString() {
           $cookies = '';
           if (!is_array($this->cookies)) {
@@ -1611,28 +1640,28 @@ if (!class_exists('Gpf_Net_Http_Request', false)) {
           }
           return $cookies;
       }
-      
+
       public function getMaxTimeout() {
           return $this->maxTimeout;
       }
-      
+
       public function setMaxTimeout($timeout) {
           $this->maxTimeout = $timeout;
       }
-  
+
   	public function getCookiesHeader() {
   		return "Cookie: " . $this->getCookiesString();
   	}
-  
+
   	public function setUrl($url) {
   		$this->url = $url;
   		$this->parseUrl();
   	}
-  
+
   	public function getUrl() {
   		return $this->url;
   	}
-  
+
   	private function parseUrl() {
   		$components = parse_url($this->url);
   		if (array_key_exists('scheme', $components)) {
@@ -1660,53 +1689,53 @@ if (!class_exists('Gpf_Net_Http_Request', false)) {
   			$this->fragment = $components['fragment'];
   		}
   	}
-  
+
   	public function getScheme() {
   		return $this->scheme;
   	}
-  
+
   	public function getHost() {
   		if (strlen($this->proxyServer)) {
   			return $this->proxyServer;
   		}
   		return $this->host;
   	}
-  
+
   	public function getPort() {
   		if (strlen($this->proxyServer)) {
   			return $this->proxyPort;
   		}
-  
+
   		if (strlen($this->port)) {
   			return $this->port;
   		}
   		return 80;
   	}
-  
+
   	public function getHttpUser() {
   		return $this->http_user;
   	}
-  
+
       public function setHttpUser($user) {
           $this->http_user = $user;
       }
-  
+
   	public function getHttpPassword() {
   		return $this->http_password;
   	}
-  
+
       public function setHttpPassword($pass) {
           $this->http_password = $pass;
       }
-  
+
   	public function getPath() {
   		return $this->path;
   	}
-  
+
   	public function getQuery() {
   		return $this->query;
   	}
-  
+
   	public function addQueryParam($name, $value) {
   		if (is_array($value)) {
   			foreach($value as $key => $subValue) {
@@ -1717,11 +1746,11 @@ if (!class_exists('Gpf_Net_Http_Request', false)) {
   		$this->query .= ($this->query == '') ? '?' : '&';
   		$this->query .= $name.'='.urlencode($value);
   	}
-  
+
   	public function getFragment() {
   		return $this->fragment;
   	}
-  
+
   	/**
   	 * Set if request method is GET or POST
   	 *
@@ -1734,7 +1763,7 @@ if (!class_exists('Gpf_Net_Http_Request', false)) {
   		}
   		$this->method = $method;
   	}
-  
+
   	/**
   	 * get the request method
   	 *
@@ -1744,7 +1773,7 @@ if (!class_exists('Gpf_Net_Http_Request', false)) {
   	public function getMethod() {
   		return $this->method;
   	}
-  
+
   	/**
   	 * In case request should be redirected through proxy server, set proxy server settings
   	 * This function should be called after function setHost !!!
@@ -1760,31 +1789,31 @@ if (!class_exists('Gpf_Net_Http_Request', false)) {
   		$this->proxyUser = $user;
   		$this->proxyPassword = $password;
   	}
-  
+
   	public function getProxyServer() {
   		return $this->proxyServer;
   	}
-  
+
   	public function getProxyPort() {
   		return $this->proxyPort;
   	}
-  
+
   	public function getProxyUser() {
   		return $this->proxyUser;
   	}
-  
+
   	public function getProxyPassword() {
   		return $this->proxyPassword;
   	}
-  
+
   	public function setBody($body) {
   		$this->body = $body;
   	}
-  
+
   	public function getBody() {
   		return $this->body;
   	}
-  
+
   	/**
   	 * Set header value
   	 *
@@ -1794,7 +1823,7 @@ if (!class_exists('Gpf_Net_Http_Request', false)) {
   	public function setHeader($name, $value) {
   		$this->headers[$name] = $value;
   	}
-  
+
   	/**
   	 * Get header value
   	 *
@@ -1807,7 +1836,7 @@ if (!class_exists('Gpf_Net_Http_Request', false)) {
   		}
   		return null;
   	}
-  
+
   	/**
   	 * Return array of headers
   	 *
@@ -1820,7 +1849,7 @@ if (!class_exists('Gpf_Net_Http_Request', false)) {
   		}
   		return $headers;
   	}
-  
+
   	private function initHeaders() {
   		if ($this->getPort() == '80') {
   			$this->setHeader('Host', $this->getHost());
@@ -1848,17 +1877,17 @@ if (!class_exists('Gpf_Net_Http_Request', false)) {
   		if ($this->getHttpPassword() != '' && $this->getHttpUser() != '') {
               $this->setHeader('Authorization', 'Basic ' . base64_encode($this->getHttpUser() . ':' . $this->getHttpPassword()));
   		}
-  
+
   		$this->setHeader('Content-Length', strlen($this->getBody()));
   		$this->setHeader('Connection', 'close');
-  
+
   		if (strlen($this->proxyUser)) {
   			$this->setHeader('Proxy-Authorization',
               'Basic ' . base64_encode ($this->proxyUser . ':' . $this->proxyPassword));
   		}
-  
+
   	}
-  
+
   	public function getUri() {
   		$uri = $this->getPath();
   		if (strlen($this->getQuery())) {
@@ -1866,7 +1895,7 @@ if (!class_exists('Gpf_Net_Http_Request', false)) {
   		}
   		return $uri;
   	}
-  
+
   	public function toString() {
   		$this->initHeaders();
   		$out = sprintf('%s %s HTTP/1.0' . self::CRLF, $this->getMethod(), $this->getUri());
@@ -1874,7 +1903,7 @@ if (!class_exists('Gpf_Net_Http_Request', false)) {
   		$out .= self::CRLF . $this->getBody();
   		return $out;
   	}
-  
+
   }
 
 } //end Gpf_Net_Http_Request
@@ -1882,22 +1911,22 @@ if (!class_exists('Gpf_Net_Http_Request', false)) {
 if (!class_exists('Gpf_Net_Http_ClientBase', false)) {
   abstract class Gpf_Net_Http_ClientBase extends Gpf_Object {
       const CONNECTION_TIMEOUT = 20;
-  
+
       //TODO: rename this method to "send()"
       /**
        * @param Gpf_Net_Http_Request $request
        * @return Gpf_Net_Http_Response
        */
       public function execute(Gpf_Net_Http_Request $request) {
-  
+
           if (!$this->isNetworkingEnabled()) {
               throw new Gpf_Exception($this->_('Network connections are disabled'));
           }
-  
+
           if (!strlen($request->getUrl())) {
               throw new Gpf_Exception('No URL defined.');
           }
-  
+
           $this->setProxyServer($request);
           if (Gpf_Php::isFunctionEnabled('curl_init') && Gpf_Php::isFunctionEnabled('curl_exec')) {
               return $this->executeWithCurl($request);
@@ -1905,9 +1934,9 @@ if (!class_exists('Gpf_Net_Http_ClientBase', false)) {
               return $this->executeWithSocketOpen($request);
           }
       }
-  
+
       protected abstract function isNetworkingEnabled();
-  
+
       /**
        * @param Gpf_Net_Http_Request $request
        * @return Gpf_Net_Http_Response
@@ -1917,19 +1946,19 @@ if (!class_exists('Gpf_Net_Http_ClientBase', false)) {
           if ($request->getMaxTimeout() != '') {
               $timeout = $request->getMaxTimeout();
           }
-          
+
           $scheme = ($request->getScheme() == 'ssl' || $request->getScheme() == 'https') ? 'ssl://' : '';
           $proxySocket = @fsockopen($scheme . $request->getHost(), $request->getPort(), $errorNr,
           $errorMessage, $timeout);
-  
+
           if($proxySocket === false) {
               $gpfErrorMessage = $this->_sys('Could not connect to server: %s:%s, Failed with error: %s', $request->getHost(), $request->getPort(), $errorMessage);
               Gpf_Log::error($gpfErrorMessage);
               throw new Gpf_Exception($gpfErrorMessage);
           }
-  
+
           $requestText = $request->toString();
-  
+
           $result = @fwrite($proxySocket, $requestText);
           if($result === false || $result != strlen($requestText)) {
               @fclose($proxySocket);
@@ -1937,7 +1966,7 @@ if (!class_exists('Gpf_Net_Http_ClientBase', false)) {
               Gpf_Log::error($gpfErrorMessage);
               throw new Gpf_Exception($gpfErrorMessage);
           }
-  
+
           $result = '';
           while (false === @feof($proxySocket)) {
               try {
@@ -1953,31 +1982,31 @@ if (!class_exists('Gpf_Net_Http_ClientBase', false)) {
               }
           }
           @fclose($proxySocket);
-  
+
           $response = new Gpf_Net_Http_Response();
           $response->setResponseText($result);
-  
+
           return $response;
       }
-  
-  
+
+
       /**
        * @param Gpf_Net_Http_Request $request
        * @return Gpf_Net_Http_Response
        *      */
       private function executeWithCurl(Gpf_Net_Http_Request $request) {
           $session = curl_init($request->getUrl());
-  
+
           if ($request->getMethod() == 'POST') {
               @curl_setopt ($session, CURLOPT_POST, true);
               @curl_setopt ($session, CURLOPT_POSTFIELDS, $request->getBody());
           }
-  
+
           $cookies = $request->getCookiesString();
           if($cookies) {
               @curl_setopt($session, CURLOPT_COOKIE, $cookies);
           }
-  
+
           @curl_setopt($session, CURLOPT_HEADER, true);
           @curl_setopt($session, CURLOPT_CONNECTTIMEOUT, self::CONNECTION_TIMEOUT);
           @curl_setopt($session, CURLOPT_HTTPHEADER, $request->getHeaders());
@@ -1990,27 +2019,27 @@ if (!class_exists('Gpf_Net_Http_ClientBase', false)) {
           @curl_setopt ($session, CURLOPT_SSL_VERIFYHOST, 0);
           @curl_setopt ($session, CURLOPT_SSL_VERIFYPEER, 0);
           if ($request->getMaxTimeout() != '') {
-              @curl_setopt($ch, CURLOPT_TIMEOUT, $request->getMaxTimeout()); 
+              @curl_setopt($ch, CURLOPT_TIMEOUT, $request->getMaxTimeout());
           }
-  
+
           $this->setupCurlProxyServer($session, $request);
-  
+
           // Make the call
           $result = curl_exec($session);
           $error = curl_error($session);
-  
+
           curl_close($session);
-  
+
           if (strlen($error)) {
               throw new Gpf_Exception('Curl error: ' . $error . '; ' . $request->getUrl());
           }
-  
+
           $response = new Gpf_Net_Http_Response();
           $response->setResponseText($result);
-  
+
           return $response;
       }
-  
+
       protected function setProxyServer(Gpf_Net_Http_Request $request) {
           try {
               $proxyServer = Gpf_Settings::get(Gpf_Settings_Gpf::PROXY_SERVER_SETTING_NAME);
@@ -2022,7 +2051,7 @@ if (!class_exists('Gpf_Net_Http_ClientBase', false)) {
               $request->setProxyServer('', '', '', '');
           }
       }
-  
+
       private function setupCurlProxyServer($curlSession, Gpf_Net_Http_Request $request) {
           if (strlen($request->getProxyServer()) && strlen($request->getProxyPort())) {
               @curl_setopt($curlSession, CURLOPT_PROXY, $request->getProxyServer() . ':' . $request->getProxyPort());
@@ -2037,28 +2066,28 @@ if (!class_exists('Gpf_Net_Http_ClientBase', false)) {
 
 if (!class_exists('Gpf_Net_Http_Response', false)) {
   class Gpf_Net_Http_Response extends Gpf_Object {
-  
+
       private $responseText = '';
       private $header = '';
       private $body = '';
-  
+
       public function setResponseText($responseText) {
           $this->responseText = $responseText;
           $this->parse();
       }
-  
+
       public function getHeadersText() {
           return $this->header;
       }
-  
+
       private function getHeaderPosition($pos) {
           return strpos($this->responseText, "\r\n\r\nHTTP", $pos);
       }
-  
+
       public function getBody() {
           return $this->body;
       }
-  
+
       private function parse() {
           $offset = 0;
           while ($this->getHeaderPosition($offset)) {
@@ -2072,19 +2101,25 @@ if (!class_exists('Gpf_Net_Http_Response', false)) {
           $this->body = '';
           $this->header = '';
       }
-  
-  
-  
+
+
+
       public function getResponseCode() {
           $headers = $this->getHeaders();
+          if ($headers == false || !isset($headers['status'])) {
+              return false;
+          }
           preg_match('/.*?\s([0-9]*?)\s.*/', $headers['status'], $match);
+          if (!isset($match[1])) {
+              return false;
+          }
           return $match[1];
       }
-  
+
       public function getHeaders() {
           return $this->httpParseHeaders($this->header);
       }
-  
+
       private function httpParseHeaders($headers=false){
           if($headers === false){
               return false;
@@ -2111,7 +2146,7 @@ if (!class_exists('Gpf_Rpc_Form', false)) {
       const FIELD_VALUE = "value";
       const FIELD_ERROR = "error";
       const FIELD_VALUES = "values";
-  
+
       private $isError = false;
       private $errorMessage = "";
       private $infoMessage = "";
@@ -2124,24 +2159,24 @@ if (!class_exists('Gpf_Rpc_Form', false)) {
        * @var Gpf_Rpc_Form_Validator_FormValidatorCollection
        */
       private $validators;
-  
+
       public function __construct(Gpf_Rpc_Params $params = null) {
           $this->fields = new Gpf_Data_IndexedRecordSet(self::FIELD_NAME);
-  
+
           $header = new Gpf_Data_RecordHeader();
           $header->add(self::FIELD_NAME);
           $header->add(self::FIELD_VALUE);
           $header->add(self::FIELD_VALUES);
           $header->add(self::FIELD_ERROR);
           $this->fields->setHeader($header);
-          
+
           $this->validator = new Gpf_Rpc_Form_Validator_FormValidatorCollection($this);
-          
+
           if($params) {
               $this->loadFieldsFromArray($params->get("fields"));
           }
       }
-  
+
       /**
        * @param $validator
        * @param $fieldName
@@ -2150,21 +2185,21 @@ if (!class_exists('Gpf_Rpc_Form', false)) {
       public function addValidator(Gpf_Rpc_Form_Validator_Validator $validator, $fieldName, $fieldLabel = null) {
           $this->validator->addValidator($validator, $fieldName, $fieldLabel);
       }
-      
+
       /**
        * @return boolean
        */
       public function validate() {
           return $this->validator->validate();
       }
-      
+
       public function loadFieldsFromArray($fields) {
           for ($i = 1; $i < count($fields); $i++) {
               $field = $fields[$i];
               $this->fields->add($field);
           }
       }
-      
+
       /**
        *
        * @return ArrayIterator
@@ -2172,52 +2207,57 @@ if (!class_exists('Gpf_Rpc_Form', false)) {
       public function getIterator() {
           return $this->fields->getIterator();
       }
-      
+
       public function addField($name, $value) {
           $record = $this->fields->createRecord($name);
           $record->set(self::FIELD_VALUE, $value);
       }
-      
+
       public function setField($name, $value, $values = null, $error = "") {
           $record = $this->fields->createRecord($name);
           $record->set(self::FIELD_VALUE, $value);
           $record->set(self::FIELD_VALUES, $values);
           $record->set(self::FIELD_ERROR, $error);
       }
-      
+
       public function setFieldError($name, $error) {
           $this->isError = true;
           $record = $this->fields->getRecord($name);
           $record->set(self::FIELD_ERROR, $error);
       }
-      
+
       public function getFieldValue($name) {
           $record = $this->fields->getRecord($name);
           return $record->get(self::FIELD_VALUE);
       }
-      
+
+      public function getFieldValues($name) {
+          $record = $this->fields->getRecord($name);
+          return $record->get(self::FIELD_VALUES);
+      }
+
       public function getFieldError($name) {
           $record = $this->fields->getRecord($name);
           return $record->get(self::FIELD_ERROR);
       }
-      
+
       public function existsField($name) {
           return $this->fields->existsRecord($name);
       }
-       
+
       public function load(Gpf_Data_Row $row) {
           foreach($row as $columnName => $columnValue) {
               $this->setField($columnName, $row->get($columnName));
           }
       }
-  
+
       /**
        * @return Gpf_Data_IndexedRecordSet
        */
       public function getFields() {
           return $this->fields;
       }
-      
+
       public function fill(Gpf_Data_Row $row) {
           foreach ($this->fields as $field) {
               try {
@@ -2226,7 +2266,7 @@ if (!class_exists('Gpf_Rpc_Form', false)) {
               }
           }
       }
-      
+
       public function toObject() {
           $response = new stdClass();
           $response->fields = $this->fields->toObject();
@@ -2239,57 +2279,57 @@ if (!class_exists('Gpf_Rpc_Form', false)) {
           }
           return $response;
       }
-      
+
       public function loadFromObject(stdClass $object) {
           if ($object->success == Gpf::YES) {
           	$this->setInfoMessage($object->message);
           } else {
           	$this->setErrorMessage($object->message);
           }
-          
+
           $this->fields = new Gpf_Data_IndexedRecordSet(self::FIELD_NAME);
           $this->fields->loadFromObject($object->fields);
       }
-      
+
       public function toText() {
           return var_dump($this->toObject());
       }
-  
+
       public function setErrorMessage($message) {
           $this->isError = true;
           $this->errorMessage = $message;
       }
-      
+
       public function getErrorMessage() {
           if ($this->isError) {
               return $this->errorMessage;
           }
           return "";
       }
-      
+
       public function setInfoMessage($message) {
           $this->infoMessage = $message;
       }
-      
+
       public function setSuccessful() {
           $this->isError = false;
       }
-      
+
       public function getInfoMessage() {
           if ($this->isError) {
               return "";
           }
           return $this->infoMessage;
       }
-      
-      
+
+
       /**
        * @return boolean
        */
       public function isSuccessful() {
           return !$this->isError;
       }
-      
+
       /**
        * @return boolean
        */
@@ -2297,13 +2337,13 @@ if (!class_exists('Gpf_Rpc_Form', false)) {
           return $this->isError;
       }
   }
-  
+
 
 } //end Gpf_Rpc_Form
 
 if (!class_exists('Gpf_Rpc_Form_Validator_FormValidatorCollection', false)) {
   class Gpf_Rpc_Form_Validator_FormValidatorCollection extends Gpf_Object {
-      
+
       /**
        * @var array<Gpf_Rpc_Form_Validator_FieldValidator>
        */
@@ -2312,12 +2352,12 @@ if (!class_exists('Gpf_Rpc_Form_Validator_FormValidatorCollection', false)) {
        * @var Gpf_Rpc_Form
        */
       private $form;
-      
+
       public function __construct(Gpf_Rpc_Form $form) {
           $this->form = $form;
           $this->validators = array();
       }
-      
+
       /**
        * @param $fieldName
        * @param $validator
@@ -2328,7 +2368,7 @@ if (!class_exists('Gpf_Rpc_Form_Validator_FormValidatorCollection', false)) {
           }
           $this->validators[$fieldName]->addValidator($validator);
       }
-      
+
       /**
        * @return boolean
        */
@@ -2355,17 +2395,17 @@ if (!class_exists('Gpf_Rpc_FormRequest', false)) {
        * @var Gpf_Rpc_Form
        */
       private $fields;
-      
+
       public function __construct($className, $methodName, Gpf_Api_Session $apiSessionObject = null) {
           parent::__construct($className, $methodName, $apiSessionObject);
           $this->fields = new Gpf_Rpc_Form();
       }
-      
+
       public function send() {
           $this->addParam('fields', $this->fields->getFields());
           parent::send();
       }
-      
+
       /**
        * @return Gpf_Rpc_Form
        */
@@ -2374,7 +2414,7 @@ if (!class_exists('Gpf_Rpc_FormRequest', false)) {
           $response->loadFromObject($this->getStdResponse());
           return $response;
       }
-  
+
       public function setField($name, $value) {
           if (is_scalar($value) || $value instanceof Gpf_Rpc_Serializable) {
               $this->fields->setField($name, $value);
@@ -2382,17 +2422,17 @@ if (!class_exists('Gpf_Rpc_FormRequest', false)) {
               throw new Gpf_Exception("Not supported value");
           }
       }
-      
+
       public function setFields(Gpf_Data_IndexedRecordSet $fields) {
       	$this->fields->loadFieldsFromArray($fields->toArray());
-      }    
+      }
   }
 
 } //end Gpf_Rpc_FormRequest
 
 if (!class_exists('Gpf_Rpc_RecordSetRequest', false)) {
   class Gpf_Rpc_RecordSetRequest extends Gpf_Rpc_Request {
-  
+
       /**
        * @return Gpf_Data_IndexedRecordSet
        */
@@ -2401,8 +2441,8 @@ if (!class_exists('Gpf_Rpc_RecordSetRequest', false)) {
           $response->loadFromObject($this->getStdResponse());
           return $response;
       }
-      
-      
+
+
       /**
        * @return Gpf_Data_RecordSet
        */
@@ -2412,7 +2452,7 @@ if (!class_exists('Gpf_Rpc_RecordSetRequest', false)) {
           return $response;
       }
   }
-  
+
 
 } //end Gpf_Rpc_RecordSetRequest
 
@@ -2422,14 +2462,14 @@ if (!class_exists('Gpf_Rpc_DataRequest', false)) {
        * @var Gpf_Rpc_Data
        */
       private $data;
-      
+
       private $filters = array();
-      
+
       public function __construct($className, $methodName, Gpf_Api_Session $apiSessionObject = null) {
           parent::__construct($className, $methodName, $apiSessionObject);
           $this->data = new Gpf_Rpc_Data();
       }
-      
+
       /**
        * @return Gpf_Rpc_Data
        */
@@ -2438,7 +2478,7 @@ if (!class_exists('Gpf_Rpc_DataRequest', false)) {
           $response->loadFromObject($this->getStdResponse());
           return $response;
       }
-  
+
       public function setField($name, $value) {
           if (is_scalar($value) || $value instanceof Gpf_Rpc_Serializable) {
               $this->data->setParam($name, $value);
@@ -2446,7 +2486,7 @@ if (!class_exists('Gpf_Rpc_DataRequest', false)) {
               throw new Gpf_Exception("Not supported value");
           }
       }
-      
+
       /**
        * adds filter to grid
        *
@@ -2457,23 +2497,23 @@ if (!class_exists('Gpf_Rpc_DataRequest', false)) {
       public function addFilter($code, $operator, $value) {
           $this->filters[] = new Gpf_Data_Filter($code, $operator, $value);
       }
-      
+
       public function send() {
           $this->addParam('data', $this->data->getParams());
-          
+
           if(count($this->filters) > 0) {
               $this->addParam("filters", $this->addFiltersParameter());
           }
           parent::send();
       }
-      
+
       private function addFiltersParameter() {
           $filters = new Gpf_Rpc_Array();
-          
+
           foreach($this->filters as $filter) {
               $filters->add($filter);
           }
-          
+
           return $filters;
       }
   }
@@ -2486,28 +2526,28 @@ if (!class_exists('Gpf_Rpc_Data', false)) {
       const VALUE = "value";
       const DATA = "data";
       const ID = "id";
-      
+
   	/**
   	 * @var Gpf_Data_IndexedRecordSet
   	 */
       private $params;
-      
+
       /**
        * @var string
        */
       private $id;
-      
-      
+
+
       /**
        * @var Gpf_Rpc_FilterCollection
        */
       private $filters;
-      
+
       /**
        * @var Gpf_Data_IndexedRecordSet
        */
       private $response;
-      
+
       /**
        *
        * @return Gpf_Data_IndexedRecordSet
@@ -2515,7 +2555,7 @@ if (!class_exists('Gpf_Rpc_Data', false)) {
       public function getParams() {
           return $this->params;
       }
-      
+
       /**
        * Create instance to handle DataRequest
        *
@@ -2525,22 +2565,22 @@ if (!class_exists('Gpf_Rpc_Data', false)) {
       	if($params === null) {
       	    $params = new Gpf_Rpc_Params();
       	}
-          
+
       	$this->filters = new Gpf_Rpc_FilterCollection($params);
-          
+
       	$this->params = new Gpf_Data_IndexedRecordSet(self::NAME);
       	$this->params->setHeader(array(self::NAME, self::VALUE));
-          
+
           if ($params->exists(self::DATA) !== null) {
               $this->loadParamsFromArray($params->get(self::DATA));
           }
-          
+
           $this->id = $params->get(self::ID);
-          
+
           $this->response = new Gpf_Data_IndexedRecordSet(self::NAME);
           $this->response->setHeader(array(self::NAME, self::VALUE));
       }
-      
+
      /**
        * Return id
        *
@@ -2549,7 +2589,7 @@ if (!class_exists('Gpf_Rpc_Data', false)) {
       public function getId() {
           return $this->id;
       }
-      
+
       /**
        * Return parameter value
        *
@@ -2563,23 +2603,23 @@ if (!class_exists('Gpf_Rpc_Data', false)) {
              return null;
           }
       }
-      
+
       public function setParam($name, $value) {
           self::setValueToRecordset($this->params, $name, $value);
       }
-      
+
       public function loadFromObject(array $object) {
           $this->response->loadFromObject($object);
           $this->params->loadFromObject($object);
       }
-          
+
       /**
        * @return Gpf_Rpc_FilterCollection
        */
       public function getFilters() {
       	return $this->filters;
       }
-  
+
       private static function setValueToRecordset(Gpf_Data_IndexedRecordSet $recordset, $name, $value) {
           try {
              $record = $recordset->getRecord($name);
@@ -2590,15 +2630,15 @@ if (!class_exists('Gpf_Rpc_Data', false)) {
           }
           $record->set(self::VALUE, $value);
       }
-      
+
       public function setValue($name, $value) {
           self::setValueToRecordset($this->response, $name, $value);
       }
-      
+
       public function getSize() {
           return $this->response->getSize();
       }
-      
+
       public function getValue($name) {
           try {
               return $this->response->getRecord($name)->get(self::VALUE);
@@ -2606,15 +2646,15 @@ if (!class_exists('Gpf_Rpc_Data', false)) {
           }
           return null;
       }
-      
+
       public function toObject() {
       	return $this->response->toObject();
       }
-  
+
       public function toText() {
       	return $this->response->toText();
       }
-  
+
       private function loadParamsFromArray($data) {
           for ($i = 1; $i < count($data); $i++) {
               $this->params->add($data[$i]);
@@ -2626,23 +2666,51 @@ if (!class_exists('Gpf_Rpc_Data', false)) {
 
 if (!class_exists('Gpf_Rpc_FilterCollection', false)) {
   class Gpf_Rpc_FilterCollection extends Gpf_Object implements IteratorAggregate {
-  
+
       /**
        * @var array of Gpf_SqlBuilder_Filter
        */
       private $filters;
-  
+
       public function __construct(Gpf_Rpc_Params $params = null) {
           $this->filters = array();
           if ($params != null) {
               $this->init($params);
           }
       }
-      
+
       public function add(array $filterArray) {
       	$this->filters[] = new Gpf_SqlBuilder_Filter($filterArray);
       }
-  
+
+      public function loadDefaultFilterCollection($filterType) {
+          if ($filterType == '') {
+              return;
+          }
+
+          $filterId = Gpf_Db_Table_Filters::getInstance()->getDefaultFilterId($filterType);
+          if ($filterId == '') {
+              return;
+          }
+          $this->loadFilterById($filterId);
+      }
+
+      public function loadFilterById($filterId) {
+          $filters = new Gpf_Db_FilterCondition();
+          $filters->setFilterId($filterId);
+          $collection = $filters->loadCollection();
+
+          foreach ($collection as $filterCondition) {
+              if ($filterCondition->get(Gpf_Db_Table_FilterConditions::VALUE) != '') {
+                  $this->add(array(
+                          Gpf_SqlBuilder_Filter::FILTER_CODE => $filterCondition->get(Gpf_Db_Table_FilterConditions::CODE),
+                          Gpf_SqlBuilder_Filter::FILTER_OPERATOR => $filterCondition->get(Gpf_Db_Table_FilterConditions::OPERATOR),
+                          Gpf_SqlBuilder_Filter::FILTER_VALUE => $filterCondition->get(Gpf_Db_Table_FilterConditions::VALUE)
+                  ));
+              }
+          }
+      }
+
       private function init(Gpf_Rpc_Params $params) {
           $filtersArray = $params->get("filters");
           if (!is_array($filtersArray)) {
@@ -2652,7 +2720,7 @@ if (!class_exists('Gpf_Rpc_FilterCollection', false)) {
               $this->add($filterArray);
           }
       }
-  
+
       /**
        *
        * @return ArrayIterator
@@ -2660,13 +2728,13 @@ if (!class_exists('Gpf_Rpc_FilterCollection', false)) {
       public function getIterator() {
           return new ArrayIterator($this->filters);
       }
-  
+
       public function addTo(Gpf_SqlBuilder_WhereClause $whereClause) {
           foreach ($this->filters as $filter) {
               $filter->addTo($whereClause);
           }
       }
-  
+
       /**
        * Returns first filter with specified code.
        * If filter with specified code does not exists null is returned.
@@ -2683,7 +2751,7 @@ if (!class_exists('Gpf_Rpc_FilterCollection', false)) {
           }
           return $filters;
       }
-      
+
       public function isFilter($code) {
           foreach ($this->filters as $filter) {
               if ($filter->getCode() == $code) {
@@ -2692,7 +2760,7 @@ if (!class_exists('Gpf_Rpc_FilterCollection', false)) {
           }
           return false;
       }
-      
+
       public function getFilterValue($code) {
           $filters = $this->getFilter($code);
           if (count($filters) == 1) {
@@ -2700,7 +2768,7 @@ if (!class_exists('Gpf_Rpc_FilterCollection', false)) {
           }
           return "";
       }
-  
+
       public function matches(Gpf_Data_Record $row) {
           foreach ($this->filters as $filter) {
               if (!$filter->matches($row)) {
@@ -2709,7 +2777,7 @@ if (!class_exists('Gpf_Rpc_FilterCollection', false)) {
           }
           return true;
       }
-  
+
       public function getSize() {
           return count($this->filters);
       }
@@ -2717,9 +2785,54 @@ if (!class_exists('Gpf_Rpc_FilterCollection', false)) {
 
 } //end Gpf_Rpc_FilterCollection
 
+if (!class_exists('Gpf_Rpc_PhpErrorHandler', false)) {
+  class Gpf_Rpc_PhpErrorHandler {
+
+      private $errorTypes;
+      private $callback;
+      private $params;
+
+      public function handleError($severity, $message, $filename, $lineno) {
+          if (error_reporting() == 0) {
+              return;
+          }
+          if (error_reporting() & $severity) {
+              $exception = new ErrorException($message, 0, $severity, $filename, $lineno);
+              Gpf_Log::warning('Error calling function: ' . $this->getFunctionName($this->callback) . ', with parameters: ' . var_export($this->params, true) . '. Error trace: ' . $exception->getTraceAsString());
+              if ($severity != E_WARNING && $severity != E_NOTICE) {
+                  throw $exception;
+              }
+          }
+      }
+
+      public function callMethod($callback, $params = null, $errorTypes = E_ALL) {
+          $this->callback = $callback;
+          $this->errorTypes = $errorTypes;
+          $this->params = $params;
+          $oldErrorHandler = set_error_handler(array(&$this, 'handleError'), $errorTypes);
+          try {
+              $result = call_user_func_array($callback, $params);
+          } catch (ErrorException $e) {
+              $result = null;
+          }
+          set_error_handler($oldErrorHandler);
+          return $result;
+      }
+
+      private function getFunctionName($callback) {
+          if (is_array($callback)) {
+              return get_class($callback[0]).'->'.$callback[1];
+          }
+          return $callback;
+      }
+  }
+
+
+} //end Gpf_Rpc_PhpErrorHandler
+
 if (!class_exists('Gpf_Php', false)) {
   class Gpf_Php {
-  
+
       /**
        * Check if function is enabled and exists in php
        *
@@ -2732,34 +2845,34 @@ if (!class_exists('Gpf_Php', false)) {
           }
           return false;
       }
-      
+
       /**
        * Check if extension is loaded
-       * 
+       *
        * @param $extensionName
        * @return boolean Returns true if extension is loaded
        */
       public static function isExtensionLoaded($extensionName) {
           return extension_loaded($extensionName);
       }
-  
+
   }
 
 } //end Gpf_Php
 
 if (!class_exists('Gpf_Rpc_ActionRequest', false)) {
   class Gpf_Rpc_ActionRequest extends Gpf_Rpc_Request {
-      
+
       /**
        * @return Gpf_Rpc_Action
        */
       public function getAction() {
           $action = new Gpf_Rpc_Action(new Gpf_Rpc_Params());
           $action->loadFromObject($this->getStdResponse());
-          return $action;        
+          return $action;
       }
   }
-  
+
 
 } //end Gpf_Rpc_ActionRequest
 
@@ -2772,17 +2885,17 @@ if (!class_exists('Gpf_Rpc_Action', false)) {
       /**
        * @var Gpf_Rpc_Params
        */
-      private $params; 
-      
+      private $params;
+
       const IDS = 'ids';
       const IDS_REQUEST = 'idsRequest';
-      
+
       public function __construct(Gpf_Rpc_Params $params, $infoMessage = '', $errorMessage = '') {
           $this->params = $params;
           $this->infoMessage = $infoMessage;
           $this->errorMessage = $errorMessage;
       }
-  
+
       public function getIds() {
           if ($this->params->exists(self::IDS)) {
               return new ArrayIterator($this->params->get(self::IDS));
@@ -2792,15 +2905,15 @@ if (!class_exists('Gpf_Rpc_Action', false)) {
           }
           throw new Gpf_Exception('No ids selected');
       }
-      
+
       public function getParam($name) {
           return $this->params->get($name);
       }
-      
+
       public function existsParam($name) {
           return $this->params->exists($name);
       }
-      
+
       protected function getRequestIdsIterator() {
           $json = new Gpf_Rpc_Json();
           $requestParams = new Gpf_Rpc_Params($json->decode($this->params->get(self::IDS_REQUEST)));
@@ -2811,38 +2924,38 @@ if (!class_exists('Gpf_Rpc_Action', false)) {
           }
           return $gridService->getIdsIterator($requestParams);
       }
-      
+
       public function toObject() {
           $response = new stdClass();
           $response->success = Gpf::YES;
-          
+
           $response->errorMessage = "";
           if ($this->errorCount > 0) {
               $response->success = "N";
               $response->errorMessage = $this->_($this->errorMessage, $this->errorCount);
           }
-          
+
           $response->infoMessage = "";
           if ($this->successCount > 0) {
               $response->infoMessage = $this->_($this->infoMessage, $this->successCount);
           }
-          
+
           return $response;
       }
-      
+
       public function loadFromObject(stdClass $object) {
           $this->errorMessage = $object->errorMessage;
           $this->infoMessage = $object->infoMessage;
-  
+
           if($object->success == Gpf::NO) {
               $this->addError();
           }
       }
-      
+
       public function isError() {
           return $this->errorCount > 0;
       }
-      
+
       public function toText() {
           if ($this->isError()) {
               return $this->_($this->errorMessage, $this->errorCount);
@@ -2850,48 +2963,52 @@ if (!class_exists('Gpf_Rpc_Action', false)) {
               return $this->_($this->infoMessage, $this->successCount);
           }
       }
-  
+
       public function setErrorMessage($message) {
           $this->errorMessage = $message;
       }
-      
+
       public function getErrorMessage() {
           return $this->errorMessage;
       }
-      
+
+      public function getInfoMessage() {
+          return $this->infoMessage;
+      }
+
       public function setInfoMessage($message) {
           $this->infoMessage = $message;
       }
-  
-      public function addOk() {
-          $this->successCount++;
+
+      public function addOk($count = 1) {
+          $this->successCount += $count;
       }
-  
-      public function addError() {
-          $this->errorCount++;
+
+      public function addError($count = 1) {
+          $this->errorCount += $count;
       }
-      
+
   }
-  
+
 
 } //end Gpf_Rpc_Action
 
 if (!class_exists('Gpf_Rpc_Map', false)) {
   class Gpf_Rpc_Map extends Gpf_Object implements Gpf_Rpc_Serializable {
-  
+
       function __construct(array  $array){
           $this->array = $array;
       }
-  
+
       public function toObject() {
           return $this->array;
       }
-  
+
       public function toText() {
           return var_dump($this->array);
       }
   }
-  
+
 
 } //end Gpf_Rpc_Map
 
@@ -2902,12 +3019,12 @@ if (!class_exists('Gpf_Log', false)) {
       const WARNING = 30;
       const INFO = 20;
       const DEBUG = 10;
-      
+
       /**
        * @var Gpf_Log_Logger
        */
       private static $logger;
-         
+
       /**
        * @return Gpf_Log_Logger
        */
@@ -2917,18 +3034,18 @@ if (!class_exists('Gpf_Log', false)) {
           }
           return self::$logger;
       }
-      
+
       private function __construct() {
       }
-      
+
       public static function disableType($type) {
           self::getLogger()->disableType($type);
       }
-      
+
       public static function enableAllTypes() {
           self::getLogger()->enableAllTypes();
       }
-      
+
       /**
        * logs message
        *
@@ -2939,7 +3056,7 @@ if (!class_exists('Gpf_Log', false)) {
       public static function log($message, $logLevel, $logGroup = null) {
           self::getLogger()->log($message, $logLevel, $logGroup);
       }
-  
+
       /**
        * logs debug message
        *
@@ -2949,7 +3066,7 @@ if (!class_exists('Gpf_Log', false)) {
       public static function debug($message, $logGroup = null) {
           self::getLogger()->debug($message, $logGroup);
       }
-          
+
       /**
        * logs info message
        *
@@ -2959,7 +3076,7 @@ if (!class_exists('Gpf_Log', false)) {
       public static function info($message, $logGroup = null) {
           self::getLogger()->info($message, $logGroup);
       }
-      
+
       /**
        * logs warning message
        *
@@ -2969,7 +3086,7 @@ if (!class_exists('Gpf_Log', false)) {
       public static function warning($message, $logGroup = null) {
           self::getLogger()->warning($message, $logGroup);
       }
-      
+
       /**
        * logs error message
        *
@@ -2979,7 +3096,7 @@ if (!class_exists('Gpf_Log', false)) {
       public static function error($message, $logGroup = null) {
           self::getLogger()->error($message, $logGroup);
       }
-  
+
       /**
        * logs critical error message
        *
@@ -2989,11 +3106,11 @@ if (!class_exists('Gpf_Log', false)) {
       public static function critical($message, $logGroup = null) {
           self::getLogger()->critical($message, $logGroup);
       }
-  
+
       /**
        * Attach new log system
        *
-       * @param string $type 
+       * @param string $type
        *      Gpf_Log_LoggerDisplay::TYPE
        *      Gpf_Log_LoggerFile::TYPE
        *      Gpf_Log_LoggerDatabase::TYPE
@@ -3009,13 +3126,13 @@ if (!class_exists('Gpf_Log', false)) {
           if($type instanceof Gpf_Log_LoggerBase) {
               return self::getLogger()->addLogger($type, $logLevel);
           }
-          return self::getLogger()->add($type, $logLevel);        
+          return self::getLogger()->add($type, $logLevel);
       }
-      
+
       public static function removeAll() {
           self::getLogger()->removeAll();
       }
-  
+
       public static function isLogToDisplay() {
           return self::getLogger()->isLogToDisplay();
       }
@@ -3033,18 +3150,18 @@ if (!class_exists('Gpf_Log_Logger', false)) {
        * @var array
        */
       private $loggers = array();
-  
+
       /**
        * array of custom parameters
        */
       private $customParameters = array();
-      
+
       private $disabledTypes = array();
-      
+
       private $group = null;
       private $type = null;
       private $logToDisplay = false;
-      
+
       /**
        * returns instance of logger class.
        * You can add instance name, if you want to have multiple independent instances of logger
@@ -3056,18 +3173,18 @@ if (!class_exists('Gpf_Log_Logger', false)) {
           if($instanceName == '') {
               $instanceName = '_';
           }
-  
+
           if (!array_key_exists($instanceName, self::$instances)) {
               self::$instances[$instanceName] = new Gpf_Log_Logger();
           }
           $instance = self::$instances[$instanceName];
           return $instance;
       }
-      
+
       public static function isLoggerInsert($sqlString) {
           return strpos($sqlString, 'INSERT INTO ' . Gpf_Db_Table_Logs::getName()) !== false;
       }
-      
+
       /**
        * attachs new log system
        *
@@ -3080,7 +3197,7 @@ if (!class_exists('Gpf_Log_Logger', false)) {
       	}
           return $this->addLogger($this->create($type), $logLevel);
       }
-  
+
       /**
        * Checks if logger with te specified type was already initialized
        *
@@ -3091,10 +3208,10 @@ if (!class_exists('Gpf_Log_Logger', false)) {
           if(array_key_exists($type, $this->loggers)) {
           	return true;
           }
-      	
+
           return false;
       }
-      
+
       /**
        * returns true if debugging writes log to display
        *
@@ -3103,7 +3220,7 @@ if (!class_exists('Gpf_Log_Logger', false)) {
       public function isLogToDisplay() {
       	return $this->logToDisplay && !in_array(Gpf_Log_LoggerDisplay::TYPE, $this->disabledTypes);
       }
-      
+
       public function removeAll() {
           $this->loggers = array();
           $this->customParameters = array();
@@ -3111,7 +3228,7 @@ if (!class_exists('Gpf_Log_Logger', false)) {
           $this->logToDisplay = false;
           $this->group = null;
       }
-      
+
       /**
        *
        * @param Gpf_Log_LoggerBase $logger
@@ -3136,22 +3253,22 @@ if (!class_exists('Gpf_Log_Logger', false)) {
           	return $existingLogger;
           }
       }
-      
+
       public function getGroup() {
           return $this->group;
       }
-          
+
       public function setGroup($group = null) {
           $this->group = $group;
           if($group === null) {
               $this->group = Gpf_Common_String::generateId(10);
           }
       }
-      
+
       public function setType($type) {
           $this->type = $type;
       }
-      
+
       /**
        * function sets custom parameter for the logger
        *
@@ -3161,7 +3278,7 @@ if (!class_exists('Gpf_Log_Logger', false)) {
       public function setCustomParameter($name, $value) {
           $this->customParameters[$name] = $value;
       }
-  
+
       /**
        * returns custom parameter
        *
@@ -3174,7 +3291,7 @@ if (!class_exists('Gpf_Log_Logger', false)) {
           }
           return '';
       }
-  
+
       /**
        * logs message
        *
@@ -3191,26 +3308,26 @@ if (!class_exists('Gpf_Log_Logger', false)) {
                   $group .= ' ' . $logGroup;
               }
           }
-  	
+
           $callingFile = $this->findLogFile();
           $file = $callingFile['file'];
           if(isset($callingFile['classVariables'])) {
           	$file .= ' '.$callingFile['classVariables'];
           }
           $line = $callingFile['line'];
-  
+
           $ip = Gpf_Http::getRemoteIp();
           if ($ip == '') {
               $ip = '127.0.0.1';
           }
-  
+
           foreach ($this->loggers as $logger) {
           	if(!in_array($logger->getType(), $this->disabledTypes)) {
                   $logger->logMessage($time, $message, $logLevel, $group, $ip, $file, $line, $this->type);
               }
           }
       }
-      
+
       /**
        * logs debug message
        *
@@ -3220,7 +3337,7 @@ if (!class_exists('Gpf_Log_Logger', false)) {
       public function debug($message, $logGroup = null) {
           $this->log($message, Gpf_Log::DEBUG, $logGroup);
       }
-  
+
       /**
        * logs info message
        *
@@ -3230,7 +3347,7 @@ if (!class_exists('Gpf_Log_Logger', false)) {
       public function info($message, $logGroup = null) {
           $this->log($message, Gpf_Log::INFO, $logGroup);
       }
-  
+
       /**
        * logs warning message
        *
@@ -3240,7 +3357,7 @@ if (!class_exists('Gpf_Log_Logger', false)) {
       public function warning($message, $logGroup = null) {
           $this->log($message, Gpf_Log::WARNING, $logGroup);
       }
-  
+
       /**
        * logs error message
        *
@@ -3250,7 +3367,7 @@ if (!class_exists('Gpf_Log_Logger', false)) {
       public function error($message, $logGroup = null) {
           $this->log($message, Gpf_Log::ERROR, $logGroup);
       }
-  
+
       /**
        * logs critical error message
        *
@@ -3260,21 +3377,21 @@ if (!class_exists('Gpf_Log_Logger', false)) {
       public function critical($message, $logGroup = null) {
           $this->log($message, Gpf_Log::CRITICAL, $logGroup);
       }
-  
+
       public function disableType($type) {
           $this->disabledTypes[$type] = $type;
       }
-  
+
       public function enableType($type) {
           if(in_array($type, $this->disabledTypes)) {
               unset($this->disabledTypes[$type]);
           }
       }
-      
+
       public function enableAllTypes() {
           $this->disabledTypes = array();
       }
-      
+
       /**
        *
        * @return Gpf_Log_LoggerBase
@@ -3291,17 +3408,17 @@ if (!class_exists('Gpf_Log_Logger', false)) {
           }
           throw new Gpf_Log_Exception("Log system '$type' does not exist");
       }
-      
+
       private function findLogFile() {
           $calls = debug_backtrace();
-          
+
           $foundObject = null;
-          
+
           // special handling for sql benchmarks
           if($this->sqlBenchmarkFound($calls)) {
               $foundObject = $this->findFileBySqlBenchmark();
           }
-  
+
           if($foundObject == null) {
               $foundObject = $this->findFileByCallingMethod($calls);
           }
@@ -3314,13 +3431,13 @@ if (!class_exists('Gpf_Log_Logger', false)) {
               if($last <0) {
                   $last = 0;
               }
-          
+
               $foundObject = $calls[$last];
           }
-          
+
           return $foundObject;
       }
-      
+
       private function sqlBenchmarkFound($calls) {
           foreach($calls as $obj) {
               if(isset($obj['function']) && $obj['function'] == "sqlBenchmarkEnd") {
@@ -3329,7 +3446,7 @@ if (!class_exists('Gpf_Log_Logger', false)) {
           }
           return false;
       }
-      
+
       private function findFileBySqlBenchmark() {
           $foundFile = $this->findLatestObjectBeforeString("DbEngine");
           if($foundFile != null && is_object($foundFile['object'])) {
@@ -3337,7 +3454,7 @@ if (!class_exists('Gpf_Log_Logger', false)) {
           }
           return $foundFile;
       }
-      
+
       private function getObjectVariables($object) {
           if(is_object($object)) {
               $class = get_class($object);
@@ -3348,7 +3465,7 @@ if (!class_exists('Gpf_Log_Logger', false)) {
           }
           return '';
       }
-      
+
       private function findFileByCallingMethod($calls) {
           $functionNames = array('debug', 'info', 'warning', 'error', 'critical', 'log');
           $foundObject = null;
@@ -3358,23 +3475,23 @@ if (!class_exists('Gpf_Log_Logger', false)) {
                   return $foundObject;
               }
           }
-          
+
           return null;
       }
-      
+
       private function findCallingFile($calls, $functionName) {
           foreach($calls as $obj) {
               if(isset($obj['function']) && $obj['function'] == $functionName) {
                   return $obj;
               }
           }
-          
+
           return null;
       }
-      
+
       private function findLatestObjectBeforeString($text) {
           $callsReversed = array_reverse( debug_backtrace() );
-      
+
           $lastObject = null;
           foreach($callsReversed as $obj) {
               if(!isset($obj['file'])) {
@@ -3394,18 +3511,18 @@ if (!class_exists('Gpf_Log_Logger', false)) {
 
 if (!class_exists('Gpf_Api_IncompatibleVersionException', false)) {
   class Gpf_Api_IncompatibleVersionException extends Exception {
-  
+
       private $apiLink;
-  
+
       public function __construct($url) {
           $this->apiLink = $url. '?C=Gpf_Api_DownloadAPI&M=download&FormRequest=Y&FormResponse=Y';
           parent::__construct('Version of API not corresponds to the Application version. Please <a href="' . $this->apiLink . '">download latest version of API</a>.', 0);
       }
-      
+
       public function getApiDownloadLink() {
           return $this->apiLink;
       }
-  
+
   }
 
 } //end Gpf_Api_IncompatibleVersionException
@@ -3414,13 +3531,16 @@ if (!class_exists('Gpf_Api_Session', false)) {
   class Gpf_Api_Session extends Gpf_Object {
       const MERCHANT = 'M';
       const AFFILIATE = 'A';
-  
+
+      const AUTHENTICATE_CLASS_NAME = 'Gpf_Api_AuthService';
+      const AUTHENTICATE_METHOD_NAME = 'authenticate';
+
   	private $url;
   	private $sessionId = '';
   	private $debug = false;
   	private $message = '';
   	private $roleType = '';
-  
+
   	public function __construct($url) {
   		$this->url = $url;
   	}
@@ -3432,103 +3552,135 @@ if (!class_exists('Gpf_Api_Session', false)) {
   	 * @param $languageCode language code (e.g. en-US, de-DE, sk, cz, du, ...)
   	 * @return boolean true if user was successfully logged
   	 */
-  	public function login($username, $password, $roleType = self::MERCHANT, $languageCode = null) {
-  		$request = new Gpf_Rpc_FormRequest("Gpf_Api_AuthService", "authenticate");
-  		$request->setUrl($this->url);
-  		$request->setField("username", $username);
-  		$request->setField("password", $password);
-  		$request->setField("roleType", $roleType);
-  		$request->setField('isFromApi', Gpf::YES);
-  		$request->setField('apiVersion', self::getAPIVersion());
-  		if($languageCode != null) {
-  		    $request->setField("language", $languageCode);
-  		}
-  
-  		$this->roleType = $roleType;
-  
-  		try {
-  			$request->sendNow();
-  		} catch(Exception $e) {
-  			$this->setMessage("Connection error: ".$e->getMessage());
-  			return false;
-  		}
-  
-  		$form = $request->getForm();
-  		$this->checkApiVersion($form);
-  
-  		$this->message = $form->getInfoMessage();
-  
-  		if($form->isSuccessful() && $form->existsField("S")) {
-  			$this->sessionId = $form->getFieldValue("S");
-  			$this->setMessage($form->getInfoMessage());
-  			return true;
-  		}
-  
-  		$this->setMessage($form->getErrorMessage());
-  		return false;
-  	}
-  
-      /**
-       * Get version of installed application
-       *
-       * @return string version of installed application
-       */
-      public function getAppVersion() {
-          $request = new Gpf_Rpc_FormRequest("Gpf_Api_AuthService", "getAppVersion");
+      public function login($username, $password, $roleType = self::MERCHANT, $languageCode = null) {
+      	return $this->authenticateRequest($username, $password, '', $roleType, $languageCode);
+      }
+
+  	/**
+  	 *
+  	 * @param $authtoken
+  	 * @param $roleType Gpf_Api_Session::MERCHANT or Gpf_Api_Session::AFFILIATE
+  	 * @param $languageCode language code (e.g. en-US, de-DE, sk, cz, du, ...)
+  	 * @return boolean true if user was successfully logged
+  	 */
+      public function loginWithAuthToken($authtoken, $roleType = self::MERCHANT, $languageCode = null) {
+          return $this->authenticateRequest('', '', $authtoken, $roleType, $languageCode);
+      }
+
+  	/**
+  	 *
+  	 * @param $username
+  	 * @param $password
+  	 * @param $authtoken
+  	 * @param $roleType Gpf_Api_Session::MERCHANT or Gpf_Api_Session::AFFILIATE
+  	 * @param $languageCode language code (e.g. en-US, de-DE, sk, cz, du, ...)
+  	 * @return boolean true if user was successfully logged
+  	 */
+      private function authenticateRequest($username, $password, $authtoken, $roleType = self::MERCHANT, $languageCode = null) {
+          $request = new Gpf_Rpc_FormRequest($this->getAuthenticateClassName(), self::AUTHENTICATE_METHOD_NAME, $this);
           $request->setUrl($this->url);
-  
+          if ($username != '' && $password != '') {
+              $request->setField('username', $username);
+              $request->setField('password', $password);
+          } else {
+              $request->setField('authToken', $authtoken);
+          }
+          $request->setField('roleType', $roleType);
+          $request->setField('isFromApi', Gpf::YES);
+          $request->setField('apiVersion', self::getAPIVersion());
+          if($languageCode != null) {
+              $request->setField("language", $languageCode);
+          }
+
+          $this->roleType = $roleType;
+
           try {
               $request->sendNow();
           } catch(Exception $e) {
               $this->setMessage("Connection error: ".$e->getMessage());
               return false;
           }
-  
+
+          $form = $request->getForm();
+          $this->checkApiVersion($form);
+
+          $this->message = $form->getInfoMessage();
+
+          if($form->isSuccessful() && $form->existsField("S")) {
+              $this->sessionId = $form->getFieldValue("S");
+              $this->setMessage($form->getInfoMessage());
+              return true;
+          }
+
+          $this->setMessage($form->getErrorMessage());
+          return false;
+      }
+
+      /**
+       * Get version of installed application
+       *
+       * @return string version of installed application
+       */
+      public function getAppVersion() {
+          $request = new Gpf_Rpc_FormRequest($this->getAuthenticateClassName(), "getAppVersion");
+          $request->setUrl($this->url);
+
+          try {
+              $request->sendNow();
+          } catch(Exception $e) {
+              $this->setMessage("Connection error: ".$e->getMessage());
+              return false;
+          }
+
           $form = $request->getForm();
           return $form->getFieldValue('version');
       }
-  
-  
+
+
   	public function getMessage() {
   		return $this->message;
   	}
-  
+
   	private function setMessage($msg) {
   		$this->message = $msg;
   	}
-  
+
   	public function getDebug() {
   		return $this->debug;
   	}
-  
+
   	public function setDebug($debug = true) {
   		$this->debug = $debug;
   	}
-  
+
   	public function getSessionId() {
   		return $this->sessionId;
   	}
-  
+
       public function setSessionId($sessionId, $roleType = self::MERCHANT) {
           $this->sessionId = $sessionId;
           $this->roleType = $roleType;
       }
-  
+
   	public function getRoleType() {
   		return $this->roleType;
   	}
-  
+
   	public function getUrl() {
   		return $this->url;
   	}
-  
+
   	public function getUrlWithSessionInfo($url) {
   	    if (strpos($url, '?') === false) {
   	        return $url . '?S=' . $this->getSessionId();
   	    }
   	    return $url . '&S=' . $this->getSessionId();
   	}
-  
+
+  	protected function getAuthenticateClassName() {
+  	    return self::AUTHENTICATE_CLASS_NAME;
+  	}
+
   	/**
   	 * Check API version
   	 * (has to be protected because of Drupal integration)
@@ -3542,7 +3694,7 @@ if (!class_exists('Gpf_Api_Session', false)) {
   		    trigger_error($exception->getMessage(), E_USER_NOTICE);
   		}
   	}
-  
+
   	/**
   	 * @return String
   	 */
@@ -3562,37 +3714,42 @@ if (!class_exists('Gpf_Rpc_Json', false)) {
        * Marker constant for Services_JSON::decode(), used to flag stack state
        */
       const SERVICES_JSON_SLICE = 1;
-  
+
       /**
        * Marker constant for Services_JSON::decode(), used to flag stack state
        */
       const SERVICES_JSON_IN_STR = 2;
-  
+
       /**
        * Marker constant for Services_JSON::decode(), used to flag stack state
        */
       const SERVICES_JSON_IN_ARR = 3;
-  
+
       /**
        * Marker constant for Services_JSON::decode(), used to flag stack state
        */
       const SERVICES_JSON_IN_OBJ = 4;
-  
+
       /**
        * Marker constant for Services_JSON::decode(), used to flag stack state
        */
       const SERVICES_JSON_IN_CMT = 5;
-  
+
       /**
        * Behavior switch for Services_JSON::decode()
        */
       const SERVICES_JSON_LOOSE_TYPE = 16;
-  
+
       /**
        * Behavior switch for Services_JSON::decode()
        */
       const SERVICES_JSON_SUPPRESS_ERRORS = 32;
-  
+
+      /**
+       * @var Gpf_Rpc_Json
+       */
+      private static $instance;
+
       /**
        * constructs a new JSON instance
        *
@@ -3613,7 +3770,9 @@ if (!class_exists('Gpf_Rpc_Json', false)) {
       {
           $this->use = $use;
       }
-  
+
+
+
       /**
        * convert a string from one UTF-16 char to one UTF-8 char
        *
@@ -3631,21 +3790,21 @@ if (!class_exists('Gpf_Rpc_Json', false)) {
           if(Gpf_Php::isFunctionEnabled('mb_convert_encoding')) {
               return mb_convert_encoding($utf16, 'UTF-8', 'UTF-16');
           }
-  
+
           $bytes = (ord($utf16{0}) << 8) | ord($utf16{1});
-  
+
           switch(true) {
               case ((0x7F & $bytes) == $bytes):
                   // this case should never be reached, because we are in ASCII range
                   // see: http://www.cl.cam.ac.uk/~mgk25/unicode.html#utf-8
                   return chr(0x7F & $bytes);
-  
+
               case (0x07FF & $bytes) == $bytes:
                   // return a 2-byte UTF-8 character
                   // see: http://www.cl.cam.ac.uk/~mgk25/unicode.html#utf-8
                   return chr(0xC0 | (($bytes >> 6) & 0x1F))
                   . chr(0x80 | ($bytes & 0x3F));
-  
+
               case (0xFFFF & $bytes) == $bytes:
                   // return a 3-byte UTF-8 character
                   // see: http://www.cl.cam.ac.uk/~mgk25/unicode.html#utf-8
@@ -3653,11 +3812,11 @@ if (!class_exists('Gpf_Rpc_Json', false)) {
                   . chr(0x80 | (($bytes >> 6) & 0x3F))
                   . chr(0x80 | ($bytes & 0x3F));
           }
-  
+
           // ignoring UTF-32 for now, sorry
           return '';
       }
-  
+
       /**
        * convert a string from one UTF-8 char to one UTF-16 char
        *
@@ -3675,20 +3834,20 @@ if (!class_exists('Gpf_Rpc_Json', false)) {
           if(Gpf_Php::isFunctionEnabled('mb_convert_encoding')) {
               return mb_convert_encoding($utf8, 'UTF-16', 'UTF-8');
           }
-  
+
           switch(strlen($utf8)) {
               case 1:
                   // this case should never be reached, because we are in ASCII range
                   // see: http://www.cl.cam.ac.uk/~mgk25/unicode.html#utf-8
                   return $utf8;
-  
+
               case 2:
                   // return a UTF-16 character from a 2-byte UTF-8 char
                   // see: http://www.cl.cam.ac.uk/~mgk25/unicode.html#utf-8
                   return chr(0x07 & (ord($utf8{0}) >> 2))
                   . chr((0xC0 & (ord($utf8{0}) << 6))
                   | (0x3F & ord($utf8{1})));
-  
+
               case 3:
                   // return a UTF-16 character from a 3-byte UTF-8 char
                   // see: http://www.cl.cam.ac.uk/~mgk25/unicode.html#utf-8
@@ -3697,15 +3856,15 @@ if (!class_exists('Gpf_Rpc_Json', false)) {
                   . chr((0xC0 & (ord($utf8{1}) << 6))
                   | (0x7F & ord($utf8{2})));
           }
-  
+
           // ignoring UTF-32 for now, sorry
           return '';
       }
-  
+
       public function encodeResponse(Gpf_Rpc_Serializable $response) {
           return $this->encode($response->toObject());
       }
-  
+
       /**
        * encodes an arbitrary variable into JSON format
        *
@@ -3724,30 +3883,30 @@ if (!class_exists('Gpf_Rpc_Json', false)) {
           switch (gettype($var)) {
               case 'boolean':
                   return $var ? 'true' : 'false';
-  
+
               case 'NULL':
                   return 'null';
-  
+
               case 'integer':
                   return (int) $var;
-  
+
               case 'double':
               case 'float':
                   return (float) $var;
-  
+
               case 'string':
                   // STRINGS ARE EXPECTED TO BE IN ASCII OR UTF-8 FORMAT
                   $ascii = '';
                   $strlen_var = strlen($var);
-  
+
                   /*
                    * Iterate over every character in the string,
                    * escaping with a slash or encoding to UTF-8 where necessary
                    */
                   for ($c = 0; $c < $strlen_var; ++$c) {
-  
+
                       $ord_var_c = ord($var{$c});
-  
+
                       switch (true) {
                           case $ord_var_c == 0x08:
                               $ascii .= '\b';
@@ -3764,19 +3923,19 @@ if (!class_exists('Gpf_Rpc_Json', false)) {
                           case $ord_var_c == 0x0D:
                               $ascii .= '\r';
                               break;
-  
+
                           case $ord_var_c == 0x22:
                           case $ord_var_c == 0x2F:
                           case $ord_var_c == 0x5C:
                               // double quote, slash, slosh
                               $ascii .= '\\'.$var{$c};
                               break;
-  
+
                           case (($ord_var_c >= 0x20) && ($ord_var_c <= 0x7F)):
                               // characters U-00000000 - U-0000007F (same as ASCII)
                               $ascii .= $var{$c};
                               break;
-  
+
                           case (($ord_var_c & 0xE0) == 0xC0):
                               // characters U-00000080 - U-000007FF, mask 1 1 0 X X X X X
                               // see http://www.cl.cam.ac.uk/~mgk25/unicode.html#utf-8
@@ -3785,7 +3944,7 @@ if (!class_exists('Gpf_Rpc_Json', false)) {
                               $utf16 = $this->utf82utf16($char);
                               $ascii .= sprintf('\u%04s', bin2hex($utf16));
                               break;
-  
+
                           case (($ord_var_c & 0xF0) == 0xE0):
                               // characters U-00000800 - U-0000FFFF, mask 1 1 1 0 X X X X
                               // see http://www.cl.cam.ac.uk/~mgk25/unicode.html#utf-8
@@ -3796,7 +3955,7 @@ if (!class_exists('Gpf_Rpc_Json', false)) {
                               $utf16 = $this->utf82utf16($char);
                               $ascii .= sprintf('\u%04s', bin2hex($utf16));
                               break;
-  
+
                           case (($ord_var_c & 0xF8) == 0xF0):
                               // characters U-00010000 - U-001FFFFF, mask 1 1 1 1 0 X X X
                               // see http://www.cl.cam.ac.uk/~mgk25/unicode.html#utf-8
@@ -3808,7 +3967,7 @@ if (!class_exists('Gpf_Rpc_Json', false)) {
                               $utf16 = $this->utf82utf16($char);
                               $ascii .= sprintf('\u%04s', bin2hex($utf16));
                               break;
-  
+
                           case (($ord_var_c & 0xFC) == 0xF8):
                               // characters U-00200000 - U-03FFFFFF, mask 111110XX
                               // see http://www.cl.cam.ac.uk/~mgk25/unicode.html#utf-8
@@ -3821,7 +3980,7 @@ if (!class_exists('Gpf_Rpc_Json', false)) {
                               $utf16 = $this->utf82utf16($char);
                               $ascii .= sprintf('\u%04s', bin2hex($utf16));
                               break;
-  
+
                           case (($ord_var_c & 0xFE) == 0xFC):
                               // characters U-04000000 - U-7FFFFFFF, mask 1111110X
                               // see http://www.cl.cam.ac.uk/~mgk25/unicode.html#utf-8
@@ -3837,9 +3996,9 @@ if (!class_exists('Gpf_Rpc_Json', false)) {
                               break;
                       }
                   }
-  
+
                   return '"'.$ascii.'"';
-  
+
                           case 'array':
                               /*
                                * As per JSON spec if any array key is not an integer
@@ -3858,46 +4017,46 @@ if (!class_exists('Gpf_Rpc_Json', false)) {
                                * parameter is only accessible using ECMAScript's
                                * bracket notation.
                                */
-  
+
                               // treat as a JSON object
                               if (is_array($var) && count($var) && (array_keys($var) !== range(0, sizeof($var) - 1))) {
                                   $properties = array_map(array($this, 'name_value'), array_keys($var), array_values($var));
-  
+
                                   foreach($properties as $property) {
                                       if(Gpf_Rpc_Json::isError($property)) {
                                           return $property;
                                       }
                                   }
-  
+
                                   return '{' . join(',', $properties) . '}';
                               }
-  
+
                               // treat it like a regular array
                               $elements = array_map(array($this, 'encode'), $var);
-  
+
                               foreach($elements as $element) {
                                   if(Gpf_Rpc_Json::isError($element)) {
                                       return $element;
                                   }
                               }
-  
+
                               return '[' . join(',', $elements) . ']';
-  
+
                           case 'object':
                               $vars = get_object_vars($var);
-  
+
                               $properties = array_map(array($this, 'name_value'),
                               array_keys($vars),
                               array_values($vars));
-  
+
                               foreach($properties as $property) {
                                   if(Gpf_Rpc_Json::isError($property)) {
                                       return $property;
                                   }
                               }
-  
+
                               return '{' . join(',', $properties) . '}';
-  
+
                           default:
                               if ($this->use & self::SERVICES_JSON_SUPPRESS_ERRORS) {
                                   return 'null';
@@ -3905,7 +4064,7 @@ if (!class_exists('Gpf_Rpc_Json', false)) {
                               return new Gpf_Rpc_Json_Error(gettype($var)." can not be encoded as JSON string");
           }
       }
-  
+
       /**
        * array-walking function for use in generating JSON-formatted name-value pairs
        *
@@ -3918,14 +4077,14 @@ if (!class_exists('Gpf_Rpc_Json', false)) {
       function name_value($name, $value)
       {
           $encoded_value = $this->encode($value);
-  
+
           if(Gpf_Rpc_Json::isError($encoded_value)) {
               return $encoded_value;
           }
-  
+
           return $this->encode(strval($name)) . ':' . $encoded_value;
       }
-  
+
       /**
        * reduce a string by removing leading and trailing comments and whitespace
        *
@@ -3937,22 +4096,22 @@ if (!class_exists('Gpf_Rpc_Json', false)) {
       function reduce_string($str)
       {
           $str = preg_replace(array(
-  
+
           // eliminate single line comments in '// ...' form
                   '#^\s*//(.+)$#m',
-  
+
           // eliminate multi-line comments in '/* ... */' form, at start of string
                   '#^\s*/\*(.+)\*/#Us',
-  
+
           // eliminate multi-line comments in '/* ... */' form, at end of string
                   '#/\*(.+)\*/\s*$#Us'
-  
+
                   ), '', $str);
-  
+
                   // eliminate extraneous space
                   return trim($str);
       }
-  
+
       /**
        * decodes a JSON string into appropriate variable
        *
@@ -3965,51 +4124,53 @@ if (!class_exists('Gpf_Rpc_Json', false)) {
        *                   in ASCII or UTF-8 format!
        * @access   public
        */
-      function decode($str)
-      {
+
+      public function decode($str) {
           if ($this->isJsonDecodeEnabled()) {
-              return json_decode($str);
+              $errorHandler = new Gpf_Rpc_PhpErrorHandler();
+              $response = $errorHandler->callMethod('json_decode', array($str));
+              return $response;
           }
-  
+
           $str = $this->reduce_string($str);
-  
+
           switch (strtolower($str)) {
               case 'true':
                   return true;
-  
+
               case 'false':
                   return false;
-  
+
               case 'null':
                   return null;
-  
+
               default:
                   $m = array();
-  
+
                   if (is_numeric($str)) {
                       // Lookie-loo, it's a number
-  
+
                       // This would work on its own, but I'm trying to be
                       // good about returning integers where appropriate:
                       // return (float)$str;
-  
+
                       // Return float or int, as appropriate
                       return ((float)$str == (integer)$str)
                       ? (integer)$str
                       : (float)$str;
-  
+
                   } elseif (preg_match('/^("|\').*(\1)$/s', $str, $m) && $m[1] == $m[2]) {
                       // STRINGS RETURNED IN UTF-8 FORMAT
                       $delim = substr($str, 0, 1);
                       $chrs = substr($str, 1, -1);
                       $utf8 = '';
                       $strlen_chrs = strlen($chrs);
-  
+
                       for ($c = 0; $c < $strlen_chrs; ++$c) {
-  
+
                           $substr_chrs_c_2 = substr($chrs, $c, 2);
                           $ord_chrs_c = ord($chrs{$c});
-  
+
                           switch (true) {
                               case $substr_chrs_c_2 == '\b':
                                   $utf8 .= chr(0x08);
@@ -4031,7 +4192,7 @@ if (!class_exists('Gpf_Rpc_Json', false)) {
                                   $utf8 .= chr(0x0D);
                                   ++$c;
                                   break;
-  
+
                               case $substr_chrs_c_2 == '\\"':
                               case $substr_chrs_c_2 == '\\\'':
                               case $substr_chrs_c_2 == '\\\\':
@@ -4041,7 +4202,7 @@ if (!class_exists('Gpf_Rpc_Json', false)) {
                                       $utf8 .= $chrs{++$c};
                                   }
                                   break;
-  
+
                               case preg_match('/\\\u[0-9A-F]{4}/i', substr($chrs, $c, 6)):
                                   // single, escaped unicode character
                                   $utf16 = chr(hexdec(substr($chrs, ($c + 2), 2)))
@@ -4049,55 +4210,55 @@ if (!class_exists('Gpf_Rpc_Json', false)) {
                                   $utf8 .= $this->utf162utf8($utf16);
                                   $c += 5;
                                   break;
-  
+
                               case ($ord_chrs_c >= 0x20) && ($ord_chrs_c <= 0x7F):
                                   $utf8 .= $chrs{$c};
                                   break;
-  
+
                               case ($ord_chrs_c & 0xE0) == 0xC0:
                                   // characters U-00000080 - U-000007FF, mask 1 1 0 X X X X X
                                   //see http://www.cl.cam.ac.uk/~mgk25/unicode.html#utf-8
                                   $utf8 .= substr($chrs, $c, 2);
                                   ++$c;
                                   break;
-  
+
                               case ($ord_chrs_c & 0xF0) == 0xE0:
                                   // characters U-00000800 - U-0000FFFF, mask 1 1 1 0 X X X X
                                   // see http://www.cl.cam.ac.uk/~mgk25/unicode.html#utf-8
                                   $utf8 .= substr($chrs, $c, 3);
                                   $c += 2;
                                   break;
-  
+
                               case ($ord_chrs_c & 0xF8) == 0xF0:
                                   // characters U-00010000 - U-001FFFFF, mask 1 1 1 1 0 X X X
                                   // see http://www.cl.cam.ac.uk/~mgk25/unicode.html#utf-8
                                   $utf8 .= substr($chrs, $c, 4);
                                   $c += 3;
                                   break;
-  
+
                               case ($ord_chrs_c & 0xFC) == 0xF8:
                                   // characters U-00200000 - U-03FFFFFF, mask 111110XX
                                   // see http://www.cl.cam.ac.uk/~mgk25/unicode.html#utf-8
                                   $utf8 .= substr($chrs, $c, 5);
                                   $c += 4;
                                   break;
-  
+
                               case ($ord_chrs_c & 0xFE) == 0xFC:
                                   // characters U-04000000 - U-7FFFFFFF, mask 1111110X
                                   // see http://www.cl.cam.ac.uk/~mgk25/unicode.html#utf-8
                                   $utf8 .= substr($chrs, $c, 6);
                                   $c += 5;
                                   break;
-  
+
                           }
-  
+
                       }
-  
+
                       return $utf8;
-  
+
                   } elseif (preg_match('/^\[.*\]$/s', $str) || preg_match('/^\{.*\}$/s', $str)) {
                       // array, or object notation
-  
+
                       if ($str{0} == '[') {
                           $stk = array(self::SERVICES_JSON_IN_ARR);
                           $arr = array();
@@ -4110,56 +4271,56 @@ if (!class_exists('Gpf_Rpc_Json', false)) {
                               $obj = new stdClass();
                           }
                       }
-  
+
                       array_push($stk, array('what'  => self::SERVICES_JSON_SLICE,
                                              'where' => 0,
                                              'delim' => false));
-  
+
                       $chrs = substr($str, 1, -1);
                       $chrs = $this->reduce_string($chrs);
-  
+
                       if ($chrs == '') {
                           if (reset($stk) == self::SERVICES_JSON_IN_ARR) {
                               return $arr;
-  
+
                           } else {
                               return $obj;
-  
+
                           }
                       }
-  
+
                       //print("\nparsing {$chrs}\n");
-  
+
                       $strlen_chrs = strlen($chrs);
-  
+
                       for ($c = 0; $c <= $strlen_chrs; ++$c) {
-  
+
                           $top = end($stk);
                           $substr_chrs_c_2 = substr($chrs, $c, 2);
-  
+
                           if (($c == $strlen_chrs) || (($chrs{$c} == ',') && ($top['what'] == self::SERVICES_JSON_SLICE))) {
                               // found a comma that is not inside a string, array, etc.,
                               // OR we've reached the end of the character list
                               $slice = substr($chrs, $top['where'], ($c - $top['where']));
                               array_push($stk, array('what' => self::SERVICES_JSON_SLICE, 'where' => ($c + 1), 'delim' => false));
                               //print("Found split at {$c}: ".substr($chrs, $top['where'], (1 + $c - $top['where']))."\n");
-  
+
                               if (reset($stk) == self::SERVICES_JSON_IN_ARR) {
                                   // we are in an array, so just push an element onto the stack
                                   array_push($arr, $this->decode($slice));
-  
+
                               } elseif (reset($stk) == self::SERVICES_JSON_IN_OBJ) {
                                   // we are in an object, so figure
                                   // out the property name and set an
                                   // element in an associative array,
                                   // for now
                                   $parts = array();
-  
+
                                   if (preg_match('/^\s*(["\'].*[^\\\]["\'])\s*:\s*(\S.*),?$/Uis', $slice, $parts)) {
                                       // "name":value pair
                                       $key = $this->decode($parts[1]);
                                       $val = $this->decode($parts[2]);
-  
+
                                       if ($this->use & self::SERVICES_JSON_LOOSE_TYPE) {
                                           $obj[$key] = $val;
                                       } else {
@@ -4169,21 +4330,21 @@ if (!class_exists('Gpf_Rpc_Json', false)) {
                                       // name:value pair, where name is unquoted
                                       $key = $parts[1];
                                       $val = $this->decode($parts[2]);
-  
+
                                       if ($this->use & self::SERVICES_JSON_LOOSE_TYPE) {
                                           $obj[$key] = $val;
                                       } else {
                                           $obj->$key = $val;
                                       }
                                   }
-  
+
                               }
-  
+
                           } elseif ((($chrs{$c} == '"') || ($chrs{$c} == "'")) && ($top['what'] != self::SERVICES_JSON_IN_STR)) {
                               // found a quote, and we are not inside a string
                               array_push($stk, array('what' => self::SERVICES_JSON_IN_STR, 'where' => $c, 'delim' => $chrs{$c}));
                               //print("Found start of string at {$c}\n");
-  
+
                           } elseif (($chrs{$c} == $top['delim']) &&
                           ($top['what'] == self::SERVICES_JSON_IN_STR) &&
                           (($chrs{$c - 1} != '\\') ||
@@ -4191,71 +4352,71 @@ if (!class_exists('Gpf_Rpc_Json', false)) {
                               // found a quote, we're in a string, and it's not escaped
                               array_pop($stk);
                               //print("Found end of string at {$c}: ".substr($chrs, $top['where'], (1 + 1 + $c - $top['where']))."\n");
-  
+
                           } elseif (($chrs{$c} == '[') &&
                           in_array($top['what'], array(self::SERVICES_JSON_SLICE, self::SERVICES_JSON_IN_ARR, self::SERVICES_JSON_IN_OBJ))) {
                               // found a left-bracket, and we are in an array, object, or slice
                               array_push($stk, array('what' => self::SERVICES_JSON_IN_ARR, 'where' => $c, 'delim' => false));
                               //print("Found start of array at {$c}\n");
-  
+
                           } elseif (($chrs{$c} == ']') && ($top['what'] == self::SERVICES_JSON_IN_ARR)) {
                               // found a right-bracket, and we're in an array
                               array_pop($stk);
                               //print("Found end of array at {$c}: ".substr($chrs, $top['where'], (1 + $c - $top['where']))."\n");
-  
+
                           } elseif (($chrs{$c} == '{') &&
                           in_array($top['what'], array(self::SERVICES_JSON_SLICE, self::SERVICES_JSON_IN_ARR, self::SERVICES_JSON_IN_OBJ))) {
                               // found a left-brace, and we are in an array, object, or slice
                               array_push($stk, array('what' => self::SERVICES_JSON_IN_OBJ, 'where' => $c, 'delim' => false));
                               //print("Found start of object at {$c}\n");
-  
+
                           } elseif (($chrs{$c} == '}') && ($top['what'] == self::SERVICES_JSON_IN_OBJ)) {
                               // found a right-brace, and we're in an object
                               array_pop($stk);
                               //print("Found end of object at {$c}: ".substr($chrs, $top['where'], (1 + $c - $top['where']))."\n");
-  
+
                           } elseif (($substr_chrs_c_2 == '/*') &&
                           in_array($top['what'], array(self::SERVICES_JSON_SLICE, self::SERVICES_JSON_IN_ARR, self::SERVICES_JSON_IN_OBJ))) {
                               // found a comment start, and we are in an array, object, or slice
                               array_push($stk, array('what' => self::SERVICES_JSON_IN_CMT, 'where' => $c, 'delim' => false));
                               $c++;
                               //print("Found start of comment at {$c}\n");
-  
+
                           } elseif (($substr_chrs_c_2 == '*/') && ($top['what'] == self::SERVICES_JSON_IN_CMT)) {
                               // found a comment end, and we're in one now
                               array_pop($stk);
                               $c++;
-  
+
                               for ($i = $top['where']; $i <= $c; ++$i)
                               $chrs = substr_replace($chrs, ' ', $i, 1);
-  
+
                               //print("Found end of comment at {$c}: ".substr($chrs, $top['where'], (1 + $c - $top['where']))."\n");
-  
+
                           }
-  
+
                       }
-  
+
                       if (reset($stk) == self::SERVICES_JSON_IN_ARR) {
                           return $arr;
-  
+
                       } elseif (reset($stk) == self::SERVICES_JSON_IN_OBJ) {
                           return $obj;
-  
+
                       }
-  
+
                   }
           }
       }
-      
+
       protected function isJsonEncodeEnabled() {
           return Gpf_Php::isFunctionEnabled('json_encode');
       }
-      
+
       protected function isJsonDecodeEnabled() {
           return Gpf_Php::isFunctionEnabled('json_decode');
       }
-      
-  
+
+
       /**
        * @todo Ultimately, this should just call PEAR::isError()
        */
@@ -4267,28 +4428,43 @@ if (!class_exists('Gpf_Rpc_Json', false)) {
           }
           return false;
       }
+
+      public static function encodeStatic($var) {
+          return self::getInstance()->encode($var);
+      }
+
+      public static function decodeStatic($var) {
+          return self::getInstance()->decode($var);
+      }
+
+      private static function getInstance() {
+          if (self::$instance === null) {
+              self::$instance = new self;
+          }
+          return self::$instance;
+      }
   }
-  
+
   class Gpf_Rpc_Json_Error {
       private $message;
-      
+
       public function __construct($message) {
           $this->message = $message;
       }
   }
-  
+
 
 } //end Gpf_Rpc_Json
 
 if (!class_exists('Gpf_Rpc_JsonObject', false)) {
   class Gpf_Rpc_JsonObject extends Gpf_Object {
-      
+
       public function __construct($object = null) {
           if ($object != null) {
               $this->initFrom($object);
           }
       }
-      
+
       public function decode($string) {
           if ($string == null || $string == "") {
               throw new Gpf_Exception("Invalid format (".get_class($this).")");
@@ -4301,7 +4477,7 @@ if (!class_exists('Gpf_Rpc_JsonObject', false)) {
           }
           $this->initFrom($object);
       }
-      
+
       private function initFrom($object) {
           $object_vars = get_object_vars($object);
           foreach ($object_vars as $name => $value) {
@@ -4310,12 +4486,12 @@ if (!class_exists('Gpf_Rpc_JsonObject', false)) {
               }
           }
       }
-      
+
       public function encode() {
           $json = new Gpf_Rpc_Json();
           return $json->encode($this);
       }
-      
+
       public function __toString() {
           return $this->encode();
       }
@@ -4328,96 +4504,102 @@ if (!class_exists('Pap_Api_Object', false)) {
       private $session;
       protected $class = '';
       private $message = '';
-  
+
       const FIELD_NAME  = "name";
       const FIELD_VALUE = "value";
       const FIELD_ERROR = "error";
       const FIELD_VALUES = "values";
-  
+      const FIELD_OPERATOR = 'operator';
+
+      const OPERATOR_EQUALS = '=';
+      const OPERATOR_LIKE = 'L';
+
       /**
        * @var Gpf_Data_IndexedRecordSet
        */
       private $fields;
-  
+
       public function __construct(Gpf_Api_Session $session) {
           $this->session = $session;
           $this->fields = new Gpf_Data_IndexedRecordSet(self::FIELD_NAME);
-  
+
           $header = new Gpf_Data_RecordHeader();
           $header->add(self::FIELD_NAME);
           $header->add(self::FIELD_VALUE);
           $header->add(self::FIELD_VALUES);
+          $header->add(self::FIELD_OPERATOR);
           $header->add(self::FIELD_ERROR);
-  
+
           $this->fields->setHeader($header);
       }
-  
-      public function setField($name, $value) {
+
+      public function setField($name, $value, $operator = self::OPERATOR_EQUALS) {
           $record = $this->fields->createRecord($name);
           $record->set(self::FIELD_VALUE, $value);
-  
+          $record->set(self::FIELD_OPERATOR, $operator);
+
           $this->fields->add($record);
       }
-  
+
       public function getField($name) {
          	try {
          	    $record = $this->fields->getRecord($name);
          	    return $record->get(self::FIELD_VALUE);
          	} catch(Exception $e) {
-         	    return '';
+         	    return null;
          	}
       }
-  
+
       public function addErrorMessages(Gpf_Data_IndexedRecordSet $fields) {
           foreach($fields as $field) {
               if($field->get(self::FIELD_ERROR) != '') {
-                  $this->message .= $field->get(self::FIELD_NAME).' - '.$field->get(self::FIELD_ERROR).'<br>';
+                  $this->message .= '<br>'.$field->get(self::FIELD_NAME).' - '.$field->get(self::FIELD_ERROR);
               }
           }
       }
-  
+
       public function setFields(Gpf_Data_IndexedRecordSet $fields) {
           foreach($fields as $field) {
               $this->setField($field->get(self::FIELD_NAME), $field->get(self::FIELD_VALUE));
           }
       }
-  
+
       public function getFields() {
           return $this->fields;
       }
-  
+
       public function getSession() {
           return $this->session;
       }
-  
+
       public function getMessage() {
           return $this->message;
       }
-  
+
       protected function getPrimaryKey() {
           throw new Exception("You have to define method getPrimaryKey() in the extended class!");
       }
-  
+
       protected function getGridRequest() {
           throw new Exception("You have to define method getGridRequest() in the extended class!");
       }
-  
+
       protected function fillFieldsToGridRequest($request) {
           foreach($this->fields as $field) {
               if($field->get(self::FIELD_VALUE) != '') {
-                  $request->addFilter($field->get(self::FIELD_NAME), "L", $field->get(self::FIELD_VALUE));
+                  $request->addFilter($field->get(self::FIELD_NAME), $field->get(self::FIELD_OPERATOR), $field->get(self::FIELD_VALUE));
               }
           }
       }
-  
+
       protected function getPrimaryKeyFromFields() {
           $request = $this->getGridRequest();
           if($request == null) {
               throw new Exception("You have to set ".$this->getPrimaryKey()." before calling load()!");
           }
-  
+
           $this->fillFieldsToGridRequest($request);
-  
+
           $request->setLimit(0, 1);
           $request->sendNow();
           $grid = $request->getGrid();
@@ -4428,16 +4610,16 @@ if (!class_exists('Pap_Api_Object', false)) {
               throw new Exception("Too may rows found!");
           }
           $recordset = $grid->getRecordset();
-  
+
           foreach($recordset as $record) {
               $this->setField($this->getPrimaryKey(), $record->get($this->getPrimaryKey()));
               break;
           }
       }
-  
+
       protected function afterCallRequest() {
       }
-  
+
       private function primaryKeyIsDefined() {
           $field =  $this->getField($this->getPrimaryKey());
           if($field == null || $field == '') {
@@ -4445,7 +4627,7 @@ if (!class_exists('Pap_Api_Object', false)) {
           }
           return true;
       }
-  
+
       /**
        * function checks if at least some field is filled
        * (we'll use that field as filter for the grid)
@@ -4457,21 +4639,21 @@ if (!class_exists('Pap_Api_Object', false)) {
                   return true;
               }
           }
-  
+
           return false;
       }
-  
+
       private function callRequest($method) {
           $this->message = '';
-  
+
           $request = new Gpf_Rpc_FormRequest($this->class, $method, $this->session);
           $this->beforeCallRequest($request);
           foreach($this->getFields() as $field) {
-              if($field->get(self::FIELD_VALUE) != null) {
+              if($field->get(self::FIELD_VALUE) !== null) {
                   $request->setField($field->get(self::FIELD_NAME), $field->get(self::FIELD_VALUE));
               }
           }
-  
+
           try {
               $request->sendNow();
           } catch(Gpf_Exception $e) {
@@ -4479,7 +4661,7 @@ if (!class_exists('Pap_Api_Object', false)) {
                   throw new Exception("Row with this ID does not exist");
               }
           }
-  
+
           $form = $request->getForm();
           if($form->isError()) {
               $this->message = $form->getErrorMessage();
@@ -4488,14 +4670,14 @@ if (!class_exists('Pap_Api_Object', false)) {
           } else {
               $this->message = $form->getInfoMessage();
           }
-  
+
           $this->setFields($form->getFields());
-  
+
           $this->afterCallRequest();
-  
+
           return true;
       }
-  
+
       /**
        * @throws Exception
        */
@@ -4504,19 +4686,19 @@ if (!class_exists('Pap_Api_Object', false)) {
               if($this->getGridRequest() == null) {
                   throw new Exception("You have to set ".$this->getPrimaryKey()." before calling load()!");
               }
-  
+
               if(!$this->someFieldIsFilled()) {
                   throw new Exception("You have to set at least one field before calling load()!");
               }
-  
+
               $this->getPrimaryKeyFromFields();
           }
-  
+
           $this->setField("Id", $this->getField($this->getPrimaryKey()));
-  
+
           return $this->callRequest("load");
       }
-  
+
       /**
        * @throws Exception
        */
@@ -4525,16 +4707,19 @@ if (!class_exists('Pap_Api_Object', false)) {
               throw new Exception("You have to set ".$this->getPrimaryKey()." before calling save()!");
           }
           $this->setField("Id", $this->getField($this->getPrimaryKey()));
-  
+
           return $this->callRequest("save");
       }
-  
+
       public function add() {
           $this->fillEmptyRecord();
-  
+
           return $this->callRequest("add");
       }
-  
+
+      protected function fillEmptyRecord() {
+      }
+
       protected function beforeCallRequest(Gpf_Rpc_FormRequest $request) {
       }
   }
@@ -4543,9 +4728,9 @@ if (!class_exists('Pap_Api_Object', false)) {
 
 if (!class_exists('Pap_Api_AffiliatesGrid', false)) {
   class Pap_Api_AffiliatesGrid extends Gpf_Rpc_GridRequest {
-  	
+
   	private $dataValues = null;
-  	
+
       public function __construct(Gpf_Api_Session $session) {
           if($session->getRoleType() == Gpf_Api_Session::AFFILIATE) {
       		throw new Exception("This class can be used only by merchant!");
@@ -4559,7 +4744,7 @@ if (!class_exists('Pap_Api_AffiliatesGrid', false)) {
 
 if (!class_exists('Pap_Api_BannersGrid', false)) {
   class Pap_Api_BannersGrid extends Gpf_Rpc_GridRequest {
-  	
+
       public function __construct(Gpf_Api_Session $session) {
           if($session->getRoleType() == Gpf_Api_Session::AFFILIATE) {
       		throw new Exception("This class can be used only by merchant!");
@@ -4573,150 +4758,130 @@ if (!class_exists('Pap_Api_BannersGrid', false)) {
 
 if (!class_exists('Pap_Api_Affiliate', false)) {
   class Pap_Api_Affiliate extends Pap_Api_Object {
-  
-      const OPERATOR_EQUALS = '=';
-      const OPERATOR_LIKE = 'L';
-  
+
       private $dataValues = null;
-      private $equalsFields = array();
-  
+
       public function __construct(Gpf_Api_Session $session) {
           if($session->getRoleType() == Gpf_Api_Session::AFFILIATE) {
               $this->class = "Pap_Affiliates_Profile_PersonalDetailsForm";
           } else {
               $this->class = "Pap_Signup_AffiliateForm";
           }
-           
+
           parent::__construct($session);
-  
-          $this->addEqualField('username');
-           
+
           $this->getDataFields();
       }
-  
-      private function addEqualField($name) {
-          $this->equalsFields[] = $name;
-      }
-  
-      private function getEqualFields() {
-          return $this->equalsFields;
-      }
-  
+
       public function getUserid() { return $this->getField("userid"); }
       public function setUserid($value) {
           $this->setField("userid", $value);
           $this->setField("Id", $value);
       }
-  
+
       public function getRefid() { return $this->getField("refid"); }
-  
-      public function setRefid($value, $operator = self::OPERATOR_LIKE) { 
-          $this->setField('refid', $value);
-          if ($operator == self::OPERATOR_EQUALS) {
-              $this->addEqualField('refid');
-          }
+
+      public function setRefid($value, $operator = self::OPERATOR_EQUALS) {
+          $this->setField('refid', $value, $operator);
       }
-  
+
       public function getStatus() { return $this->getField("rstatus"); }
       public function setStatus($value) { $this->setField("rstatus", $value); }
-  
+
       public function getMinimumPayout() { return $this->getField("minimumpayout"); }
       public function setMinimumPayout($value) { $this->setField("minimumpayout", $value); }
-  
+
       public function getPayoutOptionId() { return $this->getField("payoutoptionid"); }
       public function setPayoutOptionId($value) { $this->setField("payoutoptionid", $value); }
-  
+
       public function getNote() { return $this->getField("note"); }
       public function setNote($value) { $this->setField("note", $value); }
-  
+
       public function getPhoto() { return $this->getField("photo"); }
       public function setPhoto($value) { $this->setField("photo", $value); }
-  
+
+      public function getAuthToken() { return $this->getField('authtoken'); }
+
       public function getUsername() { return $this->getField("username"); }
-  
-      public function setUsername($value, $operator = self::OPERATOR_LIKE) {
-          $this->setField('username', $value);
-          if ($operator == self::OPERATOR_EQUALS) {
-              $this->addEqualField('username');
-          }
+
+      public function setUsername($value, $operator = self::OPERATOR_EQUALS) {
+          $this->setField('username', $value, $operator);
       }
-  
+
       public function getPassword() { return $this->getField("rpassword"); }
       public function setPassword($value) { $this->setField("rpassword", $value); }
-  
+
       public function getFirstname() { return $this->getField("firstname"); }
-  
-      public function setFirstname($value, $operator = self::OPERATOR_LIKE) {
-          $this->setField('firstname', $value);
-          if ($operator == self::OPERATOR_EQUALS) {
-              $this->addEqualField('firstname');
-          }
+
+      public function setFirstname($value, $operator = self::OPERATOR_EQUALS) {
+          $this->setField('firstname', $value, $operator);
       }
-  
+
       public function getLastname() { return $this->getField("lastname"); }
-  
-      public function setLastname($value, $operator = self::OPERATOR_LIKE) {
-          $this->setField('lastname', $value);
-          if ($operator == self::OPERATOR_EQUALS) {
-              $this->addEqualField('lastname');
-          }
+
+      public function setLastname($value, $operator = self::OPERATOR_EQUALS) {
+          $this->setField('lastname', $value, $operator);
       }
-  
+
       public function getParentUserId() { return $this->getField("parentuserid"); }
       public function setParentUserId($value) { $this->setField("parentuserid", $value); }
-  
+
+      public function getVisitorId() { return $this->getField("visitorId"); }
+      public function setVisitorId($value) { $this->setField("visitorId", $value); }
+
       public function getIp() { return $this->getField("ip"); }
       public function setIp($value) { $this->setField("ip", $value); }
-  
+
       public function getNotificationEmail() { return $this->getField("notificationemail"); }
       public function setNotificationEmail($value) { $this->setField("notificationemail", $value); }
-  
-      public function enableCreateSignupReferralCommissions() { $this->setField("createSignupReferralComm", Gpf::YES); }
-  
+
+      public function getLanguage() { return $this->getField('lang'); }
+      public function setLanguage($value) { $this->setField('lang', $value); }
+
+      public function disableSignupBonus() { $this->setField('createSignupComm', Gpf::NO); }
+      public function disableReferralCommissions() { $this->setField('createReferralComm', Gpf::NO); }
+
       public function getData($index) {
           $this->checkIndex($index);
           return $this->getField("data$index");
       }
-      public function setData($index, $value, $operator = self::OPERATOR_LIKE) {
+      public function setData($index, $value, $operator = self::OPERATOR_EQUALS) {
           $this->checkIndex($index);
-          $this->setField("data$index", $value);
-          if ($operator == self::OPERATOR_EQUALS) {
-              $this->addEqualField('data' . $index);
-          }
+          $this->setField("data$index", $value, $operator);
       }
-  
+
       public function setPayoutOptionField($code, $value) {
           $this->setField($code, $value);
       }
-  
+
       public function getDataName($index) {
           $this->checkIndex($index);
           $dataField = "data$index";
-           
+
           if(!is_array($this->dataValues) || !isset($this->dataValues[$dataField])) {
               return '';
           }
-           
+
           return $this->dataValues[$dataField]['name'];
       }
-  
+
       public function getDataStatus($index) {
           $this->checkIndex($index);
           $dataField = "data$index";
-           
+
           if(!is_array($this->dataValues) || !isset($this->dataValues[$dataField])) {
               return 'U';
           }
-           
+
           return $this->dataValues[$dataField]['status'];
       }
-  
+
       public function sendConfirmationEmail() {
           $params = new Gpf_Rpc_Params();
           $params->add('ids', array($this->getUserid()));
           return $this->sendActionRequest('Pap_Merchants_User_AffiliateForm', 'sendSignupConfirmation', $params);
       }
-  
+
       /**
        * @param $campaignID
        * @param $sendNotification
@@ -4728,40 +4893,28 @@ if (!class_exists('Pap_Api_Affiliate', false)) {
           $params->add('ids', array($this->getUserid()));
           return $this->sendActionRequest('Pap_Db_UserInCommissionGroup', 'addUsers', $params);
       }
-  
+
       private function checkIndex($index) {
           if(!is_numeric($index) || $index > 25 || $index < 1) {
               throw new Exception("Incorrect index '$index', it must be between 1 and 25");
           }
-           
+
           return true;
       }
-  
+
       protected function fillEmptyRecord() {
           $this->setField("userid", "");
           $this->setField("agreeWithTerms", Gpf::YES);
       }
-  
+
       protected function getPrimaryKey() {
           return "userid";
       }
-  
+
       protected function getGridRequest() {
           return new Pap_Api_AffiliatesGrid($this->getSession());
       }
-  
-      protected function fillFieldsToGridRequest($request) {
-          foreach(parent::getFields() as $field) {
-              if($field->get(self::FIELD_VALUE) != '') {
-                  $operator = self::OPERATOR_LIKE;
-                  if (in_array($field->get(self::FIELD_NAME), $this->getEqualFields())) {
-                      $operator = self::OPERATOR_EQUALS;
-                  }
-                  $request->addFilter($field->get(self::FIELD_NAME), $operator, $field->get(self::FIELD_VALUE));
-              }
-          }
-      }
-  
+
       /**
        * retrieves names and states of data1..data25 fields
        *
@@ -4770,13 +4923,13 @@ if (!class_exists('Pap_Api_Affiliate', false)) {
           $request = new Gpf_Rpc_RecordsetRequest("Gpf_Db_Table_FormFields", "getFields", $this->getSession());
           $request->addParam("formId","affiliateForm");
           $request->addParam("status","M,O");
-           
+
           try {
               $request->sendNow();
           } catch(Exception $e) {
               throw new Exception("Cannot load datafields. Error: ".$e->getMessage());
           }
-           
+
           $recordset = $request->getRecordSet();
           $this->dataValues = array();
           foreach($recordset as $record) {
@@ -4784,13 +4937,13 @@ if (!class_exists('Pap_Api_Affiliate', false)) {
               $this->dataValues[$record->get("code")]['status'] = $record->get("status");
           }
       }
-  
+
       private function sendActionRequest($className, $method, Gpf_Rpc_Params $params) {
           $request = new Gpf_Rpc_ActionRequest($className, $method, $this->getSession());
           $request->setParams($params);
           return $request->sendNow();
       }
-  
+
       protected function beforeCallRequest(Gpf_Rpc_FormRequest $request) {
           $request->addParam('isFromApi', Gpf::YES);
       }
@@ -4800,15 +4953,15 @@ if (!class_exists('Pap_Api_Affiliate', false)) {
 
 if (!class_exists('Pap_Api_TransactionsGrid', false)) {
   class Pap_Api_TransactionsGrid extends Gpf_Rpc_GridRequest {
-  	
+
       const REFUND_MERCHANT_NOTE = 'merchant_note';
       const REFUND_TYPE = 'status';
       const REFUND_FEE = 'fee';
       const TYPE_REFUND = 'R';
       const TYPE_CHARGEBACK = 'H';
-  
+
   	private $dataValues = null;
-  	
+
       public function __construct(Gpf_Api_Session $session) {
       	if($session->getRoleType() == Gpf_Api_Session::AFFILIATE) {
       		$className = "Pap_Affiliates_Reports_TransactionsGrid";
@@ -4817,31 +4970,31 @@ if (!class_exists('Pap_Api_TransactionsGrid', false)) {
       	}
       	parent::__construct($className, "getRows", $session);
       }
-  
+
       public function refund($note = '', $fee = 0) {
           return $this->makeRefundChargeback(self::TYPE_REFUND, $note, $fee);
       }
-  
+
       public function chargeback($note = '', $fee = 0) {
           return $this->makeRefundChargeback(self::TYPE_CHARGEBACK, $note, $fee);
       }
-  
-      private function makeRefundChargeback($type, $note, $fee) {        
+
+      private function makeRefundChargeback($type, $note, $fee) {
           if ($this->apiSessionObject->getRoleType() == Gpf_Api_Session::AFFILIATE) {
-              throw new Exception("This method can be used only by merchant!"); 
+              throw new Exception("This method can be used only by merchant!");
           }
           if ($this->getFiltersParameter()->getCount() == 0) {
               throw new Exception("Refund / Chargeback in transactions grid is possible to make only with filters!");
           }
-  
+
           $request = new Gpf_Rpc_ActionRequest('Pap_Merchants_Transaction_TransactionsForm', 'makeRefundChargebackByParams', $this->apiSessionObject);
           $request->addParam('filters', $this->getFiltersParameter());
           $request->addParam(self::REFUND_MERCHANT_NOTE, $note);
           $request->addParam(self::REFUND_TYPE, $type);
           $request->addParam(self::REFUND_FEE, $fee);
-  
+
           $request->sendNow();
-  
+
           return $request->getAction();
       }
   }
@@ -4850,157 +5003,199 @@ if (!class_exists('Pap_Api_TransactionsGrid', false)) {
 
 if (!class_exists('Pap_Api_Transaction', false)) {
   class Pap_Api_Transaction extends Pap_Api_Object {
-  
+
+      const TRACKING_METHOD_MANUAL_COMMISSION = 'M';
+
       private $dataValues = null;
-  
+
       public function __construct(Gpf_Api_Session $session) {
           if($session->getRoleType() == Gpf_Api_Session::AFFILIATE) {
               throw new Exception("This class can be used only by merchant!");
           } else {
               $this->class = "Pap_Merchants_Transaction_TransactionsForm";
           }
-           
+
           parent::__construct($session);
       }
-  
+
       public function getTransid() { return $this->getField("transid"); }
       public function setTransid($value) {
           $this->setField("transid", $value);
           $this->setField("Id", $value);
       }
-  
+
       public function getType() { return $this->getField("rtype"); }
       public function setType($value) { $this->setField("rtype", $value); }
-  
+
       public function getStatus() { return $this->getField("rstatus"); }
       public function setStatus($value) { $this->setField("rstatus", $value); }
-  
+
       public function getMultiTierCreation() { return $this->getField("multiTier"); }
       public function setMultiTierCreation($value) { $this->setField("multiTier", $value); }
-  
+
       public function getUserid() { return $this->getField("userid"); }
       public function setUserid($value) { $this->setField("userid", $value); }
-  
+
       public function getBannerid() { return $this->getField("bannerid"); }
       public function setBannerid($value) { $this->setField("bannerid", $value); }
-  
+
       public function getParentBannerid() { return $this->getField("parentbannerid"); }
       public function setParentBannerid($value) { $this->setField("parentbannerid", $value); }
-  
+
       public function getCampaignid() { return $this->getField("campaignid"); }
       public function setCampaignid($value) { $this->setField("campaignid", $value); }
-  
+
       public function getCountryCode() { return $this->getField("countrycode"); }
       public function setCountryCode($value) { $this->setField("countrycode", $value); }
-  
+
       public function getDateInserted() { return $this->getField("dateinserted"); }
-      public function setDateInserted($value) { $this->setField("dateinserted", $value); }
-  
+      public function setDateInserted($value, $operator = self::OPERATOR_EQUALS) {
+          $this->setField("dateinserted", $value, $operator);
+      }
+
       public function getDateApproved() { return $this->getField("dateapproved"); }
-      public function setDateApproved($value) { $this->setField("dateapproved", $value); }
-  
+      public function setDateApproved($value, $operator = self::OPERATOR_EQUALS) {
+          $this->setField("dateapproved", $value, $operator);
+      }
+
       public function getPayoutStatus() { return $this->getField("payoutstatus"); }
       public function setPayoutStatus($value) { $this->setField("payoutstatus", $value); }
-  
+
       public function getPayoutHistoryId() { return $this->getField("payouthistoryid"); }
-      public function setPayoutHistoryId($value) { $this->setField("payouthistoryid", $value); }
-  
+      public function setPayoutHistoryId($value, $operator = self::OPERATOR_EQUALS) {
+          $this->setField("payouthistoryid", $value, $operator);
+      }
+
       public function getRefererUrl() { return $this->getField("refererurl"); }
-      public function setRefererUrl($value) { $this->setField("refererurl", $value); }
-  
+      public function setRefererUrl($value, $operator = self::OPERATOR_EQUALS) {
+          $this->setField("refererurl", $value, $operator);
+      }
+
       public function getIp() { return $this->getField("ip"); }
-      public function setIp($value) { $this->setField("ip", $value); }
-  
+      public function setIp($value, $operator = self::OPERATOR_EQUALS) {
+          $this->setField("ip", $value, $operator);
+      }
+
       public function getBrowser() { return $this->getField("browser"); }
-      public function setBrowser($value) { $this->setField("browser", $value); }
-  
+      public function setBrowser($value, $operator = self::OPERATOR_EQUALS) {
+          $this->setField("browser", $value, $operator);
+      }
+
       public function getCommission() { return $this->getField("commission"); }
       public function setCommission($value) { $this->setField("commission", $value); }
-  
+
       public function getOrderId() { return $this->getField("orderid"); }
-      public function setOrderId($value) { $this->setField("orderid", $value); }
-  
+      public function setOrderId($value, $operator = self::OPERATOR_EQUALS) {
+          $this->setField("orderid", $value, $operator);
+      }
+
       public function getProductId() { return $this->getField("productid"); }
-      public function setProductId($value) { $this->setField("productid", $value); }
-  
+      public function setProductId($value, $operator = self::OPERATOR_EQUALS) {
+          $this->setField("productid", $value, $operator);
+      }
+
       public function getTotalCost() { return $this->getField("totalcost"); }
       public function setTotalCost($value) { $this->setField("totalcost", $value); }
-  
+
       public function getRecurringCommid() { return $this->getField("recurringcommid"); }
       public function setRecurringCommid($value) { $this->setField("recurringcommid", $value); }
-  
+
       public function getFirstClickTime() { return $this->getField("firstclicktime"); }
-      public function setFirstClickTime($value) { $this->setField("firstclicktime", $value); }
-  
+      public function setFirstClickTime($value, $operator = self::OPERATOR_EQUALS) {
+          $this->setField("firstclicktime", $value, $operator);
+      }
+
       public function getFirstClickReferer() { return $this->getField("firstclickreferer"); }
-      public function setFirstClickReferer($value) { $this->setField("firstclickreferer", $value); }
-  
+      public function setFirstClickReferer($value, $operator = self::OPERATOR_EQUALS) {
+          $this->setField("firstclickreferer", $value, $operator);
+      }
+
       public function getFirstClickIp() { return $this->getField("firstclickip"); }
-      public function setFirstClickIp($value) { $this->setField("firstclickip", $value); }
-  
+      public function setFirstClickIp($value, $operator = self::OPERATOR_EQUALS) {
+          $this->setField("firstclickip", $value, $operator);
+      }
+
       public function getFirstClickData1() { return $this->getField("firstclickdata1"); }
-      public function setFirstClickData1($value) { $this->setField("firstclickdata1", $value); }
-  
+      public function setFirstClickData1($value, $operator = self::OPERATOR_EQUALS) {
+          $this->setField("firstclickdata1", $value, $operator);
+      }
+
       public function getFirstClickData2() { return $this->getField("firstclickdata2"); }
-      public function setFirstClickData2($value) { $this->setField("firstclickdata2", $value); }
-  
+      public function setFirstClickData2($value, $operator = self::OPERATOR_EQUALS) {
+          $this->setField("firstclickdata2", $value, $operator);
+      }
+
       public function getClickCount() { return $this->getField("clickcount"); }
       public function setClickCount($value) { $this->setField("clickcount", $value); }
-  
+
       public function getLastClickTime() { return $this->getField("lastclicktime"); }
-      public function setLastClickTime($value) { $this->setField("lastclicktime", $value); }
-  
+      public function setLastClickTime($value, $operator = self::OPERATOR_EQUALS) {
+          $this->setField("lastclicktime", $value, $operator);
+      }
+
       public function getLastClickReferer() { return $this->getField("lastclickreferer"); }
-      public function setLastClickReferer($value) { $this->setField("lastclickreferer", $value); }
-  
+      public function setLastClickReferer($value, $operator = self::OPERATOR_EQUALS) {
+          $this->setField("lastclickreferer", $value, $operator);
+      }
+
       public function getLastClickIp() { return $this->getField("lastclickip"); }
-      public function setLastClickIp($value) { $this->setField("lastclickip", $value); }
-  
+      public function setLastClickIp($value, $operator = self::OPERATOR_EQUALS) {
+          $this->setField("lastclickip", $value, $operator);
+      }
+
       public function getLastClickData1() { return $this->getField("lastclickdata1"); }
-      public function setLastClickData1($value) { $this->setField("lastclickdata1", $value); }
-  
+      public function setLastClickData1($value, $operator = self::OPERATOR_EQUALS) {
+          $this->setField("lastclickdata1", $value, $operator);
+      }
+
       public function getLastClickData2() { return $this->getField("lastclickdata2"); }
-      public function setLastClickData2($value) { $this->setField("lastclickdata2", $value); }
-  
+      public function setLastClickData2($value, $operator = self::OPERATOR_EQUALS) {
+          $this->setField("lastclickdata2", $value, $operator);
+      }
+
       public function getTrackMethod() { return $this->getField("trackmethod"); }
       public function setTrackMethod($value) { $this->setField("trackmethod", $value); }
-  
+
       public function getOriginalCurrencyId() { return $this->getField("originalcurrencyid"); }
       public function setOriginalCurrencyId($value) { $this->setField("originalcurrencyid", $value); }
-  
+
       public function getOriginalCurrencyValue() { return $this->getField("originalcurrencyvalue"); }
       public function setOriginalCurrencyValue($value) { $this->setField("originalcurrencyvalue", $value); }
-  
+
       public function getOriginalCurrencyRate() { return $this->getField("originalcurrencyrate"); }
       public function setOriginalCurrencyRate($value) { $this->setField("originalcurrencyrate", $value); }
-  
+
       public function getTier() { return $this->getField("tier"); }
       public function setTier($value) { $this->setField("tier", $value); }
-  
+
       public function getChannel() { return $this->getField("channel"); }
       public function setChannel($value) { $this->setField("channel", $value); }
-  
+
       public function getCommTypeId() { return $this->getField("commtypeid"); }
       public function setCommTypeId($value) { $this->setField("commtypeid", $value); }
-  
+
       public function getMerchantNote() { return $this->getField("merchantnote"); }
-      public function setMerchantNote($value) { $this->setField("merchantnote", $value); }
-  
+      public function setMerchantNote($value, $operator = self::OPERATOR_EQUALS) {
+          $this->setField("merchantnote", $value, $operator);
+      }
+
       public function getSystemNote() { return $this->getField("systemnote"); }
-      public function setSystemNote($value) { $this->setField("systemnote", $value); }
-  
+      public function setSystemNote($value, $operator = self::OPERATOR_EQUALS) {
+          $this->setField("systemnote", $value, $operator);
+      }
+
       public function getParentTransactionId() { return $this->getField("parenttransid"); }
       public function setParentTransactionId($value) { $this->setField("parenttransid", $value); }
-  
+
       public function getData($index) {
           $this->checkIndex($index);
           return $this->getField("data$index");
       }
-      public function setData($index, $value) {
+      public function setData($index, $value, $operator = self::OPERATOR_EQUALS) {
           $this->checkIndex($index);
-          $this->setField("data$index", $value);
+          $this->setField("data$index", $value, $operator);
       }
-  
+
       /**
        * @param $note optional note that will be added to the refund/chargeback transaction
        * @param $fee that will be added to the refund/chargeback transaction
@@ -5009,7 +5204,7 @@ if (!class_exists('Pap_Api_Transaction', false)) {
       public function chargeBack($note = '', $fee = 0, $refundMultiTier = false) {
           return $this->makeRefundChargeBack($note, 'H', $fee, $refundMultiTier);
       }
-  
+
       /**
        * @param $note optional note that will be added to the refund/chargeback transaction
        * @param $fee that will be added to the refund/chargeback transaction
@@ -5018,7 +5213,7 @@ if (!class_exists('Pap_Api_Transaction', false)) {
       public function refund($note = '', $fee = 0, $refundMultiTier = false) {
           return $this->makeRefundChargeBack($note, 'R', $fee, $refundMultiTier);
       }
-  
+
       /**
        * @return Gpf_Rpc_Action
        */
@@ -5035,16 +5230,49 @@ if (!class_exists('Pap_Api_Transaction', false)) {
           $request->sendNow();
           return $request->getAction();
       }
-  
-  
+
+      /**
+       * @param $orderid order ID of transaction which will be approved
+       * @param $note optional note that will be added to the transaction
+       * @return Gpf_Rpc_Action
+       */
+      public function approveByOrderId($note = '') {
+          return $this->changeStatusPerOrderId($note, 'A');
+      }
+
+      /**
+       * @param $orderid order ID of transaction which will be declined
+       * @param $note optional note that will be added to the transaction
+       * @return Gpf_Rpc_Action
+       */
+      public function declineByOrderId($note = '') {
+          return $this->changeStatusPerOrderId($note, 'D');
+      }
+
+      /**
+       * @return Gpf_Rpc_Action
+       */
+      private function changeStatusPerOrderId($note, $type) {
+          if ($this->getOrderId() == '') {
+              throw new Gpf_Exception('Order ID cannot be empty!');
+          }
+          $request = new Gpf_Rpc_ActionRequest($this->class, 'changeStatusPerOrderId', $this->getSession());
+          $request->addParam('merchant_note', $note);
+          $request->addParam('status', $type);
+          $request->addParam('orderid', $this->getOrderId());
+          $request->sendNow();
+          return $request->getAction();
+      }
+
+
       private function checkIndex($index) {
           if(!is_numeric($index) || $index > 5 || $index < 1) {
               throw new Exception("Incorrect index '$index', it must be between 1 and 5");
           }
-           
+
           return true;
       }
-  
+
       protected function fillEmptyRecord() {
           $this->setTransid("");
           if($this->getType() == '') {
@@ -5053,12 +5281,15 @@ if (!class_exists('Pap_Api_Transaction', false)) {
           if($this->getMultiTierCreation() == '') {
               $this->setMultiTierCreation('N');
           }
+          if($this->getTrackMethod() == '') {
+              $this->setTrackMethod(self::TRACKING_METHOD_MANUAL_COMMISSION);
+          }
       }
-  
+
       protected function getPrimaryKey() {
           return "transid";
       }
-  
+
       protected function getGridRequest() {
           return new Pap_Api_TransactionsGrid($this->getSession());
       }
@@ -5068,192 +5299,201 @@ if (!class_exists('Pap_Api_Transaction', false)) {
 
 if (!class_exists('Pap_Tracking_Action_RequestActionObject', false)) {
   class Pap_Tracking_Action_RequestActionObject extends Gpf_Rpc_JsonObject {
-      public $ac = ''; // actionCode
-      public $t  = ''; // totalCost
-      public $f  = ''; // fixedCost
-      public $o  = ''; // order ID
-      public $p  = ''; // product ID
-      public $d1 = ''; // data1
-      public $d2 = ''; // data2
-      public $d3 = ''; // data3
-      public $d4 = ''; // data4
-      public $d5 = ''; // data5
-      public $a  = ''; // affiliate ID
-      public $c  = ''; // campaign ID
-      public $b  = ''; // banner ID
-      public $ch = ''; // channel ID
-      public $cc = ''; // custom commission
-      public $s  = ''; // status
-      public $cr = ''; // currency
-      public $cp = ''; // coupon code
-      public $ts = ''; // time stamp
-      
+      public $ac   = ''; // actionCode
+      public $t    = ''; // totalCost
+      public $f    = ''; // fixedCost
+      public $o    = ''; // order ID
+      public $p    = ''; // product ID
+      public $d1   = ''; // data1
+      public $d2   = ''; // data2
+      public $d3   = ''; // data3
+      public $d4   = ''; // data4
+      public $d5   = ''; // data5
+      public $a    = ''; // affiliate ID
+      public $c    = ''; // campaign ID
+      public $b    = ''; // banner ID
+      public $ch   = ''; // channel ID
+      public $cc   = ''; // custom commission
+      public $ccfc = ''; // load next tiers from campaign
+      public $s    = ''; // status
+      public $cr   = ''; // currency
+      public $cp   = ''; // coupon code
+      public $ts   = ''; // time stamp
+
       public function __construct($object = null) {
           parent::__construct($object);
       }
-  
+
       public function getActionCode() {
           return $this->ac;
       }
-  
+
       public function getTotalCost() {
           return $this->t;
       }
-  
+
       public function getFixedCost() {
           return $this->f;
       }
-  
+
       public function getOrderId() {
           return $this->o;
       }
-  
+
       public function getProductId() {
           return $this->p;
       }
-  
+
       public function getData1() {
           return $this->d1;
       }
-  
+
       public function getData2() {
           return $this->d2;
       }
-  
+
       public function getData3() {
           return $this->d3;
       }
-  
+
       public function getData4() {
           return $this->d4;
       }
-  
+
       public function getData5() {
           return $this->d5;
       }
-  
+
       public function getData($i) {
           $dataVar = 'd'.$i;
           return $this->$dataVar;
       }
-  
+
       public function setData($i, $value) {
           $dataVar = 'd'.$i;
           $this->$dataVar = $value;
       }
-  
+
       public function getAffiliateId() {
           return $this->a;
       }
-  
+
       public function getCampaignId() {
           return $this->c;
       }
-      
+
       public function getBannerId() {
           return $this->b;
       }
-  
+
       public function getChannelId() {
           return $this->ch;
       }
-  
+
       public function getCustomCommission() {
           return $this->cc;
       }
-  
+
+      public function getCustomCommissionNextTiersFromCampaign() {
+          return $this->ccfc;
+      }
+
       public function getStatus() {
           return $this->s;
       }
-  
+
       public function getCurrency() {
           return $this->cr;
       }
-  
+
       public function getCouponCode() {
           return $this->cp;
       }
-  
+
       public function getTimeStamp() {
           return $this->ts;
       }
-  
+
       public function setActionCode($value) {
           $this->ac = $value;
       }
-  
+
       public function setTotalCost($value) {
           $this->t = $value;
       }
-  
+
       public function setFixedCost($value) {
           $this->f = $value;
       }
-  
+
       public function setOrderId($value) {
           $this->o = $value;
       }
-  
+
       public function setProductId($value) {
           $this->p = $value;
       }
-  
+
       public function setData1($value) {
           $this->d1 = $value;
       }
-  
+
       public function setData2($value) {
           $this->d2 = $value;
       }
-  
+
       public function setData3($value) {
           $this->d3 = $value;
       }
-  
+
       public function setData4($value) {
           $this->d4 = $value;
       }
-  
+
       public function setData5($value) {
           $this->d5 = $value;
       }
-  
+
       public function setAffiliateId($value) {
           $this->a = $value;
       }
-  
+
       public function setCampaignId($value) {
           $this->c = $value;
       }
-      
+
       public function setBannerId($value) {
           $this->b = $value;
       }
-  
+
       public function setChannelId($value) {
           $this->ch = $value;
       }
-  
+
       public function setCustomCommission($value) {
           $this->cc = $value;
       }
-  
+
+      public function setCustomCommissionNextTiersFromCampaign($value) {
+          $this->ccfc = $value;
+      }
+
       public function setStatus($value) {
           $this->s = $value;
       }
-  
+
       public function setCurrency($value) {
           $this->cr = $value;
       }
-  
+
       public function setCouponCode($value) {
           $this->cp = $value;
       }
-  
+
       public function setTimeStamp($value) {
           $this->ts = $value;
       }
-  
+
   }
 
 } //end Pap_Tracking_Action_RequestActionObject
@@ -5261,40 +5501,40 @@ if (!class_exists('Pap_Tracking_Action_RequestActionObject', false)) {
 if (!class_exists('Pap_Tracking_Request', false)) {
   class Pap_Tracking_Request extends Gpf_Object {
       const PARAM_CAMPAIGN_ID_SETTING_NAME = 'campaignId';
-  
+
       /* other action parameters */
       const PARAM_ACTION_DEBUG = 'PDebug';
       const PARAM_CALL_FROM_JAVASCRIPT = 'cjs';
-  
+
       /* Constant param names */
       const PARAM_LINK_STYLE = 'ls';
       const PARAM_REFERRERURL_NAME = 'refe';
-  
+
       /* Param setting names */
       const PARAM_DESTINATION_URL_SETTING_NAME = 'param_name_extra_data3';
       const PARAM_CHANNEL_DEFAULT = 'chan';
       const PARAM_CURRENCY = 'cur';
-  
+
       /* Forced parameter names */
       const PARAM_FORCED_AFFILIATE_ID = 'AffiliateID';
       const PARAM_FORCED_BANNER_ID = 'BannerID';
       const PARAM_FORCED_CAMPAIGN_ID = 'CampaignID';
       const PARAM_FORCED_CHANNEL_ID = 'Channel';
       const PARAM_FORCED_IP = 'Ip';
-  
+
       private $countryCode;
-  
+
       protected $request;
-  
+
       /**
        * @var Gpf_Log_Logger
        */
       protected $logger;
-  
+
       function __construct() {
           $this->request = $_REQUEST;
       }
-  
+
       public function parseUrl($url) {
           $this->request = array();
           if ($url === null || $url == '') {
@@ -5312,23 +5552,23 @@ if (!class_exists('Pap_Tracking_Request', false)) {
               }
           }
       }
-  
+
       public function getAffiliateId() {
           return $this->getRequestParameter(self::getAffiliateClickParamName());
       }
-  
+
       public function getForcedAffiliateId() {
           return $this->getRequestParameter(self::getForcedAffiliateParamName());
       }
-  
+
       public function getBannerId() {
           return $this->getRequestParameter(self::getBannerClickParamName());
       }
-  
+
       public function getForcedBannerId() {
           return $this->getRequestParameter(self::getForcedBannerParamName());
       }
-  
+
       /**
        * @return Pap_Common_User
        */
@@ -5339,7 +5579,7 @@ if (!class_exists('Pap_Tracking_Request', false)) {
               return null;
           }
       }
-  
+
       /**
        * @param string $id
        * @return string
@@ -5352,12 +5592,12 @@ if (!class_exists('Pap_Tracking_Request', false)) {
           $str = preg_replace("/%u([0-9a-f]{3,4})/i", "&#x\\1;",urldecode($this->request[$extraDataParamName]));
           return html_entity_decode($str,null,'UTF-8');
       }
-  
+
       public function setRawExtraData($i, $value) {
           $extraDataParamName = $this->getExtraDataParamName($i);
           $this->request[$extraDataParamName] = $value;
       }
-  
+
       /**
        * returns custom click link parameter data1
        * It first checks for forced parameter Data1 given as parameter to JS tracking code
@@ -5369,14 +5609,14 @@ if (!class_exists('Pap_Tracking_Request', false)) {
           if($value != '') {
               return $value;
           }
-  
+
           $paramName = $this->getClickData1ParamName();
           if (!isset($this->request[$paramName])) {
               return '';
           }
           return $this->request[$paramName];
       }
-  
+
       /**
        * returns custom click link parameter data2
        * It first checks for forcet parameter Data2 given as parameter to JS tracking code
@@ -5388,22 +5628,22 @@ if (!class_exists('Pap_Tracking_Request', false)) {
           if($value != '') {
               return $value;
           }
-  
+
           $paramName = $this->getClickData2ParamName();
           if (!isset($this->request[$paramName])) {
               return '';
           }
           return $this->request[$paramName];
       }
-  
+
       public function getClickData1ParamName() {
           return Gpf_Settings::get(Pap_Settings::PARAM_NAME_EXTRA_DATA.'1');
       }
-  
+
       public function getClickData2ParamName() {
           return Gpf_Settings::get(Pap_Settings::PARAM_NAME_EXTRA_DATA.'2');
       }
-  
+
       public function getRefererUrl() {
           if (isset($this->request[self::PARAM_REFERRERURL_NAME]) && $this->request[self::PARAM_REFERRERURL_NAME] != '') {
               return self::decodeRefererUrl($this->request[self::PARAM_REFERRERURL_NAME]);
@@ -5413,14 +5653,14 @@ if (!class_exists('Pap_Tracking_Request', false)) {
           }
           return '';
       }
-  
+
       public function getIP() {
           if ($this->getForcedIp() !== '') {
               return $this->getForcedIp();
           }
           return Gpf_Http::getRemoteIp();
       }
-  
+
       public function getCountryCode() {
           if ($this->countryCode === null) {
               $context = new Gpf_Data_Record(
@@ -5430,21 +5670,24 @@ if (!class_exists('Pap_Tracking_Request', false)) {
           }
           return $this->countryCode;
       }
-  
-      public function getBrowser() {
-          if (!isset($_SERVER['HTTP_USER_AGENT'])) {
-              return '';
+
+      /**
+       * @return NULL|Pap_Db_UserAgent
+       */
+      public function getUserAgentObject() {
+          if (Gpf_Http::getUserAgent() == '') {
+              return null;
           }
-          return substr(md5($_SERVER['HTTP_USER_AGENT']), 0, 6);
+          return Pap_Db_Table_UserAgents::getInstance()->insertUserAgent(Gpf_Http::getUserAgent());
       }
-  
+
       public function getLinkStyle() {
           if (!isset($this->request[self::PARAM_LINK_STYLE]) || $this->request[self::PARAM_LINK_STYLE] != '1') {
               return Pap_Tracking_ClickTracker::LINKMETHOD_REDIRECT;
           }
           return Pap_Tracking_ClickTracker::LINKMETHOD_URLPARAMETERS;
       }
-  
+
       /**
        * set logger
        *
@@ -5453,47 +5696,47 @@ if (!class_exists('Pap_Tracking_Request', false)) {
       public function setLogger($logger) {
           $this->logger = $logger;
       }
-  
+
       protected function debug($msg) {
           if($this->logger != null) {
               $this->logger->debug($msg);
           }
       }
-  
+
       public function getRequestParameter($paramName) {
           if (!isset($this->request[$paramName])) {
               return '';
           }
           return $this->request[$paramName];
       }
-  
+
       public function setRequestParameter($paramName, $value) {
           $this->request[$paramName] = $value;
       }
-  
+
       static public function getRotatorBannerParamName() {
           return Gpf_Settings::get(Pap_Settings::PARAM_NAME_ROTATOR_ID);
       }
-  
+
       static public function getSpecialDestinationUrlParamName() {
           return Gpf_Settings::get(Pap_Settings::PARAM_NAME_DESTINATION_URL);
       }
-  
+
       public function getRotatorBannerId() {
           return $this->getRequestParameter(self::getRotatorBannerParamName());
       }
-  
+
       public function getExtraDataParamName($i) {
           return Gpf_Settings::get(Pap_Settings::PARAM_NAME_EXTRA_DATA).$i;
       }
-  
+
       public function getDebug() {
           if(isset($_GET[self::PARAM_ACTION_DEBUG])) {
               return strtoupper($_GET[self::PARAM_ACTION_DEBUG]);
           }
           return '';
       }
-  
+
       public function toString() {
           $params = array();
           foreach($this->request as $key => $value) {
@@ -5501,19 +5744,19 @@ if (!class_exists('Pap_Tracking_Request', false)) {
           }
           return $params;
       }
-  
+
       public function getRecognizedClickParameters() {
           $params = 'Debug='.$this->getDebug();
           $params .= ',Data1='.$this->getClickData1();
           $params .= ',Data2='.$this->getClickData2();
-  
+
           return $params;
       }
-  
+
       static public function getAffiliateClickParamName() {
           return Gpf_Settings::get(Pap_Settings::PARAM_NAME_USER_ID);
       }
-  
+
       static public function getBannerClickParamName() {
           $parameterName = trim(Gpf_Settings::get(Pap_Settings::PARAM_NAME_BANNER_ID));
           if($parameterName == '') {
@@ -5523,39 +5766,39 @@ if (!class_exists('Pap_Tracking_Request', false)) {
           }
           return $parameterName;
       }
-  
+
       static public function getChannelParamName() {
           return Pap_Tracking_Request::PARAM_CHANNEL_DEFAULT;
       }
-  
+
       public function getChannelId() {
           return $this->getRequestParameter(self::getChannelParamName());
       }
-  
+
       static public function getForcedAffiliateParamName() {
           return Pap_Tracking_Request::PARAM_FORCED_AFFILIATE_ID;
       }
-  
+
       static public function getForcedBannerParamName() {
           return Pap_Tracking_Request::PARAM_FORCED_BANNER_ID;
       }
-  
+
       public function getForcedCampaignId() {
           return $this->getRequestParameter(self::getForcedCampaignParamName());
       }
-  
+
       static public function getForcedCampaignParamName() {
           return Pap_Tracking_Request::PARAM_FORCED_CAMPAIGN_ID;
       }
-  
+
       public function getForcedChannelId() {
           return $this->getRequestParameter(Pap_Tracking_Request::PARAM_FORCED_CHANNEL_ID);
       }
-  
+
       public function getCampaignId() {
           return $this->getRequestParameter(self::getCampaignParamName());
       }
-  
+
       static public function getCampaignParamName() {
           $parameterName = trim(Gpf_Settings::get(Pap_Settings::PARAM_NAME_CAMPAIGN_ID));
           if($parameterName == '') {
@@ -5565,11 +5808,11 @@ if (!class_exists('Pap_Tracking_Request', false)) {
           }
           return $parameterName;
       }
-  
+
       public function getCurrency() {
           return $this->getRequestParameter(self::PARAM_CURRENCY);
       }
-  
+
       /**
        * @deprecated used in CallBackTracker plugins only. should be moved to callback tracker
        */
@@ -5579,7 +5822,7 @@ if (!class_exists('Pap_Tracking_Request', false)) {
           }
           return $_POST[$name];
       }
-  
+
       /**
        * This function does escape http:// and https:// in url as mod_rewrite disables requests with ://
        *
@@ -5591,7 +5834,7 @@ if (!class_exists('Pap_Tracking_Request', false)) {
           $url = str_replace('https://', 'S_', $url);
           return $url;
       }
-  
+
       /**
        * This function does decoded encoded url
        *
@@ -5607,7 +5850,7 @@ if (!class_exists('Pap_Tracking_Request', false)) {
           }
           return $url;
       }
-  
+
       private function getForcedIp() {
           return $this->getRequestParameter(self::PARAM_FORCED_IP);
       }
@@ -5617,7 +5860,7 @@ if (!class_exists('Pap_Tracking_Request', false)) {
 
 if (!class_exists('Pap_Api_Tracker', false)) {
   class Pap_Api_Tracker extends Gpf_Object {
-  
+
       /**
        * @var Gpf_Api_Session
        */
@@ -5630,7 +5873,7 @@ if (!class_exists('Pap_Api_Tracker', false)) {
        */
       private $sales = array();
       const VISITOR_COOKIE_NAME = 'PAPVisitorId';
-      
+
       const NOT_LOADED_YET = '-1';
       /**
        * @var Gpf_Rpc_Data
@@ -5644,7 +5887,7 @@ if (!class_exists('Pap_Api_Tracker', false)) {
        * @var Gpf_Rpc_Data
        */
       private $channel = self::NOT_LOADED_YET;
-      
+
       /**
        * This class requires correctly initialized merchant session
        *
@@ -5657,29 +5900,29 @@ if (!class_exists('Pap_Api_Tracker', false)) {
           $this->session = $session;
           $this->visitorId = @$_COOKIE[self::VISITOR_COOKIE_NAME];
       }
-      
+
       public function setVisitorId($visitorId) {
           $this->visitorId = $visitorId;
       }
-  
+
       public function getVisitorId() {
           return $this->visitorId;
       }
-  
+
       public function setAccountId($accountId) {
           $this->accountId = $accountId;
       }
-      
+
       public function track() {
           $request = new Gpf_Net_Http_Request();
           $request->setUrl(str_replace('server.php', 'track.php', $this->session->getUrl()));
           $request->setMethod('POST');
-  
+
   		$this->setQueryParams($request);
           if ($this->session->getDebug()) {
               $request->addQueryParam('PDebug', 'Y');
           }
-          
+
           $request->setUrl($request->getUrl() . $request->getQuery());
           $request->setBody("sale=".$this->getSaleParams());
           if ($this->session->getDebug()) {
@@ -5694,7 +5937,7 @@ if (!class_exists('Pap_Api_Tracker', false)) {
           $this->parseResponse();
           $this->affiliate = self::NOT_LOADED_YET;
       }
-      
+
       protected function setQueryParams(Gpf_Net_Http_Request $request) {
       	$request->addQueryParam('visitorId', $this->visitorId);
       	$request->addQueryParam('accountId', $this->accountId);
@@ -5706,20 +5949,20 @@ if (!class_exists('Pap_Api_Tracker', false)) {
           $request->addQueryParam('ip', $this->getIp());
           $request->addQueryParam('useragent', $this->getUserAgent());
       }
-      
+
       protected function getIp() {
       	return @Gpf_Http::getRemoteIp();
       }
-      
+
       protected function getUserAgent() {
-      	return @$_SERVER['HTTP_USER_AGENT'];
+      	return Gpf_Http::getUserAgent();
       }
-      
+
       protected function sendRequest(Gpf_Net_Http_Request $request) {
           $client = new Gpf_Net_Http_Client();
           return $client->execute($request);
       }
-  
+
       public function saveCookies() {
           if ($this->trackingResponse == '') {
               return;
@@ -5727,35 +5970,35 @@ if (!class_exists('Pap_Api_Tracker', false)) {
           $this->includeJavascript();
           $this->saveCookiesByJavascript();
       }
-  
+
       public function save3rdPartyCookiesOnly($cookieDomainValidity = null) {
       	if ($this->visitorId == null) {
               return;
           }
           $this->save3rdPartyCookie(self::VISITOR_COOKIE_NAME, $this->visitorId, time() + 315569260, true, $cookieDomainValidity);
       }
-  
+
       /**
        * @return Gpf_Rpc_Data
        */
       public function getAffiliate() {
       	return $this->getData($this->affiliate, 'getAffiliate', 'userid');
       }
-      
+
       /**
        * @return Gpf_Rpc_Data
        */
       public function getCampaign() {
       	return $this->getData($this->campaign, 'getCampaign', 'campaignid');
       }
-  
+
       /**
        * @return Gpf_Rpc_Data
        */
       public function getChannel() {
           return $this->getData($this->channel, 'getChannel', 'channelid');
       }
-  
+
       private function getData(&$data, $method, $primaryKeyName) {
       	if ($this->visitorId == '') {
               return null;
@@ -5764,6 +6007,9 @@ if (!class_exists('Pap_Api_Tracker', false)) {
               $request = new Gpf_Rpc_DataRequest('Pap_Tracking_Visit_SingleVisitorProcessor', $method, $this->session);
               $request->addParam('visitorId', $this->visitorId);
               $request->addParam('accountId', $this->accountId);
+              if ($this->session->getSessionId() == '') {
+                  $request->addParam('initSession', Gpf::YES);
+              }
               $request->sendNow();
               $data = $request->getData();
               if (is_null($data->getValue($primaryKeyName))) {
@@ -5772,7 +6018,7 @@ if (!class_exists('Pap_Api_Tracker', false)) {
           }
           return $data;
       }
-      
+
       /**
        * Creates and returns new sale
        *
@@ -5781,7 +6027,7 @@ if (!class_exists('Pap_Api_Tracker', false)) {
       public function createSale() {
           return $this->createAction('');
       }
-  
+
       /**
        * Creates and returns new action
        *
@@ -5794,7 +6040,7 @@ if (!class_exists('Pap_Api_Tracker', false)) {
           $this->sales[] = $sale;
           return $sale;
       }
-  
+
       protected function getSaleParams() {
           if (count($this->sales) == 0) {
               return '';
@@ -5802,7 +6048,7 @@ if (!class_exists('Pap_Api_Tracker', false)) {
           $json = new Gpf_Rpc_Json();
           return $json->encode($this->sales);
       }
-      
+
       /**
        * Parses track.php response. Response can be empty or setVisitor('4c5e2151b8856e55dbfeb247c22300Hg');
        */
@@ -5817,16 +6063,16 @@ if (!class_exists('Pap_Api_Tracker', false)) {
               $this->visitorId = $matches[1];
           }
       }
-  
+
       private function includeJavascript() {
           $trackjsUrl = str_replace('server.php', 'trackjs.php', $this->session->getUrl());
           echo '<script id="pap_x2s6df8d" src="'.$trackjsUrl.'" type="text/javascript"></script>';
       }
-  
+
       private function saveCookiesByJavascript() {
           echo '<script type="text/javascript">'.$this->trackingResponse.'</script>';
       }
-  
+
       protected function getUrl() {
           if (array_key_exists('PATH_INFO', $_SERVER) && @$_SERVER['PATH_INFO'] != '') {
               $scriptName = str_replace('\\', '/', @$_SERVER['PATH_INFO']);
@@ -5848,21 +6094,21 @@ if (!class_exists('Pap_Api_Tracker', false)) {
           }
           return $protocol . '://' . $this->getServerName() . $portString . $scriptName;
       }
-  
+
       private function getServerName() {
           if (isset($_SERVER["SERVER_NAME"])) {
               return $_SERVER["SERVER_NAME"];
           }
           return 'localhost';
       }
-  
+
       protected function getReferrerUrl() {
           if (array_key_exists('HTTP_REFERER', $_SERVER) && $_SERVER['HTTP_REFERER'] != '') {
               return $_SERVER['HTTP_REFERER'];
           }
           return '';
       }
-  
+
       protected function getOldCookies() {
           $oldCookieNames = array('PAPCookie_Sale', 'PAPCookie_FirstClick', 'PAPCookie_LastClick');
           $oldCookies = '';
@@ -5873,7 +6119,7 @@ if (!class_exists('Pap_Api_Tracker', false)) {
           }
           return rtrim($oldCookies, '||');
       }
-  
+
       /**
        * @return Gpf_Net_Http_Request
        */
@@ -5886,7 +6132,7 @@ if (!class_exists('Pap_Api_Tracker', false)) {
           }
           return $getParams;
       }
-  
+
       protected function save3rdPartyCookie($name, $value, $expire, $overwrite, $cookieDomainValidity = null) {
           if (!$overwrite && isset($_COOKIE[$name]) && $_COOKIE[$name] != '') {
               return;
@@ -5897,14 +6143,14 @@ if (!class_exists('Pap_Api_Tracker', false)) {
               Gpf_Http::setCookie($name, $value, $expire, "/", $cookieDomainValidity);
           }
       }
-  
+
   }
 
 } //end Pap_Api_Tracker
 
 if (!class_exists('Pap_Api_SaleTracker', false)) {
   class Pap_Api_SaleTracker extends Pap_Api_Tracker {
-  
+
       /**
        * @param string $saleScriptUrl Url to sale.php script
        */
@@ -5915,7 +6161,7 @@ if (!class_exists('Pap_Api_SaleTracker', false)) {
           }
           parent::__construct($session);
       }
-  
+
       /**
        * sets value of the cookie to be used
        *
@@ -5924,7 +6170,7 @@ if (!class_exists('Pap_Api_SaleTracker', false)) {
       public function setCookieValue($value) {
           $this->setVisitorId($value);
       }
-  
+
       /**
        * Registers all created sales
        */
@@ -5937,14 +6183,14 @@ if (!class_exists('Pap_Api_SaleTracker', false)) {
 
 if (!class_exists('Pap_Api_ClickTracker', false)) {
   class Pap_Api_ClickTracker extends Pap_Api_Tracker {
-      
+
       private $affiliateId;
       private $bannerId;
       private $campaignId;
       private $data1;
       private $data2;
       private $channelId;
-      
+
       /**
        * This class requires correctly initialized merchant session
        * @param Gpf_Api_Session $session
@@ -5952,7 +6198,7 @@ if (!class_exists('Pap_Api_ClickTracker', false)) {
       public function __construct(Gpf_Api_Session $session) {
           parent::__construct($session);
       }
-      
+
           /**
        * Use this function if you want to explicitly specify affiliate which made the click
        *
@@ -5961,7 +6207,7 @@ if (!class_exists('Pap_Api_ClickTracker', false)) {
       public function setAffiliateId($affiliateId) {
           $this->affiliateId = $affiliateId;
       }
-  
+
       /**
        * Use this function if you want to explicitly specify banner through which the click was made
        *
@@ -5970,7 +6216,7 @@ if (!class_exists('Pap_Api_ClickTracker', false)) {
       public function setBannerId($bannerId) {
           $this->bannerId = $bannerId;
       }
-  
+
       /**
        * Use this function if you want to explicitly specify campaign for this click
        *
@@ -5979,15 +6225,15 @@ if (!class_exists('Pap_Api_ClickTracker', false)) {
       public function setCampaignID($campaignId) {
           $this->campaignId = $campaignId;
       }
-  
+
       public function setData1($data1) {
           $this->data1 = $data1;
       }
-  
+
       public function setData2($data2) {
           $this->data2 = $data2;
       }
-  
+
       /**
        * Use this function if you want to explicitly specify channel through which this click was made
        *
@@ -5996,7 +6242,7 @@ if (!class_exists('Pap_Api_ClickTracker', false)) {
       public function setChannel($channelId) {
           $this->channelId = $channelId;
       }
-      
+
       /**
        * @return Gpf_Net_Http_Request
        */
@@ -6028,43 +6274,59 @@ if (!class_exists('Pap_Api_ClickTracker', false)) {
 
 if (!class_exists('Pap_Api_RecurringCommission', false)) {
   class Pap_Api_RecurringCommission extends Pap_Api_Object {
-  	
+
       public function __construct(Gpf_Api_Session $session) {
           parent::__construct($session);
           $this->class = 'Pap_Features_RecurringCommissions_RecurringCommissionsForm';
       }
-      
-      public function setOrderId($value) { 
-      	$this->setField('orderid', $value);    
+
+      public function setOrderId($value, $operator = self::OPERATOR_EQUALS) {
+      	$this->setField('orderid', $value, $operator);
       }
-  
-      public function setTotalCost($value) { 
-      	$this->setField('totalcost', $value);    
+
+      public function setTotalCost($value) {
+      	$this->setField('totalcost', $value);
       }
-  
+
       public function getId() {
           return $this->getField('recurringcommissionid');
       }
-      
+
       protected function getPrimaryKey() {
       	return "id";
       }
-  
+
       protected function getGridRequest() {
   		return new Pap_Api_RecurringCommissionsGrid($this->getSession());
-      }  
-      
+      }
+
       public function createCommissions() {
           $request = new Gpf_Rpc_ActionRequest('Pap_Features_RecurringCommissions_RecurringCommissionsForm',
                                                'createCommissions', $this->getSession());
           $request->addParam('id', $this->getId());
           $request->addParam('orderid', $this->getField('orderid'));
           $request->addParam('totalcost', $this->getField('totalcost'));
+          if ($this->getSession()->getSessionId() == '') {
+              $request->addParam('initSession', Gpf::YES);
+          }
           $request->sendNow();
           $action = $request->getAction();
           if ($action->isError()) {
               throw new Gpf_Exception($action->getErrorMessage());
           }
+      }
+
+      public function createCommissionsReturnIds() {
+          $request = new Gpf_Rpc_DataRequest('Pap_Features_RecurringCommissions_RecurringCommissionsForm',
+                                              'createCommissionsReturnIds', $this->getSession());
+          $request->addParam('id', $this->getId());
+          $request->addParam('orderid', $this->getField('orderid'));
+          $request->addParam('totalcost', $this->getField('totalcost'));
+          if ($this->getSession()->getSessionId() == '') {
+              $request->addParam('initSession', Gpf::YES);
+          }
+          $request->sendNow();
+          return $request->getData()->getValue(Gpf_Rpc_Action::IDS);
       }
   }
 
@@ -6072,9 +6334,9 @@ if (!class_exists('Pap_Api_RecurringCommission', false)) {
 
 if (!class_exists('Pap_Api_RecurringCommissionsGrid', false)) {
   class Pap_Api_RecurringCommissionsGrid extends Gpf_Rpc_GridRequest {
-      
+
       private $dataValues = null;
-      
+
       public function __construct(Gpf_Api_Session $session) {
           if($session->getRoleType() == Gpf_Api_Session::AFFILIATE) {
               throw new Exception("This class can be used only by merchant!");
@@ -6088,20 +6350,20 @@ if (!class_exists('Pap_Api_RecurringCommissionsGrid', false)) {
 
 if (!class_exists('Pap_Api_PayoutsGrid', false)) {
   class Pap_Api_PayoutsGrid extends Gpf_Rpc_GridRequest {
-  
+
       const PAP_MERCHANTS_PAYOUT_PAYAFFILIATESFORM_SUCCESS = 'success';
-  
+
       private $affiliatesToPay = array();
-      
+
       public function __construct(Gpf_Api_Session $session) {
           if($session->getRoleType() == Gpf_Api_Session::AFFILIATE) {
               throw new Gpf_Exception('Only merchant can view payouts grid. Please login as merchant.');
           }
-          
+
           $className = 'Pap_Merchants_Payout_PayAffiliatesGrid';
           parent::__construct($className, 'getRows', $session);
       }
-      
+
       public function payAffiliates($paymentNote = '', $affiliateNote = '', $send_payment_to_affiliate = Gpf::NO, $send_generated_invoices_to_merchant = Gpf::NO, $send_generated_invoices_to_affiliates = Gpf::NO) {
           $this->checkMerchantRole();
           if (count($this->getAffiliatesToPay()) == 0) {
@@ -6113,28 +6375,28 @@ if (!class_exists('Pap_Api_PayoutsGrid', false)) {
               throw new Gpf_Exception('Error during paying affiliates: ' . $e->getMessage());
           }
       }
-  
+
       protected function sendPayTransactionsCall($paymentNote, $affiliateNote, $send_payment_to_affiliate, $send_generated_invoices_to_merchant, $send_generated_invoices_to_affiliates) {
-          $request = new Gpf_Rpc_FormRequest('Pap_Merchants_Payout_PayAffiliatesForm', 'payAffiliates', $this->apiSessionObject);
-          $request->setField('paymentNote', $paymentNote);
-          $request->setField('affiliateNote', $affiliateNote);
-          $request->setField('send_payment_to_affiliate', $send_payment_to_affiliate);
-          $request->setField('send_generated_invoices_to_merchant', $send_generated_invoices_to_merchant);
-          $request->setField('send_generated_invoices_to_affiliates', $send_generated_invoices_to_affiliates);
+          $request = new Gpf_Rpc_ActionRequest('Pap_Merchants_Payout_PayAffiliatesForm', 'payAffiliates', $this->apiSessionObject);
+          $request->addParam('paymentNote', $paymentNote);
+          $request->addParam('affiliateNote', $affiliateNote);
+          $request->addParam('send_payment_to_affiliate', $send_payment_to_affiliate);
+          $request->addParam('send_generated_invoices_to_merchant', $send_generated_invoices_to_merchant);
+          $request->addParam('send_generated_invoices_to_affiliates', $send_generated_invoices_to_affiliates);
           $request->addParam('ids', new Gpf_Rpc_Array($this->getAffiliatesToPay()));
           $request->addParam('filters', new Gpf_Rpc_Array($this->getFilters()));
           $request->sendNow();
-  
+
           if ($request->getResponseError() != '') {
               throw new Gpf_Exception($request->getResponseError());
           }
           $response = $request->getStdResponse();
-  
+
           if ($response->success == 'Y' && strpos($response->infoMessage, self::PAP_MERCHANTS_PAYOUT_PAYAFFILIATESFORM_SUCCESS) !== 0 ) {
               $request->sendNow();
           }
       }
-  
+
       public function addAllAffiliatesToPay() {
           $this->checkMerchantRole();
           try {
@@ -6147,17 +6409,17 @@ if (!class_exists('Pap_Api_PayoutsGrid', false)) {
               throw new Gpf_Exception('You must load list of affiliates first!');
           }
       }
-      
+
       public function addAffiliateToPay($affiliateId) {
           if(!in_array($affiliateId, $this->affiliatesToPay)) {
               $this->affiliatesToPay[] = $affiliateId;
           }
       }
-      
+
       public function getAffiliatesToPay() {
           return $this->affiliatesToPay;
       }
-      
+
       private function checkMerchantRole() {
           if($this->apiSessionObject->getRoleType() == Gpf_Api_Session::AFFILIATE) {
               throw new Gpf_Exception('Only merchant is allowed to pay affiliates.');
@@ -6175,16 +6437,16 @@ if (!class_exists('Pap_Api_PayoutsHistoryGrid', false)) {
           }
           parent::__construct('Pap_Merchants_Payout_PayoutsHistoryGrid', 'getRows', $session);
       }
-      
+
       public function getPayeesDeatilsInfo($payoutId) {
           $this->checkMerchantRole();
           $request = new Gpf_Rpc_DataRequest('Pap_Merchants_Payout_PayoutsHistoryGrid', 'payeesDetails', $this->apiSessionObject);
           $request->addFilter('id', 'E', $payoutId);
           $request->sendNow();
           $results = $request->getData();
-          
+
           $output = array();
-          
+
           for ($i=0; $i<$results->getSize(); $i++) {
               $userinfo = $results->getValue('user' . $i);
               $data = new Gpf_Rpc_Data();
@@ -6193,7 +6455,7 @@ if (!class_exists('Pap_Api_PayoutsHistoryGrid', false)) {
           }
           return $output;
       }
-      
+
       private function checkMerchantRole() {
           if($this->apiSessionObject->getRoleType() == Gpf_Api_Session::AFFILIATE) {
               throw new Gpf_Exception('Only merchant is allowed to to view payee details.');
@@ -6203,6 +6465,19 @@ if (!class_exists('Pap_Api_PayoutsHistoryGrid', false)) {
   }
 
 } //end Pap_Api_PayoutsHistoryGrid
+
+if (!class_exists('Pap_Api_Session', false)) {
+  class Pap_Api_Session extends Gpf_Api_Session {
+
+      const AUTHENTICATE_CLASS_NAME = 'Pap_Api_AuthService';
+
+
+      protected function getAuthenticateClassName() {
+          return self::AUTHENTICATE_CLASS_NAME;
+      }
+  }
+
+} //end Pap_Api_Session
 
 if (!class_exists('Gpf_Net_Http_Client', false)) {
     class Gpf_Net_Http_Client extends Gpf_Net_Http_ClientBase {
@@ -6217,6 +6492,6 @@ if (!class_exists('Gpf_Net_Http_Client', false)) {
 }
 /*
 VERSION
-5733732e200f45c446001161c29d8c0d
+ccb6f1d6f235e509555087d807885d2b
 */
 ?>
