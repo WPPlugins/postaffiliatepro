@@ -4,13 +4,18 @@
  Plugin URI: http://www.postaffiliatepro.com
  Description: Plugin that enable user signup integration integration with Post Affiliate Pro
  Author: QualityUnit
- Version: 1.2.33
+ Version: 1.3.0
  Author URI: http://www.qualityunit.com
  License: GPL2
  */
-
-include WP_PLUGIN_DIR . '/postaffiliatepro/Base.class.php';
-include WP_PLUGIN_DIR . '/postaffiliatepro/lib/Initializer.class.php';
+if (!defined('PAP_PLUGIN_VERSION')) {
+	define('PAP_PLUGIN_VERSION', '1.3.0');
+}
+if (!defined('PAP_PLUGIN_NAME')) {
+	define('PAP_PLUGIN_NAME', 'postaffiliatepro');
+}
+include WP_PLUGIN_DIR . '/' . PAP_PLUGIN_NAME . '/Base.class.php';
+include WP_PLUGIN_DIR . '/' . PAP_PLUGIN_NAME . '/lib/Initializer.class.php';
 
 if (!class_exists('postaffiliatepro')) {
     class postaffiliatepro extends postaffiliatepro_Base {
@@ -69,6 +74,12 @@ if (!class_exists('postaffiliatepro')) {
 
         // jotform settings
         const JOTFORM_COMMISSION_CAMPAIGN = 'jotform-commission-campaign';
+        const JOTFORM_PRODUCTID = 'jotform-product-id';
+        const JOTFORM_DATA1 = 'jotform-data-1';
+        const JOTFORM_DATA2 = 'jotform-data-2';
+        const JOTFORM_DATA3 = 'jotform-data-3';
+        const JOTFORM_DATA4 = 'jotform-data-4';
+        const JOTFORM_DATA5 = 'jotform-data-5';
 
         public function __construct() {
             $init = new postaffiliatepro_lib_Initializer();
@@ -133,6 +144,7 @@ if (!class_exists('postaffiliatepro')) {
 
         private function initPlugin() {
             add_action('admin_init', array($this, 'initSettings'));
+            add_filter('admin_head', array($this, 'initAdminHeader'), 99);
             add_action('admin_menu', array($this, 'addPrimaryConfigMenu'));
             add_action('user_register', array($this, 'onNewUserRegistration'));
             //fix to work with magic members
@@ -419,10 +431,23 @@ try {
             register_setting(self::INTEGRATIONS_SETTINGS_PAGE_NAME, self::CONTACT7_SIGNUP_COMMISSION_ENABLED);
             register_setting(self::INTEGRATIONS_SETTINGS_PAGE_NAME, self::JOTFORM_COMMISSION_ENABLED);
             register_setting(self::INTEGRATIONS_SETTINGS_PAGE_NAME, self::JOTFORM_COMMISSION_CAMPAIGN);
+            register_setting(self::INTEGRATIONS_SETTINGS_PAGE_NAME, self::JOTFORM_PRODUCTID);
+            register_setting(self::INTEGRATIONS_SETTINGS_PAGE_NAME, self::JOTFORM_DATA1);
+            register_setting(self::INTEGRATIONS_SETTINGS_PAGE_NAME, self::JOTFORM_DATA2);
+            register_setting(self::INTEGRATIONS_SETTINGS_PAGE_NAME, self::JOTFORM_DATA3);
+            register_setting(self::INTEGRATIONS_SETTINGS_PAGE_NAME, self::JOTFORM_DATA4);
+            register_setting(self::INTEGRATIONS_SETTINGS_PAGE_NAME, self::JOTFORM_DATA5);
             register_setting(self::CONTACT7_SIGNUP_COMMISSION_CONFIG_PAGE, self::CONTACT7_CONTACT_COMMISSION_AMOUNT);
             register_setting(self::CONTACT7_SIGNUP_COMMISSION_CONFIG_PAGE, self::CONTACT7_CONTACT_COMMISSION_CAMPAIGN);
             register_setting(self::CONTACT7_SIGNUP_COMMISSION_CONFIG_PAGE, self::CONTACT7_CONTACT_COMMISSION_FORM);
             register_setting(self::CONTACT7_SIGNUP_COMMISSION_CONFIG_PAGE, self::CONTACT7_CONTACT_COMMISSION_STORE_FORM);
+        }
+
+        public function initAdminHeader($content) {
+        	if (!is_feed()) {
+        		echo $this->getStylesheetHeaderLink('style.css');
+        	}
+        	echo $content;
         }
 
         public function addPrimaryConfigMenu() {

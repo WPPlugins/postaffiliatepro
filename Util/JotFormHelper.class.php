@@ -7,7 +7,6 @@ class postaffiliatepro_Util_JotFormHelper extends postaffiliatepro_Base {
 			return false;
 		}
 
-		$campaignId = get_option(postaffiliatepro::JOTFORM_COMMISSION_CAMPAIGN);
 		// print sale tracker code
 		$result = '<script type="text/javascript">
 document.write(decodeURI("%3Cscript id=\'pap_x2s6df8d\' src=\'" + (("https:" == document.location.protocol) ? "https://" : "http://") +
@@ -17,14 +16,38 @@ document.write(decodeURI("%3Cscript id=\'pap_x2s6df8d\' src=\'" + (("https:" == 
 PostAffTracker.setAccountId('$account');
 
 var sale = PostAffTracker.createSale();
-sale.setOrderID('".$_REQUEST['email']."');
-sale.setProductID('".$_REQUEST['name']." ".$_REQUEST['lastname']."');
-sale.setData1('".$_REQUEST['email']."');\n";
-		if ($campaignId != '') {
-			$result .= "sale.setCampaignID('$campaignId');\n";
+sale.setOrderID('".$_REQUEST['email']."');";
+
+
+		$line = $this->checkRequestData('setProductID', get_option(postaffiliatepro::JOTFORM_PRODUCTID));
+		if ($line == '') {
+			$result .= "sale.setProductID('".$_REQUEST['name']." ".$_REQUEST['lastname']."');\n";
 		}
 
+		$line = $this->checkRequestData('setData1', get_option(postaffiliatepro::JOTFORM_DATA1));
+		if ($line == '') {
+			$result .= "sale.setData1('".$_REQUEST['email']."');\n";
+		}
+
+		$result .= $this->checkRequestData('setData2', get_option(postaffiliatepro::JOTFORM_DATA2));
+		$result .= $this->checkRequestData('setData3', get_option(postaffiliatepro::JOTFORM_DATA3));
+		$result .= $this->checkRequestData('setData4', get_option(postaffiliatepro::JOTFORM_DATA4));
+		$result .= $this->checkRequestData('setData5', get_option(postaffiliatepro::JOTFORM_DATA5));
+		$result .= $this->checkRequestData('setCampaignID', get_option(postaffiliatepro::JOTFORM_COMMISSION_CAMPAIGN));
+
 		echo $result."PostAffTracker.register();</script>";
+	}
+
+	private function checkRequestData($function, $data) {
+		if (empty($data)) {
+			return '';
+		}
+		if (isset($_REQUEST[$data])) {
+			$result .= "sale.$function('".$_REQUEST[$data]."');\n";
+		}
+		else {
+			$result .= "sale.$function('".$data."');\n";
+		}
 	}
 
 }

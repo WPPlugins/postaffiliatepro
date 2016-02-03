@@ -1,13 +1,4 @@
 <?php
-/**
- *   @copyright Copyright (c) 2015 Quality Unit s.r.o.
- *   @author Martin Pullmann
- *   @package WpPostAffiliateProPlugin
- *   @since version 1.0.0
- *
- *   Licensed under GPL2
- */
-
 class postaffiliatepro_Form_Settings_Integrations extends postaffiliatepro_Form_Base {
     public function __construct() {
         parent::__construct(postaffiliatepro::INTEGRATIONS_SETTINGS_PAGE_NAME, 'options.php');
@@ -31,6 +22,12 @@ class postaffiliatepro_Form_Settings_Integrations extends postaffiliatepro_Form_
         // JotForm
         $this->addCheckbox(postaffiliatepro::JOTFORM_COMMISSION_ENABLED);
         $this->addTextBox(postaffiliatepro::JOTFORM_COMMISSION_CAMPAIGN);
+        $this->addTextBox(postaffiliatepro::JOTFORM_PRODUCTID);
+        $this->addTextBox(postaffiliatepro::JOTFORM_DATA1);
+        $this->addTextBox(postaffiliatepro::JOTFORM_DATA2);
+        $this->addTextBox(postaffiliatepro::JOTFORM_DATA3);
+        $this->addTextBox(postaffiliatepro::JOTFORM_DATA4);
+        $this->addTextBox(postaffiliatepro::JOTFORM_DATA5);
         $this->addSubmit();
     }
 }

@@ -3,7 +3,7 @@ Contributors: jurajsim
 Tags: affiliate marketing, pap, post affiliate pro, qualityunit
 Requires at least: 3.0.0
 Tested up to: 4.4.1
-Stable tag: 1.2.33
+Stable tag: 1.3.0
 
 This plugin integrates Post Affiliate Pro software into any WordPress installation. Post Affiliate Pro is the leading affiliate tracking tool with more than 27,000 active customers worldwide.
 
@@ -90,10 +90,10 @@ example of getting user notification email:
 [affiliate item="notificationemail"]
 
 = Is it possible to integrate this plugin with s2Member? =
-Yes it is. But you must have in mind, that you should not use any mandatory fields in Post Affiliate Pro signup.
-You should use only optional fields.
+Yes it is. But keep in mind you should not use any mandatory fields in Post Affiliate Pro signup.
+You have to use optional fields only.
 
-= Is it possible to integrate this plugin with Magic members? =
+= Is it possible to integrate this plugin with MagicMembers? =
 Yes it is. But this feature is just experimental at this time.
 
 == Screenshots ==
@@ -106,6 +106,9 @@ Yes it is. But this feature is just experimental at this time.
 6. You can also use shortcodes
 
 == Changelog ==
+= 1.3.0 =
+* JotForm support with custom fields
+* minor changes
 
 = 1.2.33 =
 * a bug fix for cases when buffering on server is disabled

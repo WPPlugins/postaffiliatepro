@@ -6,7 +6,7 @@
     	{controls.form-settings}
     	<table class="form-table">
         	<tr valign="top">
-        		<th colspan="2" scope="row" valign="middle" style="width:400px;">Integration for Contact form 7:</th>
+        		<th colspan="2" scope="row" valign="middle" style="width:400px;">Integration with Contact form 7:</th>
         	</tr>
         	<tr valign="top">
         		<td  scope="row" valign="middle" style="width:400px;">Commision for every new contact</td>
@@ -14,28 +14,58 @@
         	</tr>
         	{controls.contact7-signup-note}        	
 	        <tr>
-	            <td colspan="2" style="padding-top:0px;padding-bottom:15px">See <a href='http://contactform7.com/'>Contact form 7 web</a> for more info</td>
+	            <td colspan="2" class="formBottomNote">See <a href='http://contactform7.com/'>Contact form 7 web</a> for more info</td>
 	        </tr>
     	</table>
     	
     	<table class="form-table" style="border-top: 1px black dashed;">
         	<tr valign="top">
-        		<th colspan="2" scope="row" valign="middle" style="width:400px;">Integration with JotForm:</th>
+        		<th colspan="3" scope="row" valign="middle" style="width:400px;">Integration with JotForm:</th>
         	</tr>
         	<tr valign="top">
-        		<td  scope="row" valign="middle" style="width:400px;">Enable JotForm submission tracking</td>
-        		<td>{controls.jotform-commission-enabled}</td>        
+        		<td scope="row" valign="middle" class="label">Enable JotForm submission tracking</td>
+        		<td>{controls.jotform-commission-enabled}</td>
+        		<td class="greyNote"></td>
         	</tr>
         	<tr valign="top">
-        		<td  scope="row" valign="middle" style="width:400px;">Campaign ID*</td>
-        		<td>{controls.jotform-commission-campaign}</td>        
+        		<td scope="row" valign="middle" class="label">Campaign ID</td>
+        		<td>{controls.jotform-commission-campaign}</td>
+        		<td class="greyNote">if you want a specific campaign to create commission for submissions, place the ID here</td>
         	</tr>
-        	<tr><td colspan="2" style="padding-top:0px;padding-bottom:15px;color:#999999;">
-        		* if you want submissions to be tracked to a specific campaign, enter the campaign ID here<br /><br />
+        	<tr valign="top">
+        		<td scope="row" valign="middle" class="label">Product ID</td>
+        		<td>{controls.jotform-product-id}</td>
+        		<td class="greyNote">if nothing is entered here, customer name will be used</td>
+        	</tr>
+        	<tr valign="top">
+        		<td scope="row" valign="middle" class="label">Data 1</td>
+        		<td>{controls.jotform-data-1}</td>
+        		<td class="greyNote">if nothing is entered here, customer email will be used</td>
+        	</tr>
+        	<tr valign="top">
+        		<td scope="row" valign="middle" class="label">Data 2</td>
+        		<td>{controls.jotform-data-2}</td>
+        		<td class="greyNote"></td>
+        	</tr>
+        	<tr valign="top">
+        		<td scope="row" valign="middle" class="label">Data 3</td>
+        		<td>{controls.jotform-data-3}</td>
+        		<td class="greyNote"></td>
+        	</tr>
+        	<tr valign="top">
+        		<td scope="row" valign="middle" class="label">Data 4</td>
+        		<td>{controls.jotform-data-4}</td>
+        		<td class="greyNote"></td>
+        	</tr>
+        	<tr valign="top">
+        		<td scope="row" valign="middle" class="label">Data 5</td>
+        		<td>{controls.jotform-data-5}</td>
+        		<td class="greyNote"></td>
+        	</tr>
+        	<tr><td colspan="3" class="formBottomNote">
         		Your JotForm form has to point the "thank you" page to a WordPress page. The sale tracking code will use submitted data for commission creation:<br />
         		- customer email will be set as order ID, so you could track unique submissions only<br />
-        		- customer email will be also used for data1 extra data<br />
-        		- customer name will be set as product ID
+        		- any data set in the fields above will be also used to find the data in submissions, e.g. if you enter 'selectyour' to Data1 field, the code will check if 'selectyour' was submitted, if not, the value 'selectyour' will be used.
         		</td>
         	</tr>
     	</table>
