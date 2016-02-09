@@ -1,6 +1,6 @@
 <!-- BEGIN: main -->
 <div class="wrap">
-	<h2>Post Affiliate Pro general options </h2>
+	<h2>Post Affiliate Pro general options</h2>
     <form method="post" action="options.php">
     	{controls.form-settings}            
     	<table class="form-table">
@@ -14,13 +14,13 @@
     	</table>
         <table class="form-table">
         	<tr valign="top">
-        		<th scope="row" valign="middle">Merchant Name</th>
+        		<th scope="row" valign="middle">Merchant username</th>
         		<td>{controls.pap-merchant-name}</td>        
         	</tr>               
     	</table>
         <table class="form-table">
         	<tr valign="top">
-        		<th scope="row" valign="middle">Merchant Password</th>
+        		<th scope="row" valign="middle">Merchant password</th>
         		<td>{controls.pap-merchant-password}</td>        
         	</tr>               
     	</table>

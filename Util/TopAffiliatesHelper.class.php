@@ -3,8 +3,7 @@ class postaffiliatepro_Util_TopAffiliatesHelper extends postaffiliatepro_Base {
 
     const COL_SALES_COUNT = 'salesCount';
     const COL_COMMISSIONS = 'commissions';
-    const COL_RAW_CLICKS = 'clicksRaw';
-    const COL_RAW_IMPS = 'impressionsRaw';
+    const COL_RAW_CLICKS = 'clicksAll';
 
     /**
      * @var Gpf_Data_RecordSet
@@ -21,14 +20,15 @@ class postaffiliatepro_Util_TopAffiliatesHelper extends postaffiliatepro_Base {
         $session = $this->getApiSession();
         $request = new Gpf_Rpc_GridRequest("Pap_Merchants_User_TopAffiliatesGrid", "getRows", $session);
         $request->setLimit(0, $limit);
-        $request->addParam('columns', new Gpf_Rpc_Array(array(array('id'), array('id'), array('parentuserid'), array(self::COL_COMMISSIONS), array(self::COL_SALES_COUNT), array(self::COL_RAW_CLICKS), array(self::COL_RAW_IMPS))));
+        $request->addParam('columns', new Gpf_Rpc_Array(array(array('id'), array('id'), array('parentuserid'), array(self::COL_COMMISSIONS), array(self::COL_SALES_COUNT), array(self::COL_RAW_CLICKS))));
 
         $request->addParam('sort_col', $orderBy);
-        if ($orderAsc == 'true') {
+        $request->addParam('sort_asc', 'false');
+        /*if ($orderAsc == 'true') {
             $request->addParam('sort_asc', 'true');
         } else {
-            $request->addParam('sort_asc', 'false');
-        }
+            
+        }*/
 //        $filters = new Gpf_Rpc_Array();
 //        $filters->add(new Gpf_Data_Filter('rstatus', 'NE', 'D'));
 //        $filters->add(new Gpf_Data_Filter('rstatus', 'NE', 'S'));
@@ -57,10 +57,7 @@ class postaffiliatepro_Util_TopAffiliatesHelper extends postaffiliatepro_Base {
         $out.="<option $select value='".self::COL_RAW_CLICKS."'>Clicks list</option>";
         $select = ($orderBy==self::COL_COMMISSIONS)?"selected='selected'":"";
         $out.="<option $select value='".self::COL_COMMISSIONS."'>Commissions</option>";
-        $select = ($orderBy==self::COL_RAW_IMPS)?"selected='selected'":"";
-        $out.="<option $select value='".self::COL_RAW_IMPS."'>Raw impressions</option>";
         return $out;
     }
-
 }
 ?>

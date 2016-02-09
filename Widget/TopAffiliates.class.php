@@ -23,11 +23,10 @@ class postaffiliatepro_Widget_TopAffiliates extends WP_Widget {
     private function getVariablesArray() {
         return array(
         	'firstname',
-            'lastname',
+          'lastname',
         	'userid',
         	'parentuserid',
-            'impressionsRaw',
-        	'clicksRaw',
+        	'clicksAll',
         	'salesCount',
         	'commissions'
         );
@@ -43,17 +42,18 @@ class postaffiliatepro_Widget_TopAffiliates extends WP_Widget {
 
     protected function renderContent($instance) {
         if (get_option(postaffiliatepro::TOP_AFFILAITES_REFRESHTIME)=='' || time()-get_option(postaffiliatepro::TOP_AFFILAITES_REFRESHTIME)-$instance[postaffiliatepro::TOP_AFFILAITES_REFRESHINTERVAL]*60 >= 0) {
-            $affilites = $this->topAffiliatesHelper->getTopAffiliatesList($this->getOrderBy($instance), $this->getOrderAsc($instance), $this->getLimit($instance));
+            //$affilites = $this->topAffiliatesHelper->getTopAffiliatesList($this->getOrderBy($instance), $this->getOrderAsc($instance), $this->getLimit($instance));
+            $affilites = $this->topAffiliatesHelper->getTopAffiliatesList($this->getOrderBy($instance), false, $this->getLimit($instance));
             $this->setCache($affilites);
             update_option(postaffiliatepro::TOP_AFFILAITES_REFRESHTIME, time());
         } else {
             $affilites = $this->getCache();
         }
-        echo '<lu>';
+        echo '<ol>';
         foreach ($affilites as $row) {
             echo '<li>' . $this->fillVariables($row, $this->getRowTemplate($instance)). '</li>';
         }
-        echo '</lu>';
+        echo '</ol>';
     }
 
     function widget($args, $instance) {
@@ -87,14 +87,14 @@ class postaffiliatepro_Widget_TopAffiliates extends WP_Widget {
 
     private function getTitle($instance) {
         if (!array_key_exists('title',$instance)) {
-            return "Top affiliates";
+            return 'Top affiliates';
         }
         return esc_attr($instance['title']);
     }
 
     private function getRefreshInterval($instance) {
         if (!array_key_exists(postaffiliatepro::TOP_AFFILAITES_REFRESHINTERVAL,$instance)) {
-            return "10";
+            return '10';
         }
         return esc_attr($instance[postaffiliatepro::TOP_AFFILAITES_REFRESHINTERVAL]);
     }
@@ -106,12 +106,12 @@ class postaffiliatepro_Widget_TopAffiliates extends WP_Widget {
         return esc_attr($instance[postaffiliatepro::TOP_AFFILAITES_ORDER_BY]);
     }
 
-    private function getOrderAsc($instance) {
+    /*private function getOrderAsc($instance) {
         if (!array_key_exists(postaffiliatepro::TOP_AFFILAITES_ORDER_ASC,$instance)) {
             return 'true';
         }
         return esc_attr($instance[postaffiliatepro::TOP_AFFILAITES_ORDER_ASC]);
-    }
+    }*/
 
     private function getLimit($instance) {
         if (!array_key_exists(postaffiliatepro::TOP_AFFILAITES_LIMIT,$instance)) {
@@ -122,7 +122,7 @@ class postaffiliatepro_Widget_TopAffiliates extends WP_Widget {
 
     private function getRowTemplate($instance) {
         if (!array_key_exists(postaffiliatepro::TOP_AFFILAITES_ROW_TEMPLATE,$instance)) {
-            return '{$firstname} {$lastname}';
+            return '{$firstname} {$lastname} ({$userid}): clicks: {$clicksAll}; sales: {$salesCount}; commissions: {$commissions} [parent: {$parentuserid}]';
         }
         return esc_attr($instance[postaffiliatepro::TOP_AFFILAITES_ROW_TEMPLATE]);
     }
@@ -132,25 +132,25 @@ class postaffiliatepro_Widget_TopAffiliates extends WP_Widget {
         $title = $this->getTitle($instance);
         $refreshInterval = $this->getRefreshInterval($instance);
         $orderBy = $this->getOrderBy($instance);
-        $orderAsc = $this->getOrderAsc($instance);
+        //$orderAsc = $this->getOrderAsc($instance);
         $limit = $this->getLimit($instance);
         $rowTemplate = $this->getRowTemplate($instance);
-        echo "<p>";
-        echo "<label for=" . $this->get_field_id('title') . ">" . _e('Title:') . "</label>";
+        echo '<p>';
+        echo '<label for=' . $this->get_field_id('title') . ">" . _e('Title:') . "</label>";
         echo "<input class='widefat' id=" . $this->get_field_id('title') . " name=" . $this->get_field_name('title') . " type='text' value=" . $title . " /><br/><br/>";
-        echo "<label for=" . $this->get_field_id(postaffiliatepro::TOP_AFFILAITES_REFRESHINTERVAL) . ">" . _e('Refresh interval [minutes]:') . "</label>";
+        echo '<label for=' . $this->get_field_id(postaffiliatepro::TOP_AFFILAITES_REFRESHINTERVAL) . ">" . _e('Refresh interval [minutes]:') . "</label>";
         echo "<input class='widefat' id=" . $this->get_field_id(postaffiliatepro::TOP_AFFILAITES_REFRESHINTERVAL) . " name=" . $this->get_field_name(postaffiliatepro::TOP_AFFILAITES_REFRESHINTERVAL) . " type='text' value=" . $refreshInterval . " /><br/><br/>";
-        echo "<label for=" . $this->get_field_id(postaffiliatepro::TOP_AFFILAITES_ORDER_BY) . ">" . _e('Order by:') . "</label>";
+        echo '<label for=' . $this->get_field_id(postaffiliatepro::TOP_AFFILAITES_ORDER_BY) . ">" . _e('Order by:') . "</label>";
         echo "<select class='widefat' id=" . $this->get_field_id(postaffiliatepro::TOP_AFFILAITES_ORDER_BY) . " name=" . $this->get_field_name(postaffiliatepro::TOP_AFFILAITES_ORDER_BY) . ">";
         echo $this->topAffiliatesHelper->getOrderOptions($orderBy);
-        echo "</select>";
-        $checked = ($orderAsc=='true')?'checked':'';
-        echo "<input class='widefat' id=" . $this->get_field_id(postaffiliatepro::TOP_AFFILAITES_ORDER_ASC) . " name=" . $this->get_field_name(postaffiliatepro::TOP_AFFILAITES_ORDER_ASC) . " type='checkbox' $checked value='true' /> ascending <br/><br/>";
+        echo '</select><br /><br />';
+        //$checked = ($orderAsc=='true')?'checked':'';
+        //echo "<input class='widefat' id=" . $this->get_field_id(postaffiliatepro::TOP_AFFILAITES_ORDER_ASC) . " name=" . $this->get_field_name(postaffiliatepro::TOP_AFFILAITES_ORDER_ASC) . " type='checkbox' $checked value='true' /> ascending <br/><br/>";
         echo "<label for=" . $this->get_field_id(postaffiliatepro::TOP_AFFILAITES_LIMIT) . ">" . _e('Limit [affiliates]:') . "</label>";
         echo "<input class='widefat' id=" . $this->get_field_id(postaffiliatepro::TOP_AFFILAITES_LIMIT) . " name=" . $this->get_field_name(postaffiliatepro::TOP_AFFILAITES_LIMIT) . " type='text' value=" . $limit . " /><br/><br/>";
         echo "<label for=" . $this->get_field_id(postaffiliatepro::TOP_AFFILAITES_ROW_TEMPLATE) . ">" . _e('Table row template:') . "</label>";
         echo "<textarea class='widefat' id=" . $this->get_field_id(postaffiliatepro::TOP_AFFILAITES_ROW_TEMPLATE) . " name=" . $this->get_field_name(postaffiliatepro::TOP_AFFILAITES_ROW_TEMPLATE) . " rows=5>" . $rowTemplate . "</textarea>";
-        echo "</p>";
+        echo '</p>';
     }
 }
 ?>

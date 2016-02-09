@@ -3,7 +3,7 @@ Contributors: jurajsim
 Tags: affiliate marketing, pap, post affiliate pro, qualityunit
 Requires at least: 3.0.0
 Tested up to: 4.4.1
-Stable tag: 1.3.0
+Stable tag: 1.3.1
 
 This plugin integrates Post Affiliate Pro software into any WordPress installation. Post Affiliate Pro is the leading affiliate tracking tool with more than 27,000 active customers worldwide.
 
@@ -69,19 +69,19 @@ Here are few examples of usage:
 
 [affiliate item="OTHER_ATTRIBUTES"/] - prints other affiliate attributes.  OTHER_ATTRIBUTES can be one of these items:
 
-* userid - id of user
-* refid - user referral id
+* userid - ID of user
+* refid - user referral ID
 * rstatus - user status
-* minimumpayout - amount of minimum payout for user
-* payoutoptionid - id of payout option used by user 
+* minimumpayout - amount of the minimum payout for user
+* payoutoptionid - ID of the payout option used by user
 * note - user note
-* photo - url of user image
+* photo - URL of user image
 * username - username
 * rpassword - user passwrod
 * firstname - user first name
 * lastname - user last name
-* parentuserid - id od parent user
-* ip - user signup ip
+* parentuserid - ID od parent user
+* ip - user signup IP address
 * notificationemail - user notification email
 * data1 to data25 - user data fields
 
@@ -96,6 +96,9 @@ You have to use optional fields only.
 = Is it possible to integrate this plugin with MagicMembers? =
 Yes it is. But this feature is just experimental at this time.
 
+= How to use the TopAffiliates widget? =
+If you want to publicly display affiliate statistics in your WordPress, simply navigate to Appearance> Widgets section and add the Top Affiliates widget. When added, you can configure how many affiliates should be included in the result, set which value to use for ordering and you can also define the template of the result.
+
 == Screenshots ==
 
 1. Plugin adds an extra menu to your WP installation
@@ -106,6 +109,10 @@ Yes it is. But this feature is just experimental at this time.
 6. You can also use shortcodes
 
 == Changelog ==
+= 1.3.1 =
+* TopAffiliates widget bug with hosted accounts fixed
+* minor changes
+
 = 1.3.0 =
 * JotForm support with custom fields
 * minor changes

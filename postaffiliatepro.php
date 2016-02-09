@@ -4,12 +4,12 @@
  Plugin URI: http://www.postaffiliatepro.com
  Description: Plugin that enable user signup integration integration with Post Affiliate Pro
  Author: QualityUnit
- Version: 1.3.0
+ Version: 1.3.1
  Author URI: http://www.qualityunit.com
  License: GPL2
  */
 if (!defined('PAP_PLUGIN_VERSION')) {
-	define('PAP_PLUGIN_VERSION', '1.3.0');
+	define('PAP_PLUGIN_VERSION', '1.3.1');
 }
 if (!defined('PAP_PLUGIN_NAME')) {
 	define('PAP_PLUGIN_NAME', 'postaffiliatepro');
