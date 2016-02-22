@@ -28,6 +28,11 @@
         		<td class="greyNote"></td>
         	</tr>
         	<tr valign="top">
+        		<td scope="row" valign="middle" class="label">Total Cost</td>
+        		<td>{controls.jotform-total-cost}</td>
+        		<td class="greyNote">you can set a value or set a field name coming from JotForm</td>
+        	</tr>
+        	<tr valign="top">
         		<td scope="row" valign="middle" class="label">Campaign ID</td>
         		<td>{controls.jotform-commission-campaign}</td>
         		<td class="greyNote">if you want a specific campaign to create commission for submissions, place the ID here</td>
@@ -45,22 +50,22 @@
         	<tr valign="top">
         		<td scope="row" valign="middle" class="label">Data 2</td>
         		<td>{controls.jotform-data-2}</td>
-        		<td class="greyNote"></td>
+        		<td class="greyNote">value or a field name coming from JotForm</td>
         	</tr>
         	<tr valign="top">
         		<td scope="row" valign="middle" class="label">Data 3</td>
         		<td>{controls.jotform-data-3}</td>
-        		<td class="greyNote"></td>
+        		<td class="greyNote">value or a field name coming from JotForm</td>
         	</tr>
         	<tr valign="top">
         		<td scope="row" valign="middle" class="label">Data 4</td>
         		<td>{controls.jotform-data-4}</td>
-        		<td class="greyNote"></td>
+        		<td class="greyNote">value or a field name coming from JotForm</td>
         	</tr>
         	<tr valign="top">
         		<td scope="row" valign="middle" class="label">Data 5</td>
         		<td>{controls.jotform-data-5}</td>
-        		<td class="greyNote"></td>
+        		<td class="greyNote">value or a field name coming from JotForm</td>
         	</tr>
         	<tr><td colspan="3" class="formBottomNote">
         		Your JotForm form has to point the "thank you" page to a WordPress page. The sale tracking code will use submitted data for commission creation:<br />

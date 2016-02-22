@@ -16,18 +16,29 @@ document.write(decodeURI("%3Cscript id=\'pap_x2s6df8d\' src=\'" + (("https:" == 
 PostAffTracker.setAccountId('$account');
 
 var sale = PostAffTracker.createSale();
-sale.setOrderID('".$_REQUEST['email']."');";
+sale.setOrderID('".$_REQUEST['email']."');\n";
 
+    $total = get_option(postaffiliatepro::JOTFORM_TOTAL_COST);
+    if (is_numeric($total)) {
+      $result .= "sale.setTotalCost('$total');\n";
+    }
+    else {
+      if (isset($_REQUEST[$total])) {
+        $result .= "sale.setTotalCost('".$_REQUEST[$data]."');\n";
+      }
+    }
 
 		$line = $this->checkRequestData('setProductID', get_option(postaffiliatepro::JOTFORM_PRODUCTID));
 		if ($line == '') {
-			$result .= "sale.setProductID('".$_REQUEST['name']." ".$_REQUEST['lastname']."');\n";
+			$line = "sale.setProductID('".$_REQUEST['name']." ".$_REQUEST['lastname']."');\n";
 		}
+    $result .= $line;
 
 		$line = $this->checkRequestData('setData1', get_option(postaffiliatepro::JOTFORM_DATA1));
 		if ($line == '') {
-			$result .= "sale.setData1('".$_REQUEST['email']."');\n";
+			$line = "sale.setData1('".$_REQUEST['email']."');\n";
 		}
+    $result .= $line;
 
 		$result .= $this->checkRequestData('setData2', get_option(postaffiliatepro::JOTFORM_DATA2));
 		$result .= $this->checkRequestData('setData3', get_option(postaffiliatepro::JOTFORM_DATA3));
@@ -43,10 +54,10 @@ sale.setOrderID('".$_REQUEST['email']."');";
 			return '';
 		}
 		if (isset($_REQUEST[$data])) {
-			$result .= "sale.$function('".$_REQUEST[$data]."');\n";
+			return "sale.$function('".$_REQUEST[$data]."');\n";
 		}
 		else {
-			$result .= "sale.$function('".$data."');\n";
+			return "sale.$function('".$data."');\n";
 		}
 	}
 

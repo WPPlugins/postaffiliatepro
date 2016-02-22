@@ -21,6 +21,7 @@ class postaffiliatepro_Form_Settings_Integrations extends postaffiliatepro_Form_
         }
         // JotForm
         $this->addCheckbox(postaffiliatepro::JOTFORM_COMMISSION_ENABLED);
+        $this->addTextBox(postaffiliatepro::JOTFORM_TOTAL_COST);
         $this->addTextBox(postaffiliatepro::JOTFORM_COMMISSION_CAMPAIGN);
         $this->addTextBox(postaffiliatepro::JOTFORM_PRODUCTID);
         $this->addTextBox(postaffiliatepro::JOTFORM_DATA1);

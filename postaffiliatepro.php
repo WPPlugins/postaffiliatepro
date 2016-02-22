@@ -4,12 +4,12 @@
  Plugin URI: http://www.postaffiliatepro.com
  Description: Plugin that enable user signup integration integration with Post Affiliate Pro
  Author: QualityUnit
- Version: 1.3.1
+ Version: 1.3.2
  Author URI: http://www.qualityunit.com
  License: GPL2
  */
 if (!defined('PAP_PLUGIN_VERSION')) {
-	define('PAP_PLUGIN_VERSION', '1.3.1');
+	define('PAP_PLUGIN_VERSION', '1.3.2');
 }
 if (!defined('PAP_PLUGIN_NAME')) {
 	define('PAP_PLUGIN_NAME', 'postaffiliatepro');
@@ -73,6 +73,7 @@ if (!class_exists('postaffiliatepro')) {
         const CONTACT7_CONTACT_COMMISSION_STORE_FORM = 'contact7-contact-commission-store-form';
 
         // jotform settings
+        const JOTFORM_TOTAL_COST = 'jotform-total-cost';
         const JOTFORM_COMMISSION_CAMPAIGN = 'jotform-commission-campaign';
         const JOTFORM_PRODUCTID = 'jotform-product-id';
         const JOTFORM_DATA1 = 'jotform-data-1';
@@ -430,6 +431,7 @@ try {
             register_setting(self::SHORTCODES_SETTINGS_PAGE_NAME, self::AFFILAITE_SHORTCODE_CACHE);
             register_setting(self::INTEGRATIONS_SETTINGS_PAGE_NAME, self::CONTACT7_SIGNUP_COMMISSION_ENABLED);
             register_setting(self::INTEGRATIONS_SETTINGS_PAGE_NAME, self::JOTFORM_COMMISSION_ENABLED);
+            register_setting(self::INTEGRATIONS_SETTINGS_PAGE_NAME, self::JOTFORM_TOTAL_COST);
             register_setting(self::INTEGRATIONS_SETTINGS_PAGE_NAME, self::JOTFORM_COMMISSION_CAMPAIGN);
             register_setting(self::INTEGRATIONS_SETTINGS_PAGE_NAME, self::JOTFORM_PRODUCTID);
             register_setting(self::INTEGRATIONS_SETTINGS_PAGE_NAME, self::JOTFORM_DATA1);

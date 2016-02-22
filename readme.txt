@@ -3,7 +3,7 @@ Contributors: jurajsim
 Tags: affiliate marketing, pap, post affiliate pro, qualityunit
 Requires at least: 3.0.0
 Tested up to: 4.4.1
-Stable tag: 1.3.1
+Stable tag: 1.3.2
 
 This plugin integrates Post Affiliate Pro software into any WordPress installation. Post Affiliate Pro is the leading affiliate tracking tool with more than 27,000 active customers worldwide.
 
@@ -109,6 +109,10 @@ If you want to publicly display affiliate statistics in your WordPress, simply n
 6. You can also use shortcodes
 
 == Changelog ==
+= 1.3.2 =
+* TotalCost field added for JotForm
+* a bugfix for dynamic JotForm fields
+
 = 1.3.1 =
 * TopAffiliates widget bug with hosted accounts fixed
 * minor changes
