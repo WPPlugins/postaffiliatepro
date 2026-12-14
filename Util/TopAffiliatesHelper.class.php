@@ -1,9 +1,10 @@
 <?php
-class postaffiliatepro_Util_TopAffiliatesHelper extends postaffiliatepro_Base {
+if (!defined('ABSPATH')) exit;
 
+class postaffiliatepro_Util_TopAffiliatesHelper extends postaffiliatepro_Base {
     const COL_SALES_COUNT = 'salesCount';
     const COL_COMMISSIONS = 'commissions';
-    const COL_RAW_CLICKS = 'clicksAll';
+    const COL_RAW_CLICKS = 'clicksRaw';
 
     /**
      * @var Gpf_Data_RecordSet
@@ -18,28 +19,23 @@ class postaffiliatepro_Util_TopAffiliatesHelper extends postaffiliatepro_Base {
             return self::$affiliateList;
         }
         $session = $this->getApiSession();
-        $request = new Gpf_Rpc_GridRequest("Pap_Merchants_User_TopAffiliatesGrid", "getRows", $session);
+        if ($session === null || $session === '0') {
+            return null;
+        }
+        $request = new Gpf_Rpc_GridRequest('Pap_Merchants_User_TopAffiliatesGrid', 'getRows', $session);
         $request->setLimit(0, $limit);
-        $request->addParam('columns', new Gpf_Rpc_Array(array(array('id'), array('id'), array('parentuserid'), array(self::COL_COMMISSIONS), array(self::COL_SALES_COUNT), array(self::COL_RAW_CLICKS))));
-
+        $columns = array(array('id'), array('userid'), array('firstname'), array('lastname'), array('parentuserid'), array(self::COL_COMMISSIONS), array(self::COL_SALES_COUNT), array(self::COL_RAW_CLICKS));
+        for ($i = 1; $i <= 25; $i++) {
+            $columns[] = array('data' . $i);
+        }
+        $request->addParam('columns', new Gpf_Rpc_Array($columns));
         $request->addParam('sort_col', $orderBy);
         $request->addParam('sort_asc', 'false');
-        /*if ($orderAsc == 'true') {
-            $request->addParam('sort_asc', 'true');
-        } else {
-            
-        }*/
-//        $filters = new Gpf_Rpc_Array();
-//        $filters->add(new Gpf_Data_Filter('rstatus', 'NE', 'D'));
-//        $filters->add(new Gpf_Data_Filter('rstatus', 'NE', 'S'));
-//        $filters->add(new Gpf_Data_Filter('rstatus', 'NE', 'W'));
-//
-//        $request->addParam('filters', $filters);
 
         try {
             $request->sendNow();
         } catch(Exception $e) {
-            $this->_log(__("Can not obtain campaign list:" . $e->getMessage()));
+            $this->_log('Can not obtain list of top affiliates:' . $e->getMessage());
             return null;
         }
         $grid = $request->getGrid();
@@ -49,15 +45,14 @@ class postaffiliatepro_Util_TopAffiliatesHelper extends postaffiliatepro_Base {
 
     public function getOrderOptions($orderBy) {
         $out = '';
-        $select = ($orderBy=='name')?"selected='selected'":"";
-        $out.="<option $select value='name'>Name</option>"; //'.($orderBy=='name')?'selected':''.'
-        $select = ($orderBy==self::COL_SALES_COUNT)?"selected='selected'":"";
-        $out.="<option $select value='". self::COL_SALES_COUNT."'>Sales count</option>";
-        $select = ($orderBy==self::COL_RAW_CLICKS)?"selected='selected'":"";
-        $out.="<option $select value='".self::COL_RAW_CLICKS."'>Clicks list</option>";
-        $select = ($orderBy==self::COL_COMMISSIONS)?"selected='selected'":"";
-        $out.="<option $select value='".self::COL_COMMISSIONS."'>Commissions</option>";
+        $select = ($orderBy==='name')?"selected='selected'":"";
+        $out .= "<option $select value='name'>".__('Name', 'postaffiliatepro').'</option>';
+        $select = ($orderBy===self::COL_SALES_COUNT)?"selected='selected'":"";
+        $out .= "<option $select value='". self::COL_SALES_COUNT."'>".__('Sales count', 'postaffiliatepro').'</option>';
+        $select = ($orderBy===self::COL_RAW_CLICKS)?"selected='selected'":"";
+        $out .= "<option $select value='".self::COL_RAW_CLICKS."'>".__('Clicks list', 'postaffiliatepro').'</option>';
+        $select = ($orderBy===self::COL_COMMISSIONS)?"selected='selected'":"";
+        $out .= "<option $select value='".self::COL_COMMISSIONS."'>".__('Commissions', 'postaffiliatepro').'</option>';
         return $out;
     }
 }
-?>

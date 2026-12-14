@@ -1,0 +1,21 @@
+.wp-block-postaffiliatepro-top-affiliates__title {
+    margin-bottom: 0.75em;
+    font-size: 1.25em;
+    font-weight: 600;
+}
+
+.wp-block-postaffiliatepro-top-affiliates__list {
+    margin: 0;
+    padding-left: 1.5em;
+    list-style: decimal;
+}
+
+.wp-block-postaffiliatepro-top-affiliates__item {
+    padding: 0.35em 0;
+    border-bottom: 1px solid currentColor;
+    opacity: 0.85;
+}
+
+.wp-block-postaffiliatepro-top-affiliates__item:last-child {
+    border-bottom: none;
+}

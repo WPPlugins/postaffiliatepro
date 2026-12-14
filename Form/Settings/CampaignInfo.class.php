@@ -1,12 +1,5 @@
 <?php
-/**
- *   @copyright Copyright (c) 2011 Quality Unit s.r.o.
- *   @author Juraj Simon
- *   @package WpPostAffiliateProPlugin
- *   @since version 1.0.0
- *
- *   Licensed under GPL2
- */
+if (!defined('ABSPATH')) exit;
 
 class postaffiliatepro_Form_Settings_CampaignInfo extends postaffiliatepro_Form_Base {
 
@@ -27,10 +20,6 @@ class postaffiliatepro_Form_Settings_CampaignInfo extends postaffiliatepro_Form_
         parent::__construct();
     }
 
-    protected function getType() {
-        return postaffiliatepro_Form_Base::TYPE_TEMPLATE;
-    }
-
     private function isPublic() {
         return $this->campaignHelper->getCampaignType($this->campaignId) == postaffiliatepro_Util_CampaignHelper::CAMPAIGN_TYPE_PUBLIC;
     }
@@ -42,7 +31,7 @@ class postaffiliatepro_Form_Settings_CampaignInfo extends postaffiliatepro_Form_
         return WP_PLUGIN_DIR . '/postaffiliatepro/Template/CampaignInfo-Private.xtpl';
     }
 
-    protected function getOption($name) {
+    protected function getOption($name, $type = 'none') {
         $value = get_option($this->optionsPrefix);
         if (!is_array($value)) {
             return '';
@@ -57,15 +46,15 @@ class postaffiliatepro_Form_Settings_CampaignInfo extends postaffiliatepro_Form_
     protected function initForm() {
         $this->addHtml('campaign-name', $this->campaignHelper->getCampaignName($this->campaignId));
         $this->addHtml('campaign-type', $this->campaignHelper->getTypeAsText($this->campaignHelper->getCampaignType($this->campaignId)));
-        $this->addHtml('campaign-id', $this->campaignId);
+        $this->addHtml('campaign-id', esc_html($this->campaignId));
 
         if (!$this->isPublic()) {
-            $this->addCheckbox($this->optionsPrefix.'['.self::ADD_TO_CAMPAIGN.'-' . $this->campaignId . ']', self::ADD_TO_CAMPAIGN);
-            $this->addCheckbox($this->optionsPrefix.'['.self::SEND_NOTIFICATION_EMAIL.'-' . $this->campaignId . ']', self::SEND_NOTIFICATION_EMAIL);
+            $this->addCheckbox($this->optionsPrefix.'['.self::ADD_TO_CAMPAIGN.'-'.$this->campaignId.']', self::ADD_TO_CAMPAIGN);
+            $this->addCheckbox($this->optionsPrefix.'['.self::SEND_NOTIFICATION_EMAIL.'-'.$this->campaignId.']', self::SEND_NOTIFICATION_EMAIL);
         }
     }
 
-    public function render($toVar = false) {
+    public function render($toVar = false, $template = '') {
         return parent::render(true);
     }
 }

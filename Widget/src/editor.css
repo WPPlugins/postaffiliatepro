@@ -1,0 +1,11 @@
+.wp-block-postaffiliatepro-top-affiliates__preview-meta {
+    margin: 0.5em 0 0;
+    padding: 0;
+    list-style: none;
+    font-size: 0.875em;
+    color: #757575;
+}
+
+.wp-block-postaffiliatepro-top-affiliates__preview-meta li + li {
+    margin-top: 0.25em;
+}
